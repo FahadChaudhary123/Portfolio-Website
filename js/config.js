@@ -44,6 +44,7 @@ const CONFIG = {
   email:  "fchaudhary043@gmail.com",
   phone:  "0323-9596000",
   resume: "assets/resume.pdf",
+  photo:  "assets/profile.jpg",   // shown in About; GitHub avatar is only a fallback
 
   socials: {
     github:   "https://github.com/FahadChaudhary123",

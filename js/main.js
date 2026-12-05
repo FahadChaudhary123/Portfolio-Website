@@ -321,12 +321,31 @@ function socialsHTML() {
   ).join("");
 }
 
+function showAvatar(src) {
+  const img = $("#ghAvatar");
+  if (!img) return;
+  img.addEventListener("load", () => $("#avatarFallback")?.remove(), { once: true });
+  img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+  img.src = src;
+  img.alt = `Photo of ${CONFIG.name}`;
+  img.hidden = false;
+}
+
 function renderStatic() {
   const year = new Date().getFullYear();
   $("#year").textContent = year;
   $("#footerName").innerHTML = `&copy; ${year} ${esc(CONFIG.name)}`;
   $("#navLogo").textContent = CONFIG.initials || "•";
   $("#avatarFallback").textContent = CONFIG.initials || "•";
+
+  /* Local photo first: the GitHub API is limited to 60 requests an
+     hour per network, and when that runs out the avatar never came. */
+  if (CONFIG.photo) showAvatar(CONFIG.photo);
+  if (CONFIG.github && !isPlaceholder(CONFIG.github)) {
+    $("#aboutBadgeText").textContent = "@" + CONFIG.github;
+    $("#aboutBadge").style.cursor = "pointer";
+    $("#aboutBadge").addEventListener("click", () => open("https://github.com/" + CONFIG.github, "_blank", "noopener"));
+  }
   document.title = `${CONFIG.name} — ${CONFIG.role}`;
 
   $("#heroTagline").textContent = CONFIG.tagline || "";
@@ -641,17 +660,8 @@ async function loadGitHub() {
     ]);
 
     /* ---- profile bits ---- */
-    if (user.avatar_url) {
-      const img = $("#ghAvatar");
-      img.src = user.avatar_url;
-      img.alt = `${CONFIG.name} on GitHub`;
-      img.hidden = false;
-      img.addEventListener("load", () => $("#avatarFallback").remove(), { once: true });
-      img.addEventListener("error", () => img.remove(), { once: true });
-    }
+    if (user.avatar_url && !CONFIG.photo) showAvatar(user.avatar_url);
     $("#aboutBadgeText").textContent = "@" + user.login;
-    $("#aboutBadge").style.cursor = "pointer";
-    $("#aboutBadge").addEventListener("click", () => open(profile, "_blank", "noopener"));
 
     /* ---- filter + order the repos ---- */
     const hidden   = new Set(CONFIG.hidden || []);
