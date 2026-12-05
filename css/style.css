@@ -283,7 +283,7 @@ body.cursor-hot .cursor-ring{ width:56px; height:56px; border-color:var(--accent
 .hero__title{
   font-size:clamp(2.8rem,10vw,6.5rem);
   line-height:.98; letter-spacing:-.045em; font-weight:700;
-  margin-bottom:1rem; max-width:14ch;
+  margin-bottom:1rem; max-width:10ch;
 }
 .hero__title .char{ display:inline-block; opacity:0; transform:translateY(.7em) rotate(6deg); }
 .hero__title.is-in .char{ animation:charIn .8s var(--ease-out) forwards; }
@@ -676,7 +676,6 @@ body.cursor-hot .cursor-ring{ width:56px; height:56px; border-color:var(--accent
   .reveal{ opacity:1; transform:none; }
   .hero__title .char{ opacity:1; transform:none; }
   .marquee__track{ animation:none; }
-  .arch__packet{ display:none; }
 }
 
 /* =============================================================
@@ -822,28 +821,23 @@ body.cursor-label .cursor{ opacity:0; }
 }
 
 /* =============================================================
-   SIGNATURE: LIVE ARCHITECTURE DIAGRAM
+   SIGNATURE: 3D NEURAL CORE (js/orb.js)
    ============================================================= */
-.arch{
-  position:absolute; right:1.5%; top:50%;
-  width:min(38vw, 430px); height:auto;
-  transform:translateY(-50%);
-  overflow:visible;
+.orb{
+  position:absolute; right:2%; top:50%;
+  width:min(46vw, 600px); aspect-ratio:1; height:auto;
+  transform:translateY(-50%) scale(.92);
+  opacity:0; transition:opacity 1.4s var(--ease-out) .6s, transform 1.6s var(--ease-out) .6s;
 }
-.arch__edge{
-  stroke:var(--line-strong); stroke-width:1.2;
-  stroke-dasharray:3 6; opacity:.75;
-}
-.arch__box{ fill:var(--surface); stroke:var(--line-strong); stroke-width:1; }
-.arch__glow{
-  fill:var(--accent-2); fill-opacity:calc(var(--p, 0) * .14);
-  stroke:var(--accent-2); stroke-width:1.5; stroke-opacity:var(--p, 0);
-}
-.arch__node text{
-  font-family:var(--font-mono); font-size:11px; letter-spacing:.02em;
-  fill:var(--text-dim); text-anchor:middle;
-}
-.arch__packet{ fill:var(--accent-2); }
+.orb.is-in{ opacity:1; transform:translateY(-50%) scale(1); }
 
-@media (max-width:1024px){ .arch{ display:none; } }
-@media (prefers-reduced-motion:reduce){ .arch__packet{ display:none; } }
+/* tablets and phones: the orb moves behind the heading, larger and
+   dimmer, so the text stays readable and nothing overflows */
+@media (max-width:1024px){
+  .orb{ width:min(115vw, 640px); right:-34%; top:4%; transform:scale(.92); }
+  .orb.is-in{ opacity:.5; transform:none; }
+}
+@media (max-width:560px){
+  .orb{ right:-48%; top:2%; }
+  .orb.is-in{ opacity:.42; }
+}

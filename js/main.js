@@ -250,6 +250,17 @@ function splitTitle() {
       span.appendChild(c);
     });
 
+    /* background-clip:text cannot paint through children that are
+       mid-animation (each gets its own layer), so the gradient word
+       vanished. Once its letters land, collapse them back to plain text. */
+    if (span.classList.contains("grad")) {
+      const settle = () => { span.textContent = word; };
+      const lastChar = span.lastChild;
+      lastChar.addEventListener("animationend", settle, { once: true });
+      setTimeout(settle, 6000);
+      if (REDUCED) settle();
+    }
+
     el.appendChild(span);
     if (w < words.length - 1) el.appendChild(document.createTextNode(" "));
   });
@@ -806,109 +817,6 @@ function contactForm() {
 }
 
 /* =============================================================
-   SIGNATURE: live architecture diagram
-   Packets travel the real SVG paths via getPointAtLength, so the
-   motion follows the curves exactly rather than approximating them.
-   Nodes brighten when a packet lands, and when the cursor nears.
-   ============================================================= */
-function architecture() {
-  const svg   = $("#arch");
-  const layer = $("#archPackets");
-  if (!svg || !layer) return;
-
-  const nodes = {};
-  $$(".arch__node", svg).forEach((n) => { nodes[n.dataset.node] = { el: n, p: 0 }; });
-
-  const paths = $$(".arch__edge", svg);
-  if (REDUCED || !paths.length) return;      // the static diagram stands on its own
-
-  const edges = paths.map((el) => ({ el, len: el.getTotalLength() }));
-
-  /* edge index, direction, speed (laps/sec), start phase, node it lands on */
-  const SPEC = [
-    { e: 0, dir:  1, sp: .42, t: .00, to: "api"    },
-    { e: 0, dir: -1, sp: .30, t: .55, to: "client" },
-    { e: 1, dir:  1, sp: .38, t: .20, to: "mongo"  },
-    { e: 1, dir: -1, sp: .28, t: .78, to: "api"    },
-    { e: 2, dir:  1, sp: .46, t: .45, to: "redis"  },
-    { e: 3, dir:  1, sp: .55, t: .12, to: "jwt"    }
-  ];
-
-  const NS = "http://www.w3.org/2000/svg";
-  const packets = SPEC.map((s) => {
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("r", "3");
-    c.setAttribute("class", "arch__packet");
-    layer.appendChild(c);
-    return Object.assign({}, s, { el: c });
-  });
-
-  /* Cursor proximity is measured in viewport space and read from window
-     events, so elements stacked above the diagram cannot swallow it. */
-  let mx = -9999, my = -9999, centers = null;
-  addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  const invalidate = () => { centers = null; };
-  addEventListener("resize", invalidate, { passive: true });
-  addEventListener("scroll", invalidate, { passive: true });
-
-  function measure() {
-    centers = {};
-    for (const k in nodes) {
-      const r = nodes[k].el.getBoundingClientRect();
-      centers[k] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
-  }
-
-  /* Stop the loop entirely once the hero scrolls away. */
-  let running = false, last = 0;
-  function start() {
-    if (running) return;
-    running = true;
-    last = performance.now();
-    requestAnimationFrame(frame);
-  }
-
-  function frame(now) {
-    if (!running) return;
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-
-    packets.forEach((pk) => {
-      pk.t += pk.sp * dt;
-      if (pk.t >= 1) {
-        pk.t -= 1;
-        const n = nodes[pk.to];
-        if (n) n.p = 1;
-      }
-      const edge = edges[pk.e];
-      const at   = pk.dir === 1 ? pk.t : 1 - pk.t;
-      const pt   = edge.el.getPointAtLength(at * edge.len);
-      pk.el.setAttribute("cx", pt.x.toFixed(1));
-      pk.el.setAttribute("cy", pt.y.toFixed(1));
-    });
-
-    if (!centers) measure();
-    for (const k in nodes) {
-      const n = nodes[k];
-      const c = centers[k];
-      if (c) {
-        const d = Math.hypot(mx - c.x, my - c.y);
-        if (d < 170) n.p = Math.max(n.p, 1 - d / 170);
-      }
-      n.p *= 0.945;
-      n.el.style.setProperty("--p", n.p.toFixed(3));
-    }
-
-    requestAnimationFrame(frame);
-  }
-
-  new IntersectionObserver(([en]) => {
-    if (en.isIntersecting) start();
-    else running = false;
-  }, { threshold: 0 }).observe(svg);
-}
-
-/* =============================================================
    11. SHOWCASE EFFECTS
    ============================================================= */
 /* --- line-mask reveal on headings --------------------------- */
@@ -1114,7 +1022,6 @@ nav();
 cursor();
 magnetic();
 typewriter();
-architecture();
 contactForm();
 effects();
 loadGitHub();
