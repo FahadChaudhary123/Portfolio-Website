@@ -100,7 +100,7 @@ const CONFIG = {
     "Frontend": ["React.js", "Next.js", "React Native", "Redux", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"],
     "Backend":  ["Node.js", "Express.js", "NestJS", "REST APIs", "JWT Auth", "BullMQ", "Redis"],
     "Database": ["MongoDB", "MongoDB Atlas", "PostgreSQL"],
-    "AI / Agents": ["Python", "Gemini API", "OpenAI", "Tool Calling", "Multi-Agent Systems", "RAG", "Speech-to-Text / TTS", "Evals"],
+    "AI / Agents": ["Agentic AI", "AI Automation", "Python", "Gemini API", "OpenAI", "Tool Calling", "Multi-Agent Systems", "RAG", "Speech-to-Text / TTS", "Evals"],
     "Tools":    ["Git", "GitHub", "Bitbucket", "Docker", "Postman", "Figma", "Vercel", "VS Code"],
     "Practice": ["Agile", "Debugging", "API Integration", "Problem-Solving", "Manual Testing"]
   },
@@ -115,9 +115,11 @@ const CONFIG = {
         "Work as a MERN Stack Developer on real estate web applications.",
         "Designed and implemented a Provident Fund feature for financial tracking.",
         "Developed full-stack modules using MongoDB, Express.js, React.js and Node.js.",
-        "Performed manual testing to ensure system reliability and bug-free deployment."
+        "Performed manual testing to ensure system reliability and bug-free deployment.",
+        "Working on agentic AI: building AI agents in Python with LLM APIs, tool calling and the core agent loop.",
+        "Exploring AI agents that act as coding assistants and code reviewers, and AI automation to speed up development work."
       ],
-      stack: ["MongoDB", "Express.js", "React.js", "Node.js"]
+      stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Agentic AI", "AI Automation"]
     },
     {
       role:    "Software Engineer Intern",
