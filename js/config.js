@@ -181,7 +181,7 @@ const CONFIG = {
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],
       status: "In progress",
-      repo: "", demo: ""
+      repo: "", demo: "https://amaanat-web.vercel.app"
     },
     {
       title: "Learning Management System",
