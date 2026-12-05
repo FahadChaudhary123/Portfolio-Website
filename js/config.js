@@ -15,17 +15,18 @@ const CONFIG = {
     "Associate Software Engineer",
     "MERN Stack Developer",
     "Next.js Developer",
+    "AI Agent Builder",
     "Full-Stack Engineer"
   ],
 
   tagline: "MERN Stack and Next.js developer building scalable, secure full-stack " +
            "applications — from role-based auth and REST APIs to responsive, " +
-           "pixel-perfect interfaces.",
+           "pixel-perfect interfaces — and now agentic AI with Python and Gemini.",
 
   /* ---------- GitHub ---------- */
   github: "FahadChaudhary123",
 
-  featured: ["Learning-Management-System", "Positivus", "Authentication"],
+  featured: ["gemini-agent-lab", "AI_Voice_agent", "Learning-Management-System", "Furniro"],
   hidden:   ["FahadChaudhary123"],
   showForks: false,
   maxProjects: 12,
@@ -81,7 +82,10 @@ const CONFIG = {
     "Before that I built a Learning Management System and a full-stack e-commerce " +
     "app during internships at IIFA TECH, and sharpened my front-end eye converting " +
     "designs into pixel-perfect UI at Integriti. I care about clean code, secure " +
-    "APIs and interfaces that feel fast."
+    "APIs and interfaces that feel fast.",
+    "Lately I've been building AI agents from scratch in Python on the Gemini API: a " +
+    "multi-agent research team with RAG, human approval and evals, and a bilingual " +
+    "English/Urdu voice assistant. Both are live on Vercel."
   ],
 
   facts: [
@@ -96,6 +100,7 @@ const CONFIG = {
     "Frontend": ["React.js", "Next.js", "React Native", "Redux", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"],
     "Backend":  ["Node.js", "Express.js", "NestJS", "REST APIs", "JWT Auth", "BullMQ", "Redis"],
     "Database": ["MongoDB", "MongoDB Atlas", "PostgreSQL"],
+    "AI / Agents": ["Python", "Gemini API", "OpenAI", "Tool Calling", "Multi-Agent Systems", "RAG", "Speech-to-Text / TTS", "Evals"],
     "Tools":    ["Git", "GitHub", "Bitbucket", "Docker", "Postman", "Figma", "Vercel", "VS Code"],
     "Practice": ["Agile", "Debugging", "API Integration", "Problem-Solving", "Manual Testing"]
   },
@@ -156,6 +161,20 @@ const CONFIG = {
      `demo` adds a live-site button. `status` shows a small label instead. */
   projects: [
     {
+      title: "Gemini Agent Lab — AI Agents from Scratch",
+      description: "AI agents built from zero in Python, stage by stage: a tool-calling chat agent with memory, async parallel tools, plan-and-execute, a web and PDF research agent, RAG with conversation compaction, a multi-agent team checked by a critic, and a production agent with traces, rate limits, human approval and evals. Deployed on Vercel with login and Upstash Redis.",
+      stack: ["Python", "Gemini API", "RAG", "Multi-Agent", "Upstash Redis", "Vercel"],
+      repo: "gemini-agent-lab",
+      demo: "https://gemini-agent-lab.vercel.app"
+    },
+    {
+      title: "AI Voice Agent — English / Urdu",
+      description: "Bilingual voice assistant: speech recognition, Gemini and gTTS, with text, push-to-talk and hands-free modes, a wake word, barge-in interruption with echo detection, optional offline Whisper and learning from corrections. Runs as a desktop app and in the browser.",
+      stack: ["Python", "Gemini API", "Speech Recognition", "gTTS", "Whisper", "Flask"],
+      repo: "AI_Voice_agent",
+      demo: "https://ai-voice-agent-jade-chi.vercel.app"
+    },
+    {
       title: "Amaanat — School Management SaaS",
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],
@@ -203,6 +222,12 @@ const CONFIG = {
       stack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
       status: "Private repo",
       repo: "", demo: ""
+    },
+    {
+      title: "Furniro — Furniture Storefront",
+      description: "Responsive furniture e-commerce storefront with an Express API, a persistent guest cart, unit and Playwright end-to-end tests, performance budgets and automated SEO checks.",
+      stack: ["React 19", "Vite", "Tailwind CSS", "Express", "Playwright"],
+      repo: "Furniro", demo: ""
     },
     {
       title: "Positivus — Marketing Site",
