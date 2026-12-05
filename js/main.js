@@ -956,12 +956,20 @@ function backToTop() {
     scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" })
   );
 
-  return function update() {
+  /* On narrow screens the floating button sat on top of the form's
+     Send button, so step aside while the form is on screen. */
+  let formInView = false;
+  const form = $("#contactForm");
+  if (form) new IntersectionObserver(([en]) => { formInView = en.isIntersecting; update(); }).observe(form);
+  const narrow = matchMedia("(max-width: 820px)");
+
+  function update() {
     const max = document.documentElement.scrollHeight - innerHeight;
     const p   = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
-    btn.classList.toggle("is-on", scrollY > 500);
+    btn.classList.toggle("is-on", scrollY > 500 && !(formInView && narrow.matches));
     if (arc) arc.style.strokeDashoffset = String(C * (1 - p));
-  };
+  }
+  return update;
 }
 
 /* --- cursor grows into a labelled disc over cards ----------- */
