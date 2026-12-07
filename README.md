@@ -77,7 +77,7 @@ detects which one you configured.
 
 ### Option A -- Web3Forms (fastest, ~60 seconds)
 
-1. Open <https://web3forms.com>, enter `fchaudhary043@gmail.com`
+1. Open <https://web3forms.com>, enter `webbyfahad@gmail.com`
 2. They email you an access key (a UUID). No account, no password.
 3. Paste it into `js/config.js`:
 

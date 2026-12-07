@@ -41,7 +41,7 @@ const CONFIG = {
   },
 
   /* ---------- Contact ---------- */
-  email:  "fchaudhary043@gmail.com",
+  email:  "webbyfahad@gmail.com",
   phone:  "0323-9596000",
   resume: "assets/resume.pdf",
   photo:  "assets/profile.jpg",   // shown in About; GitHub avatar is only a fallback
@@ -57,7 +57,7 @@ const CONFIG = {
      Two options. Pick either one; the form detects which you used.
 
      A) Web3Forms - fastest, ~60 seconds
-        1. Open https://web3forms.com, enter fchaudhary043@gmail.com
+        1. Open https://web3forms.com, enter webbyfahad@gmail.com
         2. They email you an access key (a UUID). Paste it below.
         3. Leave formEndpoint as the api.web3forms.com URL.
         Free tier: 250 messages/month. The key is visible in page source

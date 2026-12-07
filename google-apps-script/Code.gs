@@ -17,7 +17,7 @@
  * Gmail sending quota on a free account is 100 emails/day. Plenty.
  */
 
-var RECIPIENT = "fchaudhary043@gmail.com";
+var RECIPIENT = "webbyfahad@gmail.com";
 
 // Optional: paste a Google Sheet ID here to also log every message.
 // Leave "" to only send email.
