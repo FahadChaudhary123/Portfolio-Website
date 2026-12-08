@@ -189,7 +189,9 @@ chapters(0);
   async function shoeBuffer() {
     const embedded = document.getElementById('shoe-data');
     if (embedded) { const s = atob(embedded.textContent.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
-    const res = await fetch('assets/runner.glb'); if (!res.ok) throw new Error('HTTP ' + res.status);
+    // works at /kore, /kore/ and /kore/index.html (a clean URL without a trailing slash would otherwise resolve to /assets/)
+    const here = location.pathname, dirFix = here.endsWith('/') || /\.html?$/.test(here) ? '' : here.split('/').pop() + '/';
+    const res = await fetch(dirFix + 'assets/runner.glb'); if (!res.ok) throw new Error('HTTP ' + res.status);
     const total = +res.headers.get('content-length') || 0, rd = res.body.getReader(), parts = []; let got = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; lbar.style.width = (total ? got / total * 100 : Math.min(95, got / 35000)) + '%'; }
     const out = new Uint8Array(got); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; }); return out.buffer;
