@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brim Cola — Filled to the brim</title>
+<meta name="claude:search" content="A premium 3D landing page for a fictional cola brand. A glossy real-time 3D soda can floats over a full-screen flavour colour with a giant flavour word behind it, surrounded by ice, cherries or lime slices; arrows switch flavours and scrolling moves the can through a story, stats and a four-can lineup. Similar to award-style drink product sites and soda brand hero sliders.">
+<meta name="description" content="Brim is a concept cola brand: four flavours, one very cold can. A 3D product site made as a portfolio piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, cold, glossy — a soda ad at full volume.
+   IDEA: a vending-machine poster where each flavour takes over the whole wall.
+   PICTURE: one real 3D can, condensation on its label, ice and fruit floating around it.
+   COLOUR/TYPE: one flat flavour colour floods the page; Anton for giant words, Shrikhand for the wordmark, Inter for text.
+   LAYOUT: hero slider, then the can travels through story, stats and a four-can lineup. */
+html,body{background:var(--bg);margin:0}
+:root{--bg:#b3121b;--ink:#fff;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.28);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:color .6s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bgfill{position:fixed;inset:0;background:var(--bg);z-index:0}
+.wipe{position:fixed;inset:0;z-index:0;clip-path:inset(0 0 0 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+main{position:relative;z-index:3}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+</style>
+</head>
+<body>
+<div class="bgfill" id="bgfill"></div>
+<div class="wipe" id="wipe"></div>
+
+<!-- giant words: absolute so they scroll with the hero, under the canvas -->
+<style>
+.words{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:1;overflow:hidden;pointer-events:none}
+.word{position:absolute;left:50%;top:50%;font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.86;white-space:nowrap;color:#fff;opacity:0;transform:translate(-50%,-52%);letter-spacing:.01em;will-change:transform,opacity}
+.word.on{opacity:1}
+</style>
+<div class="words" aria-hidden="true" id="words"></div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+  <style>
+  .nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);gap:16px}
+  .logo{font-family:Shrikhand,cursive;font-size:30px;text-decoration:none;line-height:1}
+  .links{display:flex;gap:28px;font-size:15px;font-weight:500}
+  .links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s}
+  .pill:hover{transform:scale(1.05)}
+  @media(max-width:700px){.links{display:none}.logo{font-size:26px}.nav .pill{padding:0 16px}}
+  </style>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Brim home">Brim</a>
+    <nav class="links" aria-label="Main"><a href="#flavours">Flavours</a><a href="#story">Story</a><a href="#lineup">Lineup</a></nav>
+    <a class="pill" href="#lineup">Find a can</a>
+  </header>
+
+  <style>
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px}
+  .spot{position:absolute;pointer-events:none}
+  #spot-hero{left:50%;top:50%;width:32vh;height:64vh;transform:translate(-50%,-47%)}
+  .hero-note{position:absolute;left:max(4vw,16px);bottom:clamp(24px,5vh,48px);max-width:300px;font-size:15px;color:var(--soft)}
+  .hero-note b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+  .flv{position:absolute;left:50%;bottom:clamp(24px,5vh,48px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.14);backdrop-filter:blur(8px)}
+  .flv button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;opacity:.75;transition:background .3s,opacity .3s,color .3s}
+  .flv button[aria-pressed=true]{background:var(--ink);color:var(--bg);opacity:1}
+  .arrows{position:absolute;right:max(4vw,16px);bottom:clamp(24px,5vh,48px);display:flex;gap:10px}
+  .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+  .arrows button:hover{background:rgba(255,255,255,.12)}
+  .tag{position:absolute;left:max(4vw,16px);top:96px;font-size:13px;color:var(--soft);max-width:260px}
+  @media(max-width:900px){.hero-note{display:none}}
+  @media(max-width:600px){#spot-hero{width:20vh;height:38vh;transform:translate(-50%,-62%)}.flv{bottom:96px}.flv button{padding:0 11px;font-size:13px}.arrows{left:50%;right:auto;transform:translateX(-50%);bottom:28px}}
+  </style>
+  <section class="hero" id="top" aria-label="Brim flavours">
+    <div class="spot" id="spot-hero"></div>
+    <p class="tag">Concept brand · a 3D portfolio piece</p>
+    <div class="hero-note" id="note"><b>Original</b>Kola nut, cane sugar and a twist of citrus, carbonated twice.</div>
+    <div class="flv" id="flavours" role="group" aria-label="Choose a flavour"></div>
+    <div class="arrows">
+      <button id="prev" aria-label="Previous flavour"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button id="next" aria-label="Next flavour"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+  </section>
+
+  <style>
+  .band{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:120px max(5vw,16px)}
+  .band h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,7vw,104px);line-height:.92;margin:0 0 24px;text-wrap:balance}
+  .band p{font-size:17px;max-width:30em;color:var(--soft);margin:0 0 14px}
+  .band .spot{position:relative;height:70vh;width:100%}
+  .rev .copy{order:2}
+  @media(max-width:760px){.band{grid-template-columns:1fr;padding:96px 20px;gap:0;align-content:start}.band .spot{height:36vh;order:-1;margin-bottom:28px}.rev .copy{order:2}}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+  .stat{border-top:2px solid var(--line);padding-top:12px}
+  .stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1;white-space:nowrap}
+  .stat span{font-size:14px;color:var(--soft)}
+  .small{font-size:13px!important;opacity:.8}
+  </style>
+  <section class="band" id="story">
+    <div class="copy">
+      <h2>Cola, made the slow way.</h2>
+      <p>Brim starts with kola nut, real cane sugar, citrus oils and a pinch of warm spice. Then we carbonate it twice, so the first sip bites back.</p>
+      <p>Pour it over ice and it keeps its fizz to the last drop. That is the whole idea: filled to the brim, all the way down.</p>
+    </div>
+    <div class="spot" id="spot-story"></div>
+  </section>
+
+  <section class="band rev" id="stats">
+    <div class="spot" id="spot-stats"></div>
+    <div class="copy">
+      <h2>Small can. Big bite.</h2>
+      <p>Every can is chilled cold enough to frost, sealed tight, and sized for one perfect break.</p>
+      <div class="stats">
+        <div class="stat"><b>330 ml</b><span>One can, one break</span></div>
+        <div class="stat"><b>2×</b><span>Carbonated twice</span></div>
+        <div class="stat"><b>4</b><span>Flavours to pick from</span></div>
+      </div>
+      <p class="small" style="margin-top:22px">Sample brand copy for a concept design.</p>
+    </div>
+  </section>
+
+  <style>
+  .lineup{position:relative;min-height:100vh;min-height:100svh;padding:120px max(5vw,16px) 60px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .lineup h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,7vw,104px);line-height:.92;margin:0 0 12px}
+  .lineup>p{color:var(--soft);margin:0 0 20px;font-size:17px}
+  .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(1100px,100%);flex:1;min-height:52vh}
+  .slot{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0 0 8px}
+  .slot .spot{position:relative;flex:1;width:100%}
+  .slot b{font-size:17px}.slot span{font-size:13px;color:var(--soft)}
+  .slot[aria-pressed=true] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;width:100%;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:left}
+  @media(max-width:600px){.slot span{display:none}.slots{min-height:40vh}}
+  </style>
+  <section class="lineup" id="lineup">
+    <h2>Pick your fizz.</h2>
+    <p>Tap a can to make it yours.</p>
+    <div class="slots" id="slots"></div>
+    <a class="pill" href="#top" style="margin-top:28px">Back to the top</a>
+    <div class="foot"><span>Brim is a concept brand made for a design portfolio. Not a real product.</span><span>Designed and built by <a href="/">Fahad Taj</a></span></div>
+  </section>
+</main>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+{
+const FL = [
+  {key:'original', name:'Original', bg:'#b3121b', can:'#e0242b', ink:'#ffffff', label:'#ffffff', note:'Kola nut, cane sugar and a twist of citrus, carbonated twice.', short:'The classic'},
+  {key:'cherry',   name:'Cherry',   bg:'#420b1c', can:'#97163a', ink:'#ffffff', label:'#ffe3ea', note:'Dark cherry folded into the original. Deep, sweet and a little wild.', short:'Dark and sweet'},
+  {key:'lime',     name:'Lime',     bg:'#1c5a2b', can:'#4fae3b', ink:'#ffffff', label:'#f3ffe9', note:'A hard squeeze of fresh lime for an extra sharp finish.', short:'Sharp and bright'},
+  {key:'vanilla',  name:'Vanilla',  bg:'#dcbb8c', can:'#f4e6c9', ink:'#2b170c', label:'#6a3415', note:'Smooth vanilla bean rounds off the bite. Cola, softened.', short:'Smooth and creamy'}
+];
+let active = 0;
+const root = document.documentElement;
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- HTML: words, flavour buttons, slots ---------- */
+const wordsEl = $('#words');
+FL.forEach((f, i) => {
+  const w = document.createElement('div'); w.className = 'word' + (i === 0 ? ' on' : ''); w.textContent = f.name; w.style.color = f.key === 'vanilla' ? '#fff8ec' : '#fff';
+  wordsEl.appendChild(w);
+  const b = document.createElement('button'); b.textContent = f.name; b.setAttribute('aria-pressed', i === 0); b.onclick = () => go(i);
+  $('#flavours').appendChild(b);
+  const s = document.createElement('button'); s.className = 'slot'; s.setAttribute('aria-pressed', i === 0); s.setAttribute('aria-label', f.name + ' flavour');
+  s.innerHTML = '<div class="spot"></div><b></b><span></span>';
+  s.querySelector('b').textContent = f.name; s.querySelector('span').textContent = f.short;
+  s.onclick = () => go(i);
+  $('#slots').appendChild(s);
+});
+const words = [...wordsEl.children];
+function sizeWords() {
+  const c = document.createElement('canvas').getContext('2d');
+  words.forEach(w => {
+    c.font = '100px Anton, Impact, sans-serif';
+    const m = c.measureText(w.textContent.toUpperCase()).width;
+    const fs = Math.min(innerHeight * 0.46, (innerWidth * 0.94) / m * 100);
+    w.style.fontSize = fs + 'px';
+  });
+}
+sizeWords(); addEventListener('resize', sizeWords);
+document.fonts && document.fonts.ready.then(sizeWords);
+
+function applyTheme(f) {
+  root.style.setProperty('--bg', f.bg); root.style.setProperty('--ink', f.ink);
+  root.style.setProperty('--soft', f.key === 'vanilla' ? 'rgba(43,23,12,.74)' : 'rgba(255,255,255,.74)');
+  root.style.setProperty('--line', f.key === 'vanilla' ? 'rgba(43,23,12,.25)' : 'rgba(255,255,255,.28)');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', f.bg);
+}
+
+/* ---------- flavour change (HTML side) ---------- */
+let busy = false, three = null;
+function go(i) {
+  i = (i + FL.length) % FL.length;
+  if (i === active || busy) return;
+  const dir = i > active || (active === FL.length - 1 && i === 0) ? 1 : -1;
+  const prev = active; active = i; busy = true;
+  const f = FL[i], wipe = $('#wipe');
+  document.querySelectorAll('#flavours button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  document.querySelectorAll('.slot').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('#note').innerHTML = '<b></b>'; $('#note b').textContent = f.name; $('#note').append(f.note);
+  // word slide
+  const ow = words[prev], nw = words[i];
+  if (!reduced) {
+    ow.animate([{transform:'translate(-50%,-52%)',opacity:1},{transform:`translate(${-50 - 30*dir}%,-52%)`,opacity:0}], {duration:700, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'});
+    nw.animate([{transform:`translate(${-50 + 30*dir}%,-52%)`,opacity:0},{transform:'translate(-50%,-52%)',opacity:1}], {duration:900, delay:200, easing:'cubic-bezier(.2,.8,.2,1)', fill:'forwards'});
+  }
+  ow.classList.remove('on'); nw.classList.add('on');
+  // panel wipe
+  wipe.style.background = f.bg;
+  const from = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+  const done = () => { applyTheme(f); wipe.style.clipPath = from; busy = false; };
+  if (reduced) { done(); } else {
+    wipe.animate([{clipPath:from},{clipPath:'inset(0 0 0 0)'}], {duration:800, easing:'cubic-bezier(.7,0,.2,1)'}).finished.then(done);
+    setTimeout(() => { root.style.setProperty('--ink', f.ink); }, 400);
+  }
+  three && three.change(prev, i, dir);
+}
+$('#prev').onclick = () => go(active - 1);
+$('#next').onclick = () => go(active + 1);
+addEventListener('keydown', e => { if (scrollY < innerHeight * .6) { if (e.key === 'ArrowRight') go(active + 1); if (e.key === 'ArrowLeft') go(active - 1); } });
+let tx = null;
+$('.hero').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+$('.hero').addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) go(active + (d < 0 ? 1 : -1)); tx = null; }, {passive:true});
+
+/* ---------- 3D ---------- */
+(async () => {
+  let THREE, RoomEnvironment;
+  try {
+    THREE = await import('three');
+    ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+  } catch (e) { return; }
+  const canvas = $('#gl');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 5, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(4, 2, -3); scene.add(rim);
+
+  const FOV = 30, CZ = 14;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+  camera.position.set(0, 0, CZ);
+  const visH = 2 * CZ * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  let wpp = 1;
+
+  try { await Promise.race([Promise.all([document.fonts.load('200px Shrikhand'), document.fonts.load('800 60px Inter')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+
+  /* --- label texture --- */
+  const R = 0.87, BODY_H = 2.6, CAN_H = 3.3;
+  function labelTex(f) {
+    const W = 2048, H = Math.round(W / (2 * Math.PI * R / BODY_H));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = f.can; g.fillRect(0, 0, W, H);
+    // soft vertical shading baked in for depth
+    const sh = g.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, 'rgba(0,0,0,.18)'); sh.addColorStop(.12, 'rgba(0,0,0,0)'); sh.addColorStop(.88, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.22)');
+    g.fillStyle = sh; g.fillRect(0, 0, W, H);
+    // bubble dots pattern
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    g.strokeStyle = f.label; for (let i = 0; i < 70; i++) { g.globalAlpha = .12 + rnd() * .18; g.lineWidth = 3; g.beginPath(); g.arc(rnd() * W, H * .2 + rnd() * H * .7, 6 + rnd() * 26, 0, 7); g.stroke(); }
+    g.globalAlpha = 1;
+    // bands
+    g.fillStyle = f.label; g.fillRect(0, H * .055, W, 6); g.fillRect(0, H * .935, W, 6);
+    g.font = '700 26px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let x = 64; x < W; x += 256) g.fillText('BRIM · COLA', x, H * .03 + 4);
+    // wordmark at front (u = 0.5)
+    g.save(); g.translate(W / 2, H * .47); g.rotate(-.07);
+    let fs = H * .3; g.font = `${fs}px Shrikhand, cursive`; fs *= Math.min(1, 520 / g.measureText('Brim').width); g.font = `${Math.round(fs)}px Shrikhand, cursive`;
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillText('Brim', 6, 10);
+    g.fillStyle = f.label; g.fillText('Brim', 0, 0); g.restore();
+    g.fillStyle = f.label; g.letterSpacing = '8px'; let ls = H * .062; g.font = `800 ${ls}px Inter, sans-serif`;
+    ls *= Math.min(1, 470 / g.measureText(f.name.toUpperCase() + ' COLA').width); g.font = `800 ${Math.round(ls)}px Inter, sans-serif`;
+    g.fillText(f.name.toUpperCase() + ' COLA', W / 2, H * .74); g.letterSpacing = '0px';
+    g.font = `500 ${Math.round(H * .034)}px Inter, sans-serif`; g.globalAlpha = .85;
+    g.fillText('CARBONATED TWICE · 330 ML', W / 2, H * .83); g.globalAlpha = 1;
+    // back panel (u = 0 / 1 seam): side text
+    [0, W].forEach(x0 => {
+      g.font = `700 ${Math.round(H * .05)}px Inter, sans-serif`; g.fillStyle = f.label;
+      g.fillText('FILLED TO THE BRIM', x0, H * .4);
+      g.font = `400 ${Math.round(H * .034)}px Inter, sans-serif`; g.globalAlpha = .8;
+      g.fillText('Serve ice cold · Concept design', x0, H * .48); g.globalAlpha = 1;
+    });
+    // condensation droplets
+    for (let i = 0; i < 900; i++) {
+      const x = rnd() * W, y = rnd() * H, r = 1.5 + Math.pow(rnd(), 3) * 9;
+      g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.arc(x + r * .25, y + r * .35, r, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.32)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.arc(x - r * .35, y - r * .35, r * .28, 0, 7); g.fill();
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+  }
+
+  /* --- can --- */
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0xd9dde2, metalness: 1, roughness: .22, clearcoat: .4 });
+  const y0 = -CAN_H / 2, yb = y0 + 0.32, yt = yb + BODY_H;
+  const bottomPts = [[0, .1], [.5, .05], [.7, 0], [.8, .05], [.855, .2], [R, .32]].map(([x, y]) => new THREE.Vector2(x, y0 + y));
+  const topPts = [[R, 0], [.865, .07], [.8, .22], [.74, .34], [.745, .4], [.735, .43], [.7, .41], [.68, .36], [.5, .35], [0, .35]].map(([x, y]) => new THREE.Vector2(x, yt + y));
+  const bottomGeo = new THREE.LatheGeometry(bottomPts, 96), topGeo = new THREE.LatheGeometry(topPts, 96);
+  const bodyGeo = new THREE.CylinderGeometry(R, R, BODY_H, 128, 1, true, Math.PI, Math.PI * 2);
+  bodyGeo.translate(0, yb + BODY_H / 2, 0);
+  const tabGeo = new THREE.BoxGeometry(.3, .025, .5); tabGeo.translate(0, yt + .38, .16);
+  const holeGeo = new THREE.CircleGeometry(.09, 24); holeGeo.rotateX(-Math.PI / 2); holeGeo.translate(0, yt + .356, .36);
+  const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+
+  const cans = FL.map((f, i) => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(bodyGeo, new THREE.MeshPhysicalMaterial({ map: labelTex(f), metalness: .45, roughness: .32, clearcoat: 1, clearcoatRoughness: .18 }));
+    g.add(body, new THREE.Mesh(bottomGeo, metal), new THREE.Mesh(topGeo, metal), new THREE.Mesh(tabGeo, metal), new THREE.Mesh(holeGeo, new THREE.MeshBasicMaterial({ color: 0x111111 })));
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.8, .7), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+    sh.position.set(0, y0 - .05, 0); sh.rotation.x = -Math.PI / 2.6; g.add(sh); g.userData.shadow = sh;
+    g.visible = i === 0;
+    scene.add(g);
+    return { g, slide: 0, slideFrom: 0, slideTo: 0, t0: 0, spin: 0 };
+  });
+
+  /* --- floating props per flavour --- */
+  const ice = new THREE.MeshPhysicalMaterial({ color: 0xeef8ff, metalness: .05, roughness: .04, transparent: true, opacity: .26, clearcoat: 1, clearcoatRoughness: .02, ior: 1.31, specularIntensity: 1, envMapIntensity: 2.6, depthWrite: false });
+  const iceGeo = new THREE.BoxGeometry(.7, .7, .7, 2, 2, 2);
+  { const p = iceGeo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = .32 / Math.max(Math.abs(v.x), Math.abs(v.y), Math.abs(v.z)); v.lerp(v.clone().normalize().multiplyScalar(.45), .25); p.setXYZ(i, v.x, v.y, v.z); } iceGeo.computeVertexNormals(); }
+  const cherryMat = new THREE.MeshPhysicalMaterial({ color: 0x8a0a22, roughness: .18, clearcoat: 1, clearcoatRoughness: .05 });
+  const stemMat = new THREE.MeshStandardMaterial({ color: 0x4d6b23, roughness: .6 });
+  const limeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#2f8a1f'; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill();
+    g.fillStyle = '#eef6d8'; g.beginPath(); g.arc(256, 256, 232, 0, 7); g.fill();
+    for (let i = 0; i < 10; i++) { const a0 = i / 10 * Math.PI * 2 + .05, a1 = (i + 1) / 10 * Math.PI * 2 - .05; g.fillStyle = '#b6dc5a'; g.beginPath(); g.moveTo(256 + Math.cos((a0 + a1) / 2) * 24, 256 + Math.sin((a0 + a1) / 2) * 24); g.arc(256, 256, 212, a0, a1); g.closePath(); g.fill(); }
+    for (let i = 0; i < 90; i++) { const a = Math.random() * 7, r = 40 + Math.random() * 160; g.fillStyle = 'rgba(255,255,230,.5)'; g.beginPath(); g.ellipse(256 + Math.cos(a) * r, 256 + Math.sin(a) * r, 3, 9, a, 0, 7); g.fill(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const limeFace = new THREE.MeshPhysicalMaterial({ map: limeTex, roughness: .3, clearcoat: .8 });
+  const limeSide = new THREE.MeshStandardMaterial({ color: 0x2f8a1f, roughness: .45 });
+  const limeGeo = new THREE.CylinderGeometry(.62, .62, .14, 48);
+  const podMat = new THREE.MeshStandardMaterial({ color: 0x3a2214, roughness: .55 });
+  const podGeo = new THREE.CapsuleGeometry(.06, 1.7, 6, 14);
+  const flowerMat = new THREE.MeshPhysicalMaterial({ color: 0xfff4d6, roughness: .4, clearcoat: .4 });
+  const petalGeo = new THREE.SphereGeometry(.22, 24, 16); petalGeo.scale(1, .3, .55); petalGeo.translate(.24, 0, 0);
+
+  function make(type) {
+    const g = new THREE.Group();
+    if (type === 'ice') g.add(new THREE.Mesh(iceGeo, ice));
+    if (type === 'cherry') {
+      [[-.2, 0], [.22, -.08]].forEach(([x, y], k) => {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(.3, 40, 28), cherryMat); b.position.set(x, y, 0); b.scale.y = .92; g.add(b);
+        const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x, y + .26, 0), new THREE.Vector3(x * .4, .8, .05), new THREE.Vector3(0.02, 1.05, 0));
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, .022, 8), stemMat));
+      });
+    }
+    if (type === 'lime') g.add(new THREE.Mesh(limeGeo, [limeSide, limeFace, limeFace]));
+    if (type === 'pod') g.add(new THREE.Mesh(podGeo, podMat));
+    if (type === 'flower') { for (let k = 0; k < 5; k++) { const p = new THREE.Mesh(petalGeo, flowerMat); p.rotation.y = k / 5 * Math.PI * 2; g.add(p); } const c = new THREE.Mesh(new THREE.SphereGeometry(.08, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe2b33c })); c.position.y = .05; g.add(c); }
+    return g;
+  }
+  // x, y, z, scale, type  (x in "half-screen" units, scaled to the viewport)
+  const LAYOUT = {
+    original: [[-2.9, 1.5, -1, 1.1, 'ice'], [2.6, 1.9, -2, .9, 'ice'], [-2.3, -1.6, 1, 1.25, 'ice'], [2.9, -1.2, .5, 1.05, 'ice'], [-5.2, -3, 2, 1.4, 'ice'], [5.1, 2.9, 1.5, 1.2, 'ice']],
+    cherry:   [[-2.8, 1.5, -1, 1.1, 'cherry'], [2.7, 1.8, -1.5, .95, 'cherry'], [-2.4, -1.7, 1, 1.2, 'ice'], [2.8, -1.3, .5, 1.25, 'cherry'], [-5.1, -2.9, 2, 1.5, 'cherry'], [5.1, 2.9, 1.5, 1.2, 'ice']],
+    lime:     [[-2.9, 1.4, -1, 1.15, 'lime'], [2.6, 1.9, -1.5, .9, 'ice'], [-2.5, -1.6, 1, 1.1, 'ice'], [2.8, -1.3, .5, 1.2, 'lime'], [-5.1, -2.9, 2, 1.4, 'lime'], [5.1, 2.9, 1.5, 1.3, 'lime']],
+    vanilla:  [[-2.9, 1.5, -1, 1.1, 'flower'], [2.7, 1.7, -1.5, 1, 'pod'], [-2.4, -1.7, 1, 1.1, 'pod'], [2.8, -1.3, .5, 1.25, 'flower'], [-5.1, -2.9, 2, 1.4, 'ice'], [5.1, 2.9, 1.5, 1.4, 'flower']]
+  };
+  const props = FL.map((f, i) => {
+    const group = new THREE.Group();
+    LAYOUT[f.key].forEach(([x, y, z, s, type], k) => {
+      const m = make(type); m.userData = { x, y, z, s, k, rx: Math.random() * 6, ry: Math.random() * 6, rz: Math.random() * 6, sp: .2 + Math.random() * .3 };
+      m.scale.setScalar(s); group.add(m);
+    });
+    group.visible = i === 0; scene.add(group);
+    return { group, slide: i === 0 ? 0 : 99, from: 0, to: 0, t0: 0 };
+  });
+
+  /* --- bubbles --- */
+  const BN = 70, bub = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .32, clearcoat: 1 }), BN);
+  const bd = Array.from({ length: BN }, () => ({ x: (Math.random() - .5) * 12, y: (Math.random() - .5) * 8, z: Math.random() * 3 - 1, r: .03 + Math.random() * .08, v: .3 + Math.random() * .7 }));
+  scene.add(bub);
+
+  /* --- layout helpers --- */
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    wpp = visH / innerHeight;
+  }
+  addEventListener('resize', resize); resize();
+  const toWorld = (sx, sy) => [(sx - innerWidth / 2) * wpp, -(sy - innerHeight / 2) * wpp];
+  const spotInfo = el => { const r = el.getBoundingClientRect(); const [x, y] = toWorld(r.left + r.width / 2, r.top + r.height / 2); const s = Math.min(r.height * wpp / CAN_H, r.width * wpp / (R * 2.4)); return { x, y, s }; };
+  const sections = ['#top', '#story', '#stats', '#lineup'].map(s => $(s));
+  const spots = [$('#spot-hero'), $('#spot-story'), $('#spot-stats')];
+  const slotSpots = [...document.querySelectorAll('.slot .spot')];
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3), easeIn = t => t * t * t;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const KEY = [{ rz: 0, spin: 0, rx: .12 }, { rz: -.24, spin: Math.PI * 2, rx: .05 }, { rz: .26, spin: Math.PI * 4, rx: .08 }, { rz: 0, spin: Math.PI * 6, rx: .06 }];
+
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
+  /* --- flavour change (3D side) --- */
+  const DUR = reduced ? 1 : 1000;
+  three = {
+    change(prev, next, dir) {
+      const now = performance.now();
+      const pc = cans[prev], nc = cans[next];
+      pc.slideFrom = 0; pc.slideTo = -dir; pc.t0 = now; pc.mode = 'out';
+      nc.slideFrom = dir; nc.slideTo = 0; nc.t0 = now; nc.mode = 'in'; nc.g.visible = true; nc.spinStart = now;
+      const pp = props[prev], np = props[next];
+      pp.from = 0; pp.to = -dir; pp.t0 = now; pp.mode = 'out';
+      np.from = dir; np.to = 0; np.t0 = now; np.mode = 'in'; np.group.visible = true;
+    }
+  };
+  function slideVal(o, now) {
+    if (o.t0 === 0) return o.slide;
+    const t = Math.min((now - o.t0) / DUR, 1);
+    const v = lerp(o.slideFrom ?? o.from, o.slideTo ?? o.to, o.mode === 'out' ? easeIn(t) : easeOut(t));
+    if (t >= 1) { o.t0 = 0; o.slide = (o.mode === 'out' && o.group) ? 99 : 0; }
+    return v;
+  }
+
+  /* --- frame --- */
+  let last = performance.now(), time = 0;
+  const clock = () => {
+    requestAnimationFrame(clock);
+    const now = performance.now(), dt = Math.min((now - last) / 1000, .05); last = now;
+    if (document.hidden) return;
+    time += reduced ? 0 : dt;
+    mouse.sx += (mouse.x - mouse.sx) * .06; mouse.sy += (mouse.y - mouse.sy) * .06;
+
+    // scroll segment
+    const tops = sections.map(s => s.getBoundingClientRect().top);
+    let seg = 0; for (let i = 0; i < 3; i++) if (tops[i + 1] <= 0) seg = i + 1;
+    seg = Math.min(seg, 3);
+    let t = 0;
+    if (seg < 3) { const span = tops[seg + 1] - tops[seg]; t = Math.min(Math.max(-tops[seg] / span, 0), 1); }
+    const te = ease(t);
+    const pts = spots.map(spotInfo);
+    const slots = slotSpots.map(spotInfo);
+    const P = i => i < 3 ? pts[i] : slots[active];
+    const half = innerWidth * wpp / 2;
+
+    cans.forEach((c, i) => {
+      const sv = slideVal(c, now);
+      const isActive = i === active;
+      let x, y, s, rz, rx, spin, vis = true;
+      if (isActive || c.t0) {
+        // active (or sliding) can follows the story path
+        const a = seg < 3 ? P(seg) : P(3), b = seg < 3 ? P(seg + 1) : P(3);
+        const ka = KEY[seg], kb = KEY[Math.min(seg + 1, 3)];
+        x = lerp(a.x, b.x, te); y = lerp(a.y, b.y, te); s = lerp(a.s, b.s, te);
+        rz = lerp(ka.rz, kb.rz, te); rx = lerp(ka.rx, kb.rx, te); spin = lerp(ka.spin, kb.spin, te);
+        if (!isActive && seg >= 2) { const sl = slots[i]; const k = seg === 3 ? 1 : te; x = lerp(x, sl.x, k); y = lerp(y, sl.y, k); s = lerp(s, sl.s, k); }
+        x += sv * half * 1.6;
+        if (c.mode === 'in' && c.t0) spin += (1 - easeOut(Math.min((now - c.t0) / DUR, 1))) * Math.PI * 2 * -Math.sign(c.slideFrom || 1);
+      } else {
+        // other cans rise into the lineup
+        const sl = slots[i];
+        const k = seg === 3 ? 1 : seg === 2 ? te : 0;
+        vis = k > 0.001;
+        x = sl.x; y = lerp(sl.y - visH * 1.1, sl.y, easeOut(k)); s = sl.s; rz = 0; rx = .06; spin = Math.PI * 6 + (1 - k) * 2;
+      }
+      c.g.visible = vis && Math.abs(sv) < 50;
+      if (!c.g.visible) return;
+      const inHero = seg === 0 ? 1 - te : 0;
+      const idle = reduced ? 0 : Math.sin(time * .6 + i) * .5;
+      c.g.position.set(x, y + (reduced ? 0 : Math.sin(time * 1.2 + i) * .05 * s), 0);
+      c.g.scale.setScalar(s);
+      c.g.rotation.set(rx + mouse.sy * .18 * inHero, spin + idle * (seg === 3 ? .25 : 1) + mouse.sx * .5 * inHero, rz - mouse.sx * .06);
+      c.g.userData.shadow.material.opacity = seg === 3 ? 1 : inHero;
+    });
+
+    // props ride with the hero
+    const heroShift = -tops[0] * wpp;
+    const spread = Math.min(1, innerWidth / innerHeight / 1.6) * Math.max(.55, Math.min(1, innerWidth / 1100));
+    props.forEach((p, i) => {
+      const sv = slideVal(p, now);
+      p.group.visible = Math.abs(sv) < 50 && tops[0] > -innerHeight;
+      if (!p.group.visible) return;
+      p.group.children.forEach(m => {
+        const u = m.userData, depth = 1 + u.z * .25;
+        m.position.set(u.x * spread * (visH / 7.5) + sv * half * 2.2 * depth, u.y * (visH / 7.5) + heroShift * (1 + u.z * .12) + Math.sin(time * u.sp * 2 + u.k) * .12, u.z);
+        m.scale.setScalar(u.s * Math.max(.5, spread));
+        m.rotation.set(u.rx + time * u.sp * .6 + mouse.sy * .2, u.ry + time * u.sp + mouse.sx * .3, u.rz);
+      });
+    });
+
+    // bubbles
+    const mtx = new THREE.Matrix4();
+    bd.forEach((b, k) => {
+      b.y += b.v * dt * (reduced ? 0 : 1); if (b.y > 4.5) b.y = -4.5;
+      mtx.makeScale(b.r, b.r, b.r); mtx.setPosition(b.x * (innerWidth / innerHeight) * .6, b.y + heroShift, b.z);
+      bub.setMatrixAt(k, mtx);
+    });
+    bub.instanceMatrix.needsUpdate = true;
+
+    renderer.render(scene, camera);
+  };
+  requestAnimationFrame(clock);
+  canvas.style.opacity = 0; canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, fill: 'forwards' });
+})();
+}
+</script>
+</body>
+</html>
