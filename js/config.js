@@ -185,6 +185,13 @@ const CONFIG = {
       repo: "", demo: "/brim"
     },
     {
+      title: "Kore Glide — Cinematic 3D Product Reveal",
+      description: "Scroll-driven 3D product page for a concept running shoe. The camera flies around a real-time sneaker in a dark studio with a reflective floor, and changing colourway bursts the shoe into 30,000 glowing particles that reform in the new colour (surface sampling and a custom shader). Built with three.js, no build step.",
+      stack: ["Three.js", "WebGL", "GLSL Shaders", "JavaScript", "Responsive"],
+      status: "Concept design",
+      repo: "kore-glide-3d", demo: "/kore"
+    },
+    {
       title: "Amaanat — School Management SaaS",
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],

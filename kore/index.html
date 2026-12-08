@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kore Glide — Built for the long run</title>
+<meta name="claude:search" content="A cinematic 3D product reveal for a fictional running shoe. In a dark studio with a glossy floor and a light beam, scrolling flies the camera around a real-time 3D sneaker, close up on the knit, low along the foam and under the lifted sole. Changing colourway bursts the shoe into glowing particles that reform in the new colour. Similar to Apple-style scroll product pages and sneaker launch sites.">
+<meta name="description" content="Kore Glide is a concept running shoe shown as a cinematic, scroll-driven 3D reveal. A portfolio piece by Fahad Taj.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, cinematic, precise — a product reveal in a dark studio.
+   IDEA: a camera crew walking around one shoe on a glossy stage.
+   PICTURE: the real 3D shoe, a reflective floor, a light beam; colourway changes burst it into particles.
+   COLOUR/TYPE: near-black stage, one accent glow per colourway; Big Shoulders Display for titles, Manrope for text.
+   LAYOUT: a pinned scroll story in five chapters, then a short closing section. */
+:root{--bg:#09090b;--ink:#f4f4f5;--soft:rgba(244,244,245,.66);--line:rgba(255,255,255,.16);--acc:#2aa7ff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);transition:opacity .8s}
+.loader.done{opacity:0;pointer-events:none}
+.loader div{text-align:center;font-size:14px;color:var(--soft)}
+.loader b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:44px;color:var(--ink);letter-spacing:.06em;margin-bottom:6px}
+.bar{width:180px;height:2px;background:var(--line);margin:14px auto 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="loader" id="loader" role="status"><div><b>KORE</b><span id="ltext">Setting up the studio…</span><div class="bar"><i id="lbar"></i></div></div></div>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);gap:16px}
+.logo{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:28px;letter-spacing:.06em;text-decoration:none;line-height:1}
+.sw{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;background-clip:content-box;outline-offset:2px;transition:border-color .3s,transform .3s}
+.sw button[aria-pressed=true]{border-color:var(--ink);transform:scale(1.1)}
+.sw button:hover{transform:scale(1.15)}
+.rail{position:fixed;right:max(2.4vw,12px);top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:12px}
+.rail i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.rail i.on{background:var(--ink);transform:scale(1.5)}
+@media(max-width:600px){.sw span{display:none}.rail{display:none}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Kore home">KORE</a>
+  <div class="sw" role="group" aria-label="Colourway"><span id="swname">Midnight</span></div>
+</header>
+<div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<style>
+#track{position:relative;height:620vh;z-index:1}
+.chap{position:fixed;z-index:5;opacity:0;pointer-events:none;will-change:opacity,translate}
+.chap.live{pointer-events:auto}
+.c0{left:0;right:0;top:15vh;text-align:center;padding:0 16px}
+.c0 h1{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(64px,13vw,200px);line-height:.82;margin:0;letter-spacing:-.005em}
+.c0 p{color:var(--soft);font-size:17px;margin:14px 0 0}
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.side{left:max(6vw,20px);top:50%;width:min(400px,36vw);transform:translateY(-50%)}
+.side small{display:block;color:var(--acc);font-weight:800;font-size:14px;margin-bottom:10px;transition:color .6s}
+.side h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(52px,6.4vw,104px);line-height:.86;margin:0 0 18px}
+.side p{color:var(--soft);font-size:17px;margin:0}
+.c4{left:0;right:0;bottom:9vh;text-align:center;padding:0 16px}
+.c4 h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,6vw,92px);line-height:.86;margin:0 0 18px}
+.pick{display:inline-flex;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.pick button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:700;font-size:15px;opacity:.75;transition:background .3s,opacity .3s,color .3s}
+.pick button i{width:12px;height:12px;border-radius:50%}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);opacity:1}
+.c4 p{color:var(--soft);font-size:15px;margin:14px 0 0}
+@media(max-width:760px){
+  .side{left:20px;right:20px;width:auto;top:auto;bottom:7vh;transform:none}
+  .side h2{font-size:52px}.side p{font-size:16px}
+  .c0{top:13vh}.pick button{padding:0 13px;font-size:14px}
+}
+.after{position:relative;z-index:6;background:var(--bg);padding:110px max(5vw,20px) 40px;border-top:1px solid var(--line)}
+.after h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(48px,7vw,110px);line-height:.86;margin:0 0 18px;max-width:12ch}
+.after p{color:var(--soft);font-size:17px;max-width:34em;margin:0}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;margin-top:28px;transition:transform .25s}
+.cta:hover{transform:scale(1.05)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:90px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+</style>
+<main id="top">
+  <div id="track" aria-label="Kore Glide 1, scroll story">
+    <section class="chap c0"><h1>Kore Glide 1</h1><p>An everyday running shoe, shown live in 3D.</p></section>
+    <section class="chap side"><small>01 · Upper</small><h2>Knit that breathes.</h2><p>A one-piece knit upper that stretches with your foot, lets air through, and still holds its shape mile after mile.</p></section>
+    <section class="chap side"><small>02 · Midsole</small><h2>Foam that gives back.</h2><p>Soft on the landing, quick on the push-off. The foam midsole soaks up each step and springs straight back.</p></section>
+    <section class="chap side"><small>03 · Outsole</small><h2>Grip on wet streets.</h2><p>Turn it over: rows of small rubber pods bite on wet ground and flex with every stride.</p></section>
+    <section class="chap c4"><h2>Pick your colourway.</h2><div class="pick" id="pick" role="group" aria-label="Choose a colourway"></div><p id="cwnote">Deep blue knit, black heel and a bright white sole.</p></section>
+    <div class="hint" id="hint"><span>Scroll to explore</span><i></i></div>
+  </div>
+  <section class="after">
+    <h2>Built for the long run.</h2>
+    <p>Kore Glide 1 is a concept shoe made to show what a product launch page can feel like: one real 3D model, a scroll story, and a colourway change you can watch happen.</p>
+    <p style="margin-top:12px;font-size:13px">Sample product copy for a concept design.</p>
+    <a class="cta" href="#top">Watch it again</a>
+    <div class="foot">
+      <span>Kore is a concept brand made for a design portfolio. Not a real product.</span>
+      <span>3D shoe model “Materials Variants Shoe” © 2021 Shopify, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, logo removed.</span>
+      <span>Designed and built by <a href="https://fahad-taj-portfolio.vercel.app/" target="_blank" rel="noopener">Fahad Taj</a></span>
+    </div>
+  </section>
+</main>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+{
+const CW = [
+  {name:'Midnight', variant:0, acc:'#2aa7ff', glow:[.16,.55,1], note:'Deep blue knit, black heel and a bright white sole.'},
+  {name:'Beach',    variant:1, acc:'#ff9e8f', glow:[1,.55,.5],  note:'Soft blush knit with a black heel. Easy on the eye.'},
+  {name:'Street',   variant:2, acc:'#ff3b47', glow:[1,.2,.25],  note:'All black with red pops. Built for city miles.'}
+];
+let active = 0, three = null;
+const $ = s => document.querySelector(s), root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = matchMedia('(max-width: 760px)').matches;
+
+/* ---------- colourway controls ---------- */
+CW.forEach((c, i) => {
+  const s = document.createElement('button'); s.style.background = c.acc; s.setAttribute('aria-label', c.name + ' colourway'); s.setAttribute('aria-pressed', i === 0); s.onclick = () => pick(i); $('.sw').appendChild(s);
+  const b = document.createElement('button'); b.innerHTML = '<i></i><span></span>'; b.querySelector('i').style.background = c.acc; b.querySelector('span').textContent = c.name; b.setAttribute('aria-pressed', i === 0); b.onclick = () => pick(i); $('#pick').appendChild(b);
+});
+function pick(i) {
+  if (i === active || (three && three.busy())) return;
+  active = i; const c = CW[i];
+  document.querySelectorAll('.sw button, #pick button').forEach(b => b.setAttribute('aria-pressed', false));
+  $('.sw').children[i + 1].setAttribute('aria-pressed', true); $('#pick').children[i].setAttribute('aria-pressed', true);
+  $('#swname').textContent = c.name; $('#cwnote').textContent = c.note;
+  root.style.setProperty('--acc', c.acc);
+  three && three.change(i);
+}
+
+/* ---------- scroll progress & chapters ---------- */
+const track = $('#track'), chaps = [...document.querySelectorAll('.chap')], dots = [...document.querySelectorAll('.rail i')];
+const WIN = [[-1, 0, .1, .15], [.17, .22, .32, .37], [.39, .44, .52, .57], [.59, .64, .72, .77], [.82, .88, 2, 3]];
+let progress = 0, smooth = 0;
+function readScroll() { const max = track.offsetHeight - innerHeight; progress = Math.min(Math.max(scrollY / max, 0), 1); }
+addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', readScroll); readScroll();
+function chapters(p) {
+  chaps.forEach((el, i) => {
+    const [a, b, c, d] = WIN[i];
+    const o = p < a || p > d ? 0 : p < b ? (p - a) / (b - a) : p <= c ? 1 : 1 - (p - c) / (d - c);
+    el.style.opacity = o.toFixed(3);
+    el.style.translate = `0 ${((1 - o) * 24 * (p < b ? 1 : -1)).toFixed(1)}px`;
+    el.classList.toggle('live', o > .5);
+  });
+  const cur = WIN.findIndex(([a, b, c, d]) => p >= a && p <= d);
+  dots.forEach((d, i) => d.classList.toggle('on', i === Math.max(cur, 0)));
+  $('#hint').style.opacity = Math.max(0, 1 - p * 14).toFixed(2);
+}
+chapters(0);
+
+/* ---------- 3D ---------- */
+(async () => {
+  const lbar = $('#lbar'), ltext = $('#ltext');
+  const fail = msg => { ltext.textContent = msg; lbar.parentElement.remove(); };
+  let THREE, RoomEnvironment, GLTFLoader, MeshSurfaceSampler;
+  try {
+    THREE = await import('three');
+    ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+    ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
+    ({ MeshSurfaceSampler } = await import('three/addons/math/MeshSurfaceSampler.js'));
+  } catch (e) { return fail('The 3D view could not start. Check your internet connection.'); }
+  const canvas = $('#gl');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return fail('WebGL is not available in this browser.'); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x09090b, 1);
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x09090b, 9, 22);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = .55;
+  const key = new THREE.SpotLight(0xffffff, 60, 20, .45, .6, 1.4); key.position.set(0, 6, 1.5); key.target.position.set(0, 0, 0); scene.add(key, key.target);
+  const rimL = new THREE.DirectionalLight(0x2aa7ff, 1.6); rimL.position.set(-4, 1.5, -3); scene.add(rimL);
+  const front = new THREE.DirectionalLight(0xffffff, .7); front.position.set(2, 2, 5); scene.add(front);
+  const camera = new THREE.PerspectiveCamera(32, 1, .05, 60);
+
+  /* load the shoe; textures are decoded here without blob: links, so it works in sandboxed viewers */
+  async function shoeBuffer() {
+    const embedded = document.getElementById('shoe-data');
+    if (embedded) { const s = atob(embedded.textContent.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+    const res = await fetch('assets/runner.glb'); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = +res.headers.get('content-length') || 0, rd = res.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; lbar.style.width = (total ? got / total * 100 : Math.min(95, got / 35000)) + '%'; }
+    const out = new Uint8Array(got); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; }); return out.buffer;
+  }
+  async function decodeImage(blob) {
+    if (typeof createImageBitmap === 'function') { try { return await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); } catch (e) {} }
+    const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+    const img = new Image(); img.src = url; await img.decode(); return img;
+  }
+  let gltf, mats, images, plan;
+  try {
+    ltext.textContent = 'Loading the shoe…';
+    const buf = await shoeBuffer();
+    const dv = new DataView(buf), jlen = dv.getUint32(12, true);
+    const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jlen)));
+    const binStart = 20 + jlen + 8, binLen = dv.getUint32(20 + jlen, true);
+    const blobs = (json.images || []).map(im => { const bv = json.bufferViews[im.bufferView]; return new Blob([new Uint8Array(buf, binStart + (bv.byteOffset || 0), bv.byteLength)], { type: im.mimeType }); });
+    const src = t => t ? json.textures[t.index].source : null;
+    plan = json.materials.map(m => ({ base: src(m.pbrMetallicRoughness?.baseColorTexture), mr: src(m.pbrMetallicRoughness?.metallicRoughnessTexture), normal: src(m.normalTexture), occ: src(m.occlusionTexture) }));
+    json.materials.forEach(m => { if (m.pbrMetallicRoughness) { delete m.pbrMetallicRoughness.baseColorTexture; delete m.pbrMetallicRoughness.metallicRoughnessTexture; } delete m.normalTexture; delete m.occlusionTexture; delete m.emissiveTexture; });
+    delete json.textures; delete json.images; delete json.samplers;
+    const js = new TextEncoder().encode(JSON.stringify(json)), pad = new Uint8Array(Math.ceil(js.length / 4) * 4).fill(0x20); pad.set(js);
+    const total = 28 + pad.length + binLen, glb = new ArrayBuffer(total), g = new DataView(glb);
+    g.setUint32(0, 0x46546C67, true); g.setUint32(4, 2, true); g.setUint32(8, total, true); g.setUint32(12, pad.length, true); g.setUint32(16, 0x4E4F534A, true);
+    new Uint8Array(glb, 20).set(pad); g.setUint32(20 + pad.length, binLen, true); g.setUint32(24 + pad.length, 0x004E4942, true);
+    new Uint8Array(glb, 28 + pad.length).set(new Uint8Array(buf, binStart, binLen));
+    gltf = await new GLTFLoader().parseAsync(glb, '');
+    ltext.textContent = 'Unpacking textures…';
+    images = await Promise.all(blobs.map(decodeImage));
+    const cache = {};
+    const tex = (i, srgb) => { if (i == null) return null; const k = i + (srgb ? 's' : 'l'); if (!cache[k]) { const t = new THREE.Texture(images[i]); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true; cache[k] = t; } return cache[k]; };
+    mats = await Promise.all(plan.map(async (p, i) => {
+      const m = await gltf.parser.getDependency('material', i);
+      m.map = tex(p.base, true); m.normalMap = tex(p.normal, false); if (m.normalMap) m.normalScale.set(1, -1);
+      m.roughnessMap = m.metalnessMap = tex(p.mr, false); m.aoMap = tex(p.occ, false); m.needsUpdate = true; return m;
+    }));
+  } catch (e) { console.error(e); return fail(location.protocol === 'file:' && !document.getElementById('shoe-data') ? 'Open the standalone file, or run a local server, to see the shoe.' : 'Could not load the 3D shoe.'); }
+
+  /* normalise the shoe: length 2, centred */
+  const proto = gltf.scene;
+  const box = new THREE.Box3().setFromObject(proto), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const k = 2 / size.x; proto.scale.multiplyScalar(k); proto.position.sub(ctr.multiplyScalar(k));
+  const HGT = size.y * k, FLOOR = -HGT / 2;
+  proto.updateMatrixWorld(true);
+  let shoeMesh; proto.traverse(o => { if (o.isMesh && !shoeMesh) shoeMesh = o; });
+  shoeMesh.material = mats[0];
+  const shoe = new THREE.Group(); shoe.add(proto); scene.add(shoe);
+  const mirror = new THREE.Group(), mirrorShoe = proto.clone(true); mirror.add(mirrorShoe); mirror.matrixAutoUpdate = false; scene.add(mirror);
+  let mirrorMesh; mirrorShoe.traverse(o => { if (o.isMesh) mirrorMesh = o; });
+  const setVariant = v => { shoeMesh.material = mats[v]; mirrorMesh.material = mats[v]; };
+
+  /* stage: glossy floor that dims the mirrored shoe, back glow, light pool and beam, floating dust */
+  const radial = stops => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); const r = x.createRadialGradient(256, 256, 0, 256, 256, 256); stops.forEach(([o, col]) => r.addColorStop(o, col)); x.fillStyle = r; x.fillRect(0, 0, 512, 512); return new THREE.CanvasTexture(c); };
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshBasicMaterial({ color: 0x09090b, transparent: true, alphaMap: radial([[0, '#b4b4b4'], [.1, '#cfcfcf'], [.35, '#ffffff'], [1, '#ffffff']]) }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR + .001; scene.add(floor);
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(255,255,255,.9)'], [.25, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]), color: 0x2aa7ff, transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false }));
+  pool.rotation.x = -Math.PI / 2; pool.position.y = FLOOR + .004; scene.add(pool);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(26, 14), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(255,255,255,1)'], [.35, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]), color: 0x2aa7ff, transparent: true, opacity: .32, depthWrite: false, fog: false }));
+  glow.position.set(0, 2.2, -8); scene.add(glow);
+  const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uCol: { value: new THREE.Color(1, 1, 1) }, uA: { value: .16 } },
+    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+    fragmentShader: 'uniform vec3 uCol; uniform float uA; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float edge=pow(abs(dot(vN,vV)),1.6); float h=smoothstep(0.,1.,vUv.y)*smoothstep(1.,.75,vUv.y); gl_FragColor=vec4(uCol, edge*h*uA); }' });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.25, 2.3, 7.5, 48, 1, true), beamMat);
+  beam.position.y = FLOOR + 3.75; scene.add(beam);
+  const dust = (() => { const n = mobile ? 160 : 320, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const r = Math.sqrt(Math.random()) * 2, a = Math.random() * 6.28; p[i * 3] = Math.cos(a) * r; p[i * 3 + 1] = FLOOR + Math.random() * 6; p[i * 3 + 2] = Math.sin(a) * r; } g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ size: .018, color: 0xffffff, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); })();
+  scene.add(dust);
+
+  /* particles sampled from the shoe surface, coloured from each colourway's texture */
+  const N = mobile ? 14000 : 30000;
+  const sampler = new MeshSurfaceSampler(shoeMesh).build();
+  const pos = new Float32Array(N * 3), dir = new Float32Array(N * 3), rnd = new Float32Array(N), cols = CW.map(() => new Float32Array(N * 3));
+  const pix = CW.map(c => { const im = images[plan[c.variant].base], cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 256, 256); return x.getImageData(0, 0, 256, 256).data; });
+  const v = new THREE.Vector3(), nrm = new THREE.Vector3(), uv = new THREE.Vector2(), toShoe = shoeMesh.matrixWorld.clone(), nm = new THREE.Matrix3().getNormalMatrix(toShoe), out = new THREE.Vector3();
+  for (let i = 0; i < N; i++) {
+    sampler.sample(v, nrm, undefined, uv);
+    v.applyMatrix4(toShoe); nrm.applyMatrix3(nm).normalize();
+    pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z;
+    out.set(v.x, v.y + .15, v.z).normalize().multiplyScalar(.35).addScaledVector(nrm, .45).add(new THREE.Vector3((Math.random() - .5) * .5, (Math.random() - .35) * .5, (Math.random() - .5) * .5));
+    dir[i * 3] = out.x; dir[i * 3 + 1] = out.y; dir[i * 3 + 2] = out.z; rnd[i] = Math.random();
+    const px = Math.min(255, Math.floor(((uv.x % 1) + 1) % 1 * 256)), py = Math.min(255, Math.floor(((uv.y % 1) + 1) % 1 * 256)), o = (py * 256 + px) * 4;
+    cols.forEach((arr, c) => { arr[i * 3] = pix[c][o] / 255; arr[i * 3 + 1] = pix[c][o + 1] / 255; arr[i * 3 + 2] = pix[c][o + 2] / 255; });
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('aDir', new THREE.BufferAttribute(dir, 3)); pg.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
+  pg.setAttribute('aColA', new THREE.BufferAttribute(cols[0].slice(), 3)); pg.setAttribute('aColB', new THREE.BufferAttribute(cols[0].slice(), 3));
+  const pMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uS: { value: 1 }, uMix: { value: 0 }, uTime: { value: 0 }, uA: { value: 1 }, uPx: { value: renderer.getPixelRatio() }, uGlow: { value: new THREE.Color(.16, .55, 1) } },
+    vertexShader: `attribute vec3 aDir; attribute float aRnd; attribute vec3 aColA; attribute vec3 aColB;
+      uniform float uS, uMix, uTime, uPx; uniform vec3 uGlow; varying vec3 vC; varying float vS;
+      void main(){
+        float s = smoothstep(0., 1., clamp(uS * 1.25 - aRnd * .25, 0., 1.));
+        vec3 p = position + aDir * s * (.5 + aRnd * .8);
+        float a = s * (.6 + aRnd * 1.2);
+        p.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * p.xz;
+        p += vec3(sin(uTime*1.7 + aRnd*40.), cos(uTime*1.3 + aRnd*31.), sin(uTime*1.1 + aRnd*17.)) * .08 * s;
+        vec3 c = mix(aColA, aColB, smoothstep(aRnd * .5, aRnd * .5 + .5, uMix));
+        vC = mix(c * 1.15 + uGlow * .18, c * .5 + uGlow * 1.1, s);
+        vS = s;
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_PointSize = (2.4 + s * 1.4) * uPx * (3.5 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `uniform float uA; varying vec3 vC; varying float vS;
+      void main(){ vec2 d = gl_PointCoord - .5; float r = length(d); if (r > .5) discard; float f = smoothstep(.5, 0., r); gl_FragColor = vec4(vC * (1. + vS * .8), f * uA * (.8 + vS * .2)); }` });
+  const particles = new THREE.Points(pg, pMat); particles.frustumCulled = false; shoe.add(particles);
+
+  /* colourway change: burst into particles, recolour, reform */
+  const T = { mode: 'intro', t0: performance.now(), to: 0, swapped: true };
+  const DUR = reduced ? 300 : 2200, INTRO = reduced ? 300 : 2400;
+  three = {
+    busy: () => T.mode !== 'idle',
+    change(i) {
+      pg.attributes.aColA.array.set(cols[CW[T.to].variant]); pg.attributes.aColA.needsUpdate = true;
+      pg.attributes.aColB.array.set(cols[CW[i].variant]); pg.attributes.aColB.needsUpdate = true;
+      T.mode = 'swap'; T.t0 = performance.now(); T.to = i; T.swapped = false;
+    }
+  };
+  const glowCol = new THREE.Color(.16, .55, 1), glowTarget = new THREE.Color(), white = new THREE.Color(1, 1, 1);
+
+  /* camera choreography by scroll progress: camera, target, shoe rotation, lift, view offset (desktop) */
+  const KEYS = [
+    { p: 0,   cam: [.5, .35, 6.2],   tgt: [0, -.15, 0],   rot: [0, -.55, 0],     lift: 0,   off: [0, -.05] },
+    { p: .27, cam: [1.0, 1.15, 2.6], tgt: [.25, .2, 0],   rot: [0, -.35, 0],     lift: 0,   off: [-.17, 0] },
+    { p: .48, cam: [-.9, -.28, 2.7], tgt: [-.25, -.3, 0], rot: [0, .25, 0],      lift: 0,   off: [-.17, 0] },
+    { p: .68, cam: [0, .35, 4.6],    tgt: [0, .55, 0],    rot: [-1.35, .3, .25], lift: .75, off: [-.17, 0] },
+    { p: .9,  cam: [3.0, 1.0, 5.8],  tgt: [0, .05, 0],    rot: [0, -.3, 0],      lift: 0,   off: [0, .13] },
+    { p: 1,   cam: [3.0, 1.0, 5.8],  tgt: [0, .05, 0],    rot: [0, -.3, 0],      lift: 0,   off: [0, .13] }
+  ];
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const L = (a, b, t) => a + (b - a) * t, LA = (a, b, t) => a.map((x, i) => L(x, b[i], t));
+  function pose(p) {
+    let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
+    const A = KEYS[i], B = KEYS[i + 1], t = ease(Math.min(Math.max((p - A.p) / (B.p - A.p), 0), 1));
+    return { cam: LA(A.cam, B.cam, t), tgt: LA(A.tgt, B.tgt, t), rot: LA(A.rot, B.rot, t), lift: L(A.lift, B.lift, t), off: LA(A.off, B.off, t) };
+  }
+
+  function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const R = new THREE.Matrix4().makeTranslation(0, 2 * FLOOR, 0).multiply(new THREE.Matrix4().makeScale(1, -1, 1));
+  const tgtV = new THREE.Vector3();
+  let last = performance.now(), time = 0, spinAngle = 0;
+
+  function frame() {
+    requestAnimationFrame(frame);
+    const now = performance.now(), dt = Math.min((now - last) / 1000, .05); last = now;
+    if (document.hidden) return;
+    time += dt;
+    smooth += (progress - smooth) * (reduced ? 1 : Math.min(1, dt * 6));
+    chapters(smooth);
+    mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05;
+
+    const P = pose(smooth), narrow = camera.aspect < 1, far = narrow ? Math.min(2.1, 1.05 / camera.aspect) : 1;
+    tgtV.set(P.tgt[0], P.tgt[1], P.tgt[2]);
+    camera.position.set(P.tgt[0] + (P.cam[0] - P.tgt[0]) * far + mouse.sx * .25, P.tgt[1] + (P.cam[1] - P.tgt[1]) * far - mouse.sy * .15, P.tgt[2] + (P.cam[2] - P.tgt[2]) * far);
+    camera.lookAt(tgtV);
+    const ox = narrow ? 0 : P.off[0], oy = narrow ? (smooth > .12 && smooth < .8 ? .17 : smooth >= .8 ? .16 : .02) : P.off[1];
+    camera.setViewOffset(innerWidth, innerHeight, ox * innerWidth, oy * innerHeight, innerWidth, innerHeight);
+
+    // slow turntable at the start and end, held still while the camera explores
+    const turn = reduced ? 0 : 1 - Math.min(1, Math.min(Math.max((smooth - .04) / .08, 0), Math.max((.86 - smooth) / .06, 0)));
+    spinAngle += dt * .28 * turn;
+    spinAngle = turn < .02 ? spinAngle * .94 : spinAngle;
+    const idle = reduced ? 0 : Math.sin(time * .45) * .1;
+    shoe.rotation.set(P.rot[0], P.rot[1] + idle + Math.sin(spinAngle) * .9, P.rot[2]);
+    shoe.position.y = P.lift + (reduced ? 0 : Math.sin(time * 1.2) * .03);
+
+    /* particle state */
+    let s = 0, mix = 0, a = 0, showMesh = true;
+    if (T.mode === 'intro') {
+      const t = Math.min((now - T.t0) / INTRO, 1);
+      s = 1 - ease(t); a = t > .85 ? 1 - (t - .85) / .15 : 1; mix = 1; showMesh = t > .9;
+      if (t >= 1) T.mode = 'idle';
+    } else if (T.mode === 'swap') {
+      const t = Math.min((now - T.t0) / DUR, 1);
+      showMesh = t < .06 || t > .9;
+      s = t < .45 ? ease(t / .45) : 1 - ease((t - .45) / .45);
+      mix = Math.min(Math.max((t - .3) / .35, 0), 1); a = t < .06 ? t / .06 : t > .9 ? 1 - (t - .9) / .1 : 1;
+      if (!T.swapped && t > .5) { setVariant(CW[T.to].variant); T.swapped = true; }
+      if (t >= 1) T.mode = 'idle';
+    }
+    particles.visible = a > .001;
+    pMat.uniforms.uS.value = Math.max(0, s); pMat.uniforms.uMix.value = mix; pMat.uniforms.uA.value = a; pMat.uniforms.uTime.value = time;
+    proto.visible = showMesh; mirrorShoe.visible = showMesh;
+
+    /* colourway glow */
+    const c = CW[T.to].glow; glowTarget.setRGB(c[0], c[1], c[2]); glowCol.lerp(glowTarget, Math.min(1, dt * 2.5));
+    glow.material.color.copy(glowCol); pool.material.color.copy(glowCol); rimL.color.copy(glowCol); pMat.uniforms.uGlow.value.copy(glowCol);
+    beamMat.uniforms.uCol.value.copy(glowCol).lerp(white, .6);
+    beamMat.uniforms.uA.value = .16 * (1 - Math.min(1, Math.max(0, (smooth - .1) / .1)) * .6);
+    dust.rotation.y = time * .03;
+
+    shoe.updateMatrixWorld(true);
+    mirror.matrix.copy(R).multiply(shoe.matrixWorld);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+  $('#loader').classList.add('done');
+})();
+}
+</script>
+</body>
+</html>
