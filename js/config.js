@@ -178,6 +178,13 @@ const CONFIG = {
       demo: "https://ai-voice-agent-jade-chi.vercel.app"
     },
     {
+      title: "Brim Cola — 3D Product Website",
+      description: "Concept product site for a fictional cola brand. A real-time 3D can built in three.js with condensation on the label, a full-screen colour wipe between four flavours, floating ice and fruit, and a scroll story where the can travels through the page into a four-can lineup. One HTML file, no build step.",
+      stack: ["Three.js", "WebGL", "JavaScript", "CSS", "Responsive"],
+      status: "Concept design",
+      repo: "", demo: "/brim"
+    },
+    {
       title: "Amaanat — School Management SaaS",
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],
