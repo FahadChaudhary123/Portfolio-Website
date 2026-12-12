@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quellume Nº 7 — Concept fragrance</title>
+<meta name="claude:search" content="A luxury 3D product page for a fictional perfume. A real-time glass bottle refracts a flowing pastel gradient that ripples under the cursor; liquid fills the bottle and sloshes when it is dragged. Scrolling moves through the top, heart and base notes, each with its own colours and floating citrus drops, rose petals or amber. A size picker grows the bottle. Similar to high-end fragrance launch sites.">
+<meta name="description" content="Quellume Nº 7 is a concept fragrance shown in real-time 3D: refracting glass, sloshing liquid and a journey through its notes. A portfolio piece by Fahad Taj.">
+<script>
+  (function (h) {
+    h.classList.add('js');
+    try { var g = document.createElement('canvas').getContext('webgl2'); if (g) { h.classList.add('gl'); var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) {}
+  })(document.documentElement);
+</script>
+<script nomodule>document.documentElement.classList.remove('gl', 'js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, sensual, precise — a fragrance house, not a shop.
+   IDEA: a scent told as light: each note recolours the air around one glass bottle.
+   PICTURE: a refracting 3D flacon with real liquid, floating ingredients, a flowing pastel gradient behind it.
+   COLOUR/TYPE: pearl by default; citrus, rose and amber tints per note; deep plum ink; Italiana for display, Manrope for text.
+   LAYOUT: hero, pinned three-note journey, hold-the-bottle section, size picker, footer. */
+:root {
+  --ink: #2b1d24;
+  --soft: rgba(43, 29, 36, 0.68);
+  --line: rgba(43, 29, 36, 0.16);
+  --bg: #efeaf1;
+  --acc: #8a4b63;
+  --pad: max(5vw, 20px);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--bg); }
+body { color: var(--ink); font: 16px/1.65 Manrope, system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#gl { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; display: block; }
+html:not(.gl) #gl { display: none; }
+main { position: relative; z-index: 2; }
+h1, h2 { font-family: Italiana, "Times New Roman", serif; font-weight: 400; line-height: 0.95; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html:not(.gl) .gl-only { display: none; }
+
+/* character reveal */
+.split .ch { display: inline-block; }
+.js .split .ch { opacity: 0; transform: translateY(0.4em) rotate(4deg); filter: blur(6px); transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.9s; }
+.js .split.in .ch { opacity: 1; transform: none; filter: none; }
+.js .fade { opacity: 0; transform: translateY(16px); transition: opacity 1s 0.25s, transform 1s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .fade.in { opacity: 1; transform: none; }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 20px var(--pad); }
+.logo { font-family: Italiana, serif; font-size: 24px; letter-spacing: 0.28em; text-decoration: none; }
+.links { display: flex; gap: 28px; font-size: 14px; }
+.links a { text-decoration: none; color: var(--soft); padding: 10px 0; transition: color 0.3s; }
+.links a:hover { color: var(--ink); }
+
+/* hero */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad) 70px; }
+.hero .copy { max-width: min(600px, 48vw); }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; color: var(--soft); margin: 0 0 22px; }
+.hero h1 { font-size: clamp(64px, 10vw, 168px); }
+.hero h1 em { font-style: normal; color: var(--acc); }
+.lead { font-size: 18px; color: var(--soft); max-width: 27em; margin: 26px 0 0; }
+.cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; min-height: 50px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #f6f1f4; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform 0.3s, background 0.3s; }
+.cta:hover { transform: translateY(-2px); background: var(--acc); }
+.cta i { width: 18px; height: 1px; background: currentColor; }
+
+/* marquee */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; white-space: nowrap; }
+.marquee .row { display: inline-flex; gap: 48px; font-family: Italiana, serif; font-size: clamp(30px, 4vw, 54px); will-change: transform; }
+.marquee .row span::after { content: "✦"; font-family: Manrope, sans-serif; font-size: 0.4em; margin-left: 48px; vertical-align: middle; color: var(--acc); }
+
+/* notes journey */
+#notes { position: relative; height: 400vh; }
+.npin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 120px var(--pad) 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.npanel { position: relative; min-height: 340px; grid-column: 2; }
+.note { position: absolute; inset: 0 auto auto 0; max-width: 460px; opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+.note.on { opacity: 1; transform: none; pointer-events: auto; }
+.note small { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--acc); margin-bottom: 14px; }
+.note h2 { font-size: clamp(52px, 6.6vw, 104px); }
+.note p { color: var(--soft); font-size: 17px; margin: 20px 0 0; }
+.note ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 22px 0 0; }
+.note li { font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.35); }
+.ndots { position: absolute; left: var(--pad); bottom: 60px; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--soft); }
+.ndots i { width: 34px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.ndots i b { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+html:not(.gl) #notes { height: auto; }
+html:not(.gl) .npin { position: static; height: auto; display: block; }
+html:not(.gl) .npanel { display: grid; gap: 48px; min-height: 0; }
+html:not(.gl) .note { position: static; opacity: 1; transform: none; }
+html:not(.gl) .ndots { display: none; }
+
+/* hold the bottle */
+.hold { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 120px var(--pad); position: relative; }
+.hold .copy { max-width: 440px; position: relative; z-index: 1; }
+.hold h2, .size h2 { font-size: clamp(52px, 6.6vw, 104px); }
+.hold p, .size p { color: var(--soft); font-size: 17px; margin: 20px 0 0; }
+.drag { position: absolute; top: 0; bottom: 0; right: 0; width: 55%; cursor: grab; touch-action: pan-y pinch-zoom; }
+.drag:active { cursor: grabbing; }
+.hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 13px; color: var(--soft); }
+.hint i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(8px); } }
+html:not(.gl) .drag, html:not(.gl) .hint { display: none; }
+
+/* sizes */
+.size { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 120px var(--pad); }
+.size .copy { grid-column: 1; max-width: 460px; }
+.sizes { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.sizes button { min-width: 92px; min-height: 64px; padding: 8px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.4); cursor: pointer; text-align: left; transition: border-color 0.3s, background 0.3s, transform 0.3s; }
+.sizes button b { display: block; font-family: Italiana, serif; font-weight: 400; font-size: 28px; line-height: 1; }
+.sizes button span { font-size: 12px; color: var(--soft); }
+.sizes button[aria-checked="true"] { border-color: var(--ink); background: #fff; transform: translateY(-2px); }
+.sizenote { font-size: 14px !important; }
+
+/* footer */
+.foot { position: relative; z-index: 3; background: var(--bg); padding: 90px var(--pad) 36px; border-top: 1px solid var(--line); }
+.foot h2 { font-size: clamp(44px, 6vw, 96px); max-width: 12ch; }
+.fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+
+@media (max-width: 760px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 9/10) {
+  .links { gap: 16px; font-size: 13px; }
+  .logo { font-size: 19px; letter-spacing: 0.22em; }
+  .hero { justify-content: flex-end; padding-bottom: 48px; }
+  .hero .copy { max-width: none; }
+  .hero h1 { font-size: 64px; }
+  .lead { font-size: 16px; }
+  .npin { display: block; padding-top: 100px; }
+  .npanel { position: absolute; left: var(--pad); right: var(--pad); bottom: 96px; min-height: 0; }
+  .note { position: absolute; inset: auto 0 0 0; max-width: none; }
+  .note h2 { font-size: 52px; }
+  .note p { font-size: 15px; margin-top: 12px; }
+  .note ul { margin-top: 14px; }
+  .ndots { bottom: 40px; }
+  .hold, .size { grid-template-columns: 1fr; align-items: end; padding-bottom: 56px; }
+  .size .copy { grid-column: 1; }
+  .drag { width: 100%; bottom: 50%; }
+  html:not(.gl) .npanel { position: static; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  .hero, .npin, .hold, .size { padding-top: 76px; padding-bottom: 24px; }
+  .hero h1 { font-size: 72px; }
+  .lead { margin-top: 12px; font-size: 15px; }
+  .cta { margin-top: 16px; }
+  .note h2, .hold h2, .size h2 { font-size: 48px; }
+  .note p, .hold p, .size p { font-size: 14px; margin-top: 10px; }
+  .ndots { bottom: 20px; }
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Quellume, back to top">QUELLUME</a>
+  <nav class="links" aria-label="Sections"><a href="#notes">Notes</a><a href="#hold">Bottle</a><a href="#size">Sizes</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="copy">
+      <p class="eyebrow fade">Concept fragrance · a 3D portfolio piece</p>
+      <h1 class="split" id="h-hero">Light, <em>bottled.</em></h1>
+      <p class="lead fade">Quellume Nº 7 opens bright, turns to rose, and settles into warm amber. Watch the bottle fill<span class="gl-only">, then scroll through the notes</span>.</p>
+      <a class="cta fade" href="#notes">Discover the notes <i></i></a>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="row" id="marquee"><span>Bergamot</span><span>Pink pepper</span><span>Damask rose</span><span>Peony</span><span>Amber</span><span>Sandalwood</span><span>Vanilla absolute</span><span>Bergamot</span><span>Pink pepper</span><span>Damask rose</span><span>Peony</span><span>Amber</span><span>Sandalwood</span><span>Vanilla absolute</span></div></div>
+
+  <section id="notes" aria-labelledby="h-notes">
+    <div class="npin">
+      <h2 class="sr-only" id="h-notes">The three notes of Quellume Nº 7</h2>
+      <div class="npanel">
+        <article class="note on"><small>01 · Top note</small><h2>Bright.</h2><p>The first ten minutes. Cold-pressed bergamot and a crack of pink pepper, sparkling like light on water.</p><ul><li>Bergamot</li><li>Pink pepper</li><li>Mandarin</li></ul></article>
+        <article class="note"><small>02 · Heart note</small><h2>Tender.</h2><p>The hours that follow. Damask rose and peony, soft and round, close to the skin.</p><ul><li>Damask rose</li><li>Peony</li><li>Orris</li></ul></article>
+        <article class="note"><small>03 · Base note</small><h2>Warm.</h2><p>What stays until evening. Amber, creamy sandalwood and a thread of vanilla.</p><ul><li>Amber</li><li>Sandalwood</li><li>Vanilla absolute</li></ul></article>
+      </div>
+      <div class="ndots gl-only" aria-hidden="true"><span>Top</span><i><b></b></i><span>Heart</span><i><b></b></i><span>Base</span></div>
+    </div>
+  </section>
+
+  <section class="hold" id="hold" aria-labelledby="h-hold">
+    <div class="copy">
+      <h2 class="split" id="h-hold">Hold it.</h2>
+      <p class="fade">Heavy glass, a faceted gold cap, and the liquid moves the way a real one does. Spin the bottle and watch it settle.</p>
+      <p class="hint fade gl-only" aria-hidden="true"><i>→</i> Drag the bottle</p>
+    </div>
+    <div class="drag" id="drag" tabindex="0" role="application" aria-roledescription="3D viewer" aria-label="Quellume Nº 7 bottle. Left and right arrow keys spin it."></div>
+  </section>
+
+  <section class="size" id="size" aria-labelledby="h-size">
+    <div class="copy">
+      <h2 class="split" id="h-size">Choose your size.</h2>
+      <p class="fade">Three bottles, one shape.</p>
+      <div class="sizes fade" id="sizes" role="radiogroup" aria-label="Bottle size"></div>
+      <p class="sizenote fade" id="sizenote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer class="foot" aria-labelledby="h-foot">
+    <h2 class="split" id="h-foot">Worn close. Remembered long.</h2>
+    <div class="fine">
+      <span>Quellume is a concept brand made for a design portfolio. Not a real product; notes and sizes are sample copy.</span>
+      <span>Bottle, liquid and light made in code with three.js.</span>
+      <span>Designed and built by <a href="https://fahad-taj-portfolio.vercel.app/" target="_blank" rel="noopener">Fahad Taj</a></span>
+    </div>
+  </footer>
+</main>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const root = document.documentElement;
+const reducedMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const narrowMQ = matchMedia('(max-width: 760px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 9/10)');
+const TAU = Math.PI * 2;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const damp = (base, dt) => 1 - Math.pow(1 - base, dt * 60);
+
+/* ---------- headings: split into characters, screen readers get the plain text ---------- */
+document.querySelectorAll('.split').forEach((h) => {
+  const label = h.textContent.replace(/\s+/g, ' ').trim();
+  const vis = document.createElement('span');
+  vis.setAttribute('aria-hidden', 'true');
+  let i = 0;
+  const walk = (node, into) => {
+    node.childNodes.forEach((n) => {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { into.append(' '); return; }
+          const word = document.createElement('span');
+          word.style.whiteSpace = 'nowrap';
+          [...part].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.transitionDelay = (i++ * 28) + 'ms'; word.appendChild(s); });
+          into.appendChild(word);
+        });
+      } else { const clone = n.cloneNode(false); into.appendChild(clone); walk(n, clone); }
+    });
+  };
+  walk(h, vis);
+  const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = label;
+  h.replaceChildren(sr, vis);
+});
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+document.querySelectorAll('.split, .fade').forEach((el) => (reducedMQ.matches ? el.classList.add('in') : io.observe(el)));
+
+/* ---------- marquee drifts and speeds up with scroll velocity ---------- */
+const marquee = $('#marquee');
+let mx = 0, lastY = scrollY, mv = 0;
+(function drift() {
+  requestAnimationFrame(drift);
+  if (reducedMQ.matches) return;
+  const dy = scrollY - lastY; lastY = scrollY;
+  mv += (Math.abs(dy) * 0.15 - mv) * 0.08;
+  mx -= 0.4 + mv;
+  const half = marquee.scrollWidth / 2;
+  if (-mx > half) mx += half;
+  marquee.style.transform = `translate3d(${mx.toFixed(1)}px,0,0)`;
+})();
+
+/* ---------- size picker ---------- */
+const SIZES = [
+  { ml: 30, label: 'Travel', scale: 0.8, note: '30 ml. Small enough for a coat pocket.' },
+  { ml: 50, label: 'Signature', scale: 1, note: '50 ml. The everyday bottle.' },
+  { ml: 100, label: 'Grand', scale: 1.2, note: '100 ml. For the dressing table.' },
+];
+let sizeIdx = 1, bottle3d = null;
+const sizesEl = $('#sizes');
+SIZES.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(i === sizeIdx)); b.tabIndex = i === sizeIdx ? 0 : -1;
+  const n = document.createElement('b'); n.textContent = s.ml + ' ml';
+  const l = document.createElement('span'); l.textContent = s.label;
+  b.append(n, l); b.addEventListener('click', () => setSize(i)); sizesEl.appendChild(b);
+});
+sizesEl.addEventListener('keydown', (e) => {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const next = (sizeIdx + step + SIZES.length) % SIZES.length;
+  setSize(next); sizesEl.children[next].focus();
+});
+$('#sizenote').textContent = SIZES[sizeIdx].note;
+function setSize(i) {
+  if (i === sizeIdx) return;
+  sizeIdx = i;
+  [...sizesEl.children].forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+  $('#sizenote').textContent = SIZES[i].note;
+  if (bottle3d) bottle3d.size(SIZES[i].scale);
+}
+
+/* ---------- 3D ---------- */
+start3D().catch((e) => { console.warn('3D view unavailable:', e); root.classList.remove('gl'); });
+
+async function start3D() {
+  const THREE = await import('three');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const canvas = $('#gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.localClippingEnabled = true;
+  root.classList.add('gl');
+  let stopped = false;
+  canvas.addEventListener('webglcontextlost', () => { stopped = true; root.classList.remove('gl'); });
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
+  pmrem.dispose();
+  scene.environmentIntensity = 0.9;
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 5, 4);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(4, 2, -3);
+  scene.add(key, rim);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  scene.add(camera);
+
+  /* ---- the air: a flowing gradient on a camera-facing plane (opaque, so the glass refracts it) ---- */
+  const NOTES = [
+    { name: 'pearl', bg: ['#ece6f1', '#dfe5f2', '#f7ece6'], liquid: '#e9b98f', particles: -1 },
+    { name: 'top', bg: ['#f6f1cf', '#d6ebc4', '#fde3ae'], liquid: '#f0cf5a', particles: 0 },
+    { name: 'heart', bg: ['#fbe0e7', '#f2bfd0', '#ffe6d8'], liquid: '#ec8aa2', particles: 1 },
+    { name: 'base', bg: ['#f2dfc9', '#d8ae86', '#f7e6d1'], liquid: '#b9652c', particles: 2 },
+  ];
+  const col = (h) => new THREE.Color(h);
+  const airMat = new THREE.ShaderMaterial({
+    depthWrite: false,
+    uniforms: { uT: { value: 0 }, uA: { value: 1 }, uC1: { value: col(NOTES[0].bg[0]) }, uC2: { value: col(NOTES[0].bg[1]) }, uC3: { value: col(NOTES[0].bg[2]) }, uM: { value: new THREE.Vector2(0.5, 0.5) }, uR: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec2 vUv; uniform float uT, uA, uR; uniform vec3 uC1, uC2, uC3; uniform vec2 uM;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+      void main(){
+        vec2 p = vec2(vUv.x * uA, vUv.y);
+        vec2 m = vec2(uM.x * uA, uM.y);
+        float d = distance(p, m);
+        p += normalize(p - m + 1e-4) * sin(d * 28. - uT * 5.) * .012 * uR * exp(-d * 3.);   // cursor ripple
+        float t = uT * .06;
+        vec2 a = vec2(.25 * uA + sin(t) * .25, .7 + cos(t * 1.3) * .15), b = vec2(.8 * uA + cos(t * .8) * .25, .3 + sin(t * 1.1) * .2), c = vec2(.55 * uA + sin(t * 1.7) * .3, .95 + cos(t) * .1);
+        float wa = 1. / (.08 + pow(distance(p, a), 2.)), wb = 1. / (.08 + pow(distance(p, b), 2.)), wc = 1. / (.08 + pow(distance(p, c), 2.));
+        vec3 col = (uC1 * wa + uC2 * wb + uC3 * wc) / (wa + wb + wc);
+        col += (hash(vUv * 900. + uT) - .5) * .018;                                             // fine grain
+        gl_FragColor = vec4(col, 1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const air = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), airMat);
+  air.position.z = -30;
+  air.renderOrder = -1;
+  camera.add(air);
+
+  /* ---- the bottle ---- */
+  const bottle = new THREE.Group();
+  scene.add(bottle);
+  function roundedBox(w, h, d, r, bevel) {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    const g = new THREE.ExtrudeGeometry(s, { depth: d - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 8, curveSegments: 16 });
+    g.translate(0, 0, -(d - bevel * 2) / 2);
+    g.computeVertexNormals();
+    return g;
+  }
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, transmission: 1, thickness: 1.1, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, attenuationColor: new THREE.Color('#fff4ef'), attenuationDistance: 4, envMapIntensity: 1.2 });
+  const body = new THREE.Mesh(roundedBox(1.5, 1.8, 0.95, 0.22, 0.2), glass);
+  bottle.add(body);
+  // liquid: an inner volume cut by a world-space surface plane that tilts and settles like real liquid
+  const surface = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+  const liquidMat = new THREE.MeshPhysicalMaterial({ color: col(NOTES[0].liquid), roughness: 0.12, metalness: 0, clearcoat: 1, sheen: 0.4, sheenColor: new THREE.Color('#ffffff'), side: THREE.DoubleSide, clippingPlanes: [surface], emissive: col(NOTES[0].liquid), emissiveIntensity: 0.18 });
+  const LIQ_H = 1.32;
+  const liquid = new THREE.Mesh(roundedBox(1.12, LIQ_H, 0.55, 0.14, 0.1), liquidMat);
+  liquid.position.y = -0.04;
+  bottle.add(liquid);
+  // neck and faceted gold cap
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xf0d49a, metalness: 1, roughness: 0.22, clearcoat: 0.5, envMapIntensity: 1.8 });
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.22, 32), gold); neck.position.y = 1.0;
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.62, 8, 1), new THREE.MeshPhysicalMaterial({ color: 0xf2d59c, metalness: 1, roughness: 0.2, flatShading: true, envMapIntensity: 2, clearcoat: 0.6 }));
+  cap.position.y = 1.42; cap.rotation.y = Math.PI / 8;
+  const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.42, 0.08, 8, 1), cap.material); capTop.position.y = 1.77; capTop.rotation.y = Math.PI / 8;
+  bottle.add(neck, cap, capTop);
+  // engraved label on the front face
+  const labelCanvas = Object.assign(document.createElement('canvas'), { width: 1024, height: 1024 });
+  const labelTex = new THREE.CanvasTexture(labelCanvas); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  function paintLabel() {
+    const x = labelCanvas.getContext('2d'); x.clearRect(0, 0, 1024, 1024);
+    x.fillStyle = 'rgba(255,255,255,.92)'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '400 120px Italiana, serif'; x.letterSpacing = '30px'; x.fillText('QUELLUME', 527, 430);
+    x.fillRect(412, 520, 200, 3);
+    x.font = '400 92px Italiana, serif'; x.letterSpacing = '6px'; x.fillText('Nº 7', 515, 620);
+    x.font = '500 34px Manrope, sans-serif'; x.letterSpacing = '14px'; x.globalAlpha = 0.85; x.fillText('EAU DE PARFUM', 519, 730); x.globalAlpha = 1;
+    labelTex.needsUpdate = true;
+  }
+  paintLabel();
+  Promise.all(['400 120px Italiana', '500 34px Manrope'].map((f) => document.fonts.load(f))).then(paintLabel, () => {});
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: labelTex, transparent: true, depthWrite: false }));
+  label.position.set(0, -0.05, 0.476);
+  bottle.add(label);
+  // soft contact shadow
+  const shadowTex = (() => { const c = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }); const g = c.getContext('2d'); const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(60,30,45,.35)'); r.addColorStop(1, 'rgba(60,30,45,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  scene.add(shadow);
+
+  /* ---- floating ingredients: citrus drops, rose petals, amber shards ---- */
+  const COUNT = 26;
+  const petalGeo = (() => {
+    const s = new THREE.Shape(); s.moveTo(0, -0.5); s.bezierCurveTo(0.42, -0.3, 0.38, 0.32, 0, 0.5); s.bezierCurveTo(-0.38, 0.32, -0.42, -0.3, 0, -0.5);
+    const g = new THREE.ShapeGeometry(s, 12); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, x * x * 0.6 + y * y * 0.25); }
+    g.computeVertexNormals(); return g;
+  })();
+  const kinds = [
+    { geo: new THREE.SphereGeometry(0.5, 24, 16), mat: new THREE.MeshPhysicalMaterial({ color: 0xf6d257, roughness: 0.05, clearcoat: 1, emissive: 0xf3c341, emissiveIntensity: 0.25 }), size: [0.05, 0.13] },
+    { geo: petalGeo, mat: new THREE.MeshPhysicalMaterial({ color: 0xee93ab, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color('#ffd6e2'), side: THREE.DoubleSide }), size: [0.18, 0.34] },
+    { geo: new THREE.IcosahedronGeometry(0.5, 0), mat: new THREE.MeshPhysicalMaterial({ color: 0xc8722e, roughness: 0.2, clearcoat: 1, flatShading: true, emissive: 0x7a3410, emissiveIntensity: 0.2 }), size: [0.08, 0.2] },
+  ];
+  const swarms = kinds.map((k) => {
+    const mesh = new THREE.InstancedMesh(k.geo, k.mat, COUNT); mesh.frustumCulled = false; scene.add(mesh);
+    const data = Array.from({ length: COUNT }, () => {
+      const a = Math.random() * TAU, r = 1.35 + Math.random() * 1.4;
+      return { a, r, y: (Math.random() - 0.5) * 3.6, z: (Math.random() - 0.5) * 2.2, s: lerp(k.size[0], k.size[1], Math.random()), sp: 0.15 + Math.random() * 0.3, rx: Math.random() * TAU, ry: Math.random() * TAU, ph: Math.random() * TAU };
+    });
+    return { mesh, data, w: 0 };
+  });
+
+  /* ---- scroll poses: hero → notes (3 chapters) → hold → size → footer ---- */
+  // x: share of screen width the bottle sits at (0 = centre), ry: turn, s: scale, tilt: lean
+  const hero = $('.hero'), notes = $('#notes'), npin = $('.npin'), hold = $('#hold'), sizeSec = $('#size'), foot = $('.foot');
+  const docTop = (el) => el.getBoundingClientRect().top + scrollY;
+  let A = [];
+  function anchors() { A = [0, docTop(notes), docTop(notes) + notes.offsetHeight - npin.offsetHeight, docTop(hold), docTop(sizeSec), docTop(foot)]; }
+  const POSES = [
+    { x: 0.2, y: -0.22, ry: -0.5, s: 0.94, tilt: 0.08 },
+    { x: -0.2, y: 0, ry: 0.3, s: 1.05, tilt: -0.05 },
+    { x: -0.2, y: 0, ry: TAU + 0.3, s: 1.05, tilt: -0.05 },
+    { x: 0.22, y: 0, ry: TAU - 0.2, s: 1.1, tilt: 0.04 },
+    { x: 0.22, y: -0.2, ry: TAU - 0.6, s: 0.8, tilt: 0 },
+    { x: 0.22, y: 0.1, ry: TAU - 0.9, s: 0.75, tilt: 0 },
+  ];
+  const pose = { x: 0, y: 0, ry: 0, s: 1, tilt: 0, seg: 0, raw: 0 };
+  function poseAt(y) {
+    let i = 0; while (i < A.length - 2 && y > A[i + 1]) i++;
+    const raw = clamp01((y - A[i]) / Math.max(1, A[i + 1] - A[i])), t = ease(raw), a = POSES[i], b = POSES[i + 1];
+    for (const k of ['x', 'y', 'ry', 's', 'tilt']) pose[k] = lerp(a[k], b[k], t);
+    pose.seg = i; pose.raw = raw;
+    return pose;
+  }
+
+  /* ---- input ---- */
+  const spin = { y: 0, v: 0, down: false, lx: 0 };
+  const drag = $('#drag');
+  drag.addEventListener('pointerdown', (e) => { spin.down = true; spin.lx = e.clientX; drag.setPointerCapture(e.pointerId); });
+  drag.addEventListener('pointermove', (e) => { if (!spin.down) return; const dx = e.clientX - spin.lx; spin.lx = e.clientX; spin.v = dx * 0.01; spin.y += spin.v; });
+  const release = () => { spin.down = false; };
+  drag.addEventListener('pointerup', release); drag.addEventListener('pointercancel', release);
+  drag.addEventListener('keydown', (e) => { const v = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key]; if (v === undefined) return; e.preventDefault(); spin.v = v; });
+  const mouse = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, energy: 0 };
+  addEventListener('pointermove', (e) => { const nx = e.clientX / innerWidth, ny = 1 - e.clientY / innerHeight; mouse.energy = Math.min(1, mouse.energy + Math.hypot(nx - mouse.x, ny - mouse.y) * 6); mouse.x = nx; mouse.y = ny; }, { passive: true });
+
+  /* ---- size change: the bottle springs to its new scale and the liquid sloshes ---- */
+  const sz = { target: SIZES[sizeIdx].scale, v: 0, cur: SIZES[sizeIdx].scale };
+  const slosh = { x: 0, z: 0, vx: 0, vz: 0 };
+  bottle3d = { size(s) { sz.target = s; slosh.vx += (Math.random() - 0.5) * 3; slosh.vz += 2.2; } };
+
+  /* ---- sizing ---- */
+  let cw = 1, ch = 1;
+  function resize() {
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    if (w !== cw || h !== ch) {
+      cw = w; ch = h;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      const ph = 2 * 30 * Math.tan(THREE.MathUtils.degToRad(15)) * 1.6;
+      air.scale.set(ph * camera.aspect, ph, 1);
+      airMat.uniforms.uA.value = camera.aspect;
+    }
+    anchors();
+  }
+  addEventListener('resize', resize);
+  new ResizeObserver(() => anchors()).observe($('main'));
+  resize();
+
+  /* ---- loop ---- */
+  const noteEls = [...document.querySelectorAll('.note')], dotBars = [...document.querySelectorAll('.ndots b')];
+  const curBg = [col(NOTES[0].bg[0]), col(NOTES[0].bg[1]), col(NOTES[0].bg[2])], curLiquid = col(NOTES[0].liquid);
+  const tmpC = new THREE.Color(), up = new THREE.Vector3(), pt = new THREE.Vector3(), nrm = new THREE.Vector3();
+  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
+  const startT = performance.now(), FILL_MS = reducedMQ.matches ? 0 : 2800;
+  let last = startT, wall = 0, sy = scrollY, prevRy = 0, prevTurnVel = 0, activeNote = 0;
+  const clampAbs = (v, m) => Math.max(-m, Math.min(m, v));
+  const CAMZ = 8;
+
+  function frame(now) {
+    if (stopped) return;
+    requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    const reduced = reducedMQ.matches, narrow = narrowMQ.matches;
+    wall += reduced ? 0 : dt;
+    sy += (Math.max(0, scrollY) - sy) * (reduced ? 1 : damp(0.1, dt));
+    const p = poseAt(sy);
+
+    // which note is showing (0 = default pearl before the journey)
+    let note = 0;
+    if (p.seg === 1) note = 1 + Math.min(2, Math.floor(p.raw * 3));
+    else if (p.seg > 1) note = 3;
+    if (note !== activeNote) {
+      activeNote = note;
+      noteEls.forEach((el, i) => el.classList.toggle('on', i === Math.max(0, note - 1)));
+      slosh.vx += 1.5;
+    }
+    // progress bars between the Top, Heart and Base labels
+    dotBars.forEach((bar, i) => { const f = p.seg === 1 ? clamp01(p.raw * 3 - (i + 0.5)) : p.seg > 1 ? 1 : 0; bar.style.transform = `scaleX(${f.toFixed(3)})`; });
+
+    // colours glide toward the current note
+    const N = NOTES[note], k = reduced ? 1 : damp(0.04, dt);
+    curBg.forEach((c, i) => c.lerp(tmpC.set(N.bg[i]), k));
+    airMat.uniforms.uC1.value.copy(curBg[0]); airMat.uniforms.uC2.value.copy(curBg[1]); airMat.uniforms.uC3.value.copy(curBg[2]);
+    curLiquid.lerp(tmpC.set(N.liquid), k); liquidMat.color.copy(curLiquid); liquidMat.emissive.copy(curLiquid);
+    airMat.uniforms.uT.value = wall;
+    mouse.sx += (mouse.x - mouse.sx) * damp(0.08, dt); mouse.sy += (mouse.y - mouse.sy) * damp(0.08, dt);
+    mouse.energy *= 1 - damp(0.03, dt);
+    airMat.uniforms.uM.value.set(mouse.sx, mouse.sy); airMat.uniforms.uR.value = reduced ? 0 : mouse.energy;
+
+    // camera and bottle placement
+    const fit = camera.aspect < 1 ? Math.min(2.2, 1.1 / camera.aspect) : 1;
+    camera.position.set(0, 0.15, CAMZ * fit);
+    camera.lookAt(0, 0.15, 0);
+    const visW = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect;
+    const bx = narrow ? 0 : p.x * visW, byOff = narrow ? (p.seg === 0 && p.raw < 0.6 ? 0.55 : p.seg === 3 || p.seg === 4 ? 0.7 : 0.6) * fit : p.y;
+    // spin with inertia; springs back
+    if (!spin.down) { spin.y += spin.v; spin.v *= 1 - damp(0.05, dt); spin.y *= 1 - damp(0.012, dt); }
+    const float = reduced ? 0 : Math.sin(wall * 1.1) * 0.06;
+    const idleTurn = reduced ? 0 : wall * 0.18 * (p.seg === 0 ? 1 : 0.3);
+    // size spring
+    sz.v += (sz.target - sz.cur) * 120 * dt; sz.v *= 1 - damp(0.18, dt); sz.cur += sz.v * dt;
+    const scale = p.s * (p.seg >= 3 ? sz.cur : 1);
+    bottle.scale.setScalar(scale);
+    bottle.position.set(bx, byOff + float, 0);
+    const ry = p.ry + spin.y + idleTurn;
+    bottle.rotation.set(0, ry, p.tilt + Math.sin(wall * 0.7) * 0.03);
+    shadow.position.set(bx, byOff - 1.0 * scale - 0.35, 0);
+    shadow.scale.setScalar(scale * (1 - float * 1.5));
+    shadow.material.opacity = 0.9;
+
+    // liquid: fill on load, then a damped spring keeps the surface level while the bottle turns
+    const fill = FILL_MS ? ease(clamp01((now - startT) / FILL_MS)) : 1;
+    const turnVel = (ry - prevRy) / Math.max(dt, 1e-3); prevRy = ry;
+    const turnAcc = clampAbs((turnVel - prevTurnVel) / Math.max(dt, 1e-3), 40); prevTurnVel = turnVel;
+    if (!reduced) {
+      slosh.vx += (-slosh.x * 60 - slosh.vx * 4.5) * dt - turnAcc * 0.05 * dt * 10;
+      slosh.vz += (-slosh.z * 60 - slosh.vz * 4.5) * dt;
+      slosh.x += slosh.vx * dt; slosh.z += slosh.vz * dt;
+      slosh.x = Math.max(-0.45, Math.min(0.45, slosh.x)); slosh.z = Math.max(-0.45, Math.min(0.45, slosh.z));
+    }
+    bottle.updateMatrixWorld(true);
+    const level = -0.04 - LIQ_H / 2 + LIQ_H * 0.78 * fill;
+    pt.set(0, level, 0).applyMatrix4(bottle.matrixWorld);
+    nrm.set(Math.sin(slosh.x) * 0.9 + Math.sin(wall * 2.3) * 0.015, -1, Math.sin(slosh.z) * 0.9).normalize();
+    surface.setFromNormalAndCoplanarPoint(nrm, pt);
+
+    // ingredients for the current note float around the bottle
+    swarms.forEach((sw, idx) => {
+      const want = N.particles === idx ? 1 : 0;
+      sw.w += (want - sw.w) * damp(0.05, dt);
+      sw.mesh.visible = sw.w > 0.01;
+      if (!sw.mesh.visible) return;
+      sw.data.forEach((d, i) => {
+        const a = d.a + wall * d.sp * 0.25;
+        const r = d.r * (narrow ? 0.7 : 1);
+        pos.set(bx + Math.cos(a) * r * 0.85, byOff + d.y + Math.sin(wall * d.sp + d.ph) * 0.18 + (1 - sw.w) * -1.5, Math.sin(a) * r * 0.6 + d.z * 0.5);
+        e3.set(d.rx + wall * d.sp, d.ry + wall * d.sp * 0.7, 0); q.setFromEuler(e3);
+        const s = d.s * sw.w * (narrow ? 0.8 : 1); sc.set(s, s, s);
+        sw.mesh.setMatrixAt(i, mtx.compose(pos, q, sc));
+      });
+      sw.mesh.instanceMatrix.needsUpdate = true;
+    });
+
+    key.position.set(-3 + (mouse.sx - 0.5) * 4, 5, 4);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

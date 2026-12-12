@@ -192,6 +192,13 @@ const CONFIG = {
       repo: "kore-glide-3d", demo: "/kore"
     },
     {
+      title: "Quellume Nº 7 — 3D Fragrance Website",
+      description: "Concept perfume site with a real-time refracting glass bottle in three.js. Liquid fills the bottle on load and sloshes with spring physics when the bottle is spun; scrolling moves through the top, heart and base notes, each recolouring a flowing gradient background (with a cursor ripple) and bringing its own floating ingredients. A size picker springs the bottle between 30, 50 and 100 ml.",
+      stack: ["Three.js", "WebGL", "GLSL Shaders", "JavaScript", "Responsive"],
+      status: "Concept design",
+      repo: "", demo: "/quellume"
+    },
+    {
       title: "Amaanat — School Management SaaS",
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],
