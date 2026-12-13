@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZERO/KNOT — Drop 03 · The Rail</title>
+<meta name="description" content="ZERO/KNOT Drop 03, a concept heavyweight hoodie drop. Eight colourways hanging on a real rail: drag it, swing the hangers, take one down. Concept by Mohammad Fahad Taj.">
+<meta name="theme-color" content="#d6be96">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { background: #d6be96; }
+  :root {
+    --wood: #d6be96; --ink: #121110; --lime: #c6f432; --paper: #fbf8f1; --pad: clamp(16px, 3.6vw, 52px);
+    --wide: 'Archivo', 'Arial Black', Impact, sans-serif; --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+    --ease: cubic-bezier(.16, .84, .24, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+    --rail-y: clamp(300px, 39vh, 380px); --item-h: min(53vh, 580px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font-family: var(--mono); font-size: 14px; line-height: 1.55; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+  a, button, input { color: inherit; font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  img { display: block; }
+
+  /* ---------- pegboard wall ---------- */
+  .wall {
+    background-color: var(--wood);
+    background-image:
+      radial-gradient(circle, rgba(52, 34, 16, .62) 0 2.3px, rgba(52, 34, 16, .12) 2.8px, transparent 3.4px),
+      repeating-linear-gradient(90deg, rgba(120, 84, 40, .05) 0 3px, transparent 3px 11px, rgba(255, 240, 210, .06) 11px 13px, transparent 13px 29px),
+      linear-gradient(180deg, rgba(255, 246, 226, .35), rgba(255, 246, 226, 0) 45%, rgba(90, 60, 25, .18));
+    background-size: 30px 30px, 100% 100%, 100% 100%;
+    background-position: 15px 15px, 0 0, 0 0;
+  }
+
+  /* ---------- zipper intro ---------- */
+  .zip { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+  .zip .half { position: absolute; inset: 0; background: #151413;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    transition: transform 1s var(--ease); will-change: clip-path, transform; }
+  .zip .teeth { position: absolute; top: 0; bottom: 0; width: 14px; background: repeating-linear-gradient(180deg, var(--lime) 0 5px, #2b2a26 5px 9px); }
+  .zip .l .teeth { right: calc(50% - 7px); }
+  .zip .r .teeth { left: calc(50% - 7px); background-position: 0 4.5px; }
+  .zip .pull { position: absolute; left: 50%; top: 0; width: 34px; margin-left: -17px; transition: opacity .3s; }
+  .zip .logo-z { position: absolute; left: var(--pad); top: 26px; color: var(--paper); font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 22px; letter-spacing: -.02em; }
+  .zip .count { position: absolute; right: var(--pad); bottom: 22px; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: clamp(64px, 11vw, 150px); line-height: .9; color: var(--paper); letter-spacing: -.04em; }
+  .zip .count small { font-size: .35em; color: var(--lime); }
+  .zip .meta { position: absolute; left: var(--pad); bottom: 28px; color: rgba(251, 248, 241, .5); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .zip.open .l { transform: translateX(-102%); }
+  .zip.open .r { transform: translateX(102%); }
+  .zip.open .pull, .zip.open .count, .zip.open .logo-z, .zip.open .meta { opacity: 0; transition: opacity .25s; }
+  .zip.gone { display: none; }
+  html:not(.js) .zip { display: none; }
+
+  /* ---------- top bar ---------- */
+  .top { position: absolute; z-index: 20; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 18px var(--pad); pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .tape { display: inline-block; background: var(--ink); color: var(--paper); padding: 8px 14px 7px; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 19px; letter-spacing: -.02em; text-decoration: none; transform: rotate(-2deg); box-shadow: 2px 3px 0 rgba(0, 0, 0, .18); clip-path: polygon(2% 0, 100% 4%, 98% 100%, 0 96%); }
+  .tags { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; gap: clamp(10px, 2vw, 26px); }
+  .tag { position: relative; display: flex; flex-direction: column; align-items: center; text-decoration: none; transform-origin: 50% 0; }
+  .tag::before { content: ''; width: 1.5px; height: var(--len, 34px); background: rgba(18, 17, 16, .7); }
+  .tag span { position: relative; background: var(--paper); padding: 14px 12px 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; border-radius: 3px; box-shadow: 1px 2px 0 rgba(0, 0, 0, .12), 0 6px 10px -6px rgba(0, 0, 0, .3); white-space: nowrap; }
+  .tag span::before { content: ''; position: absolute; top: 5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--wood); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); }
+  .tag:hover, .tag:focus-visible { animation: swing 1.1s var(--ease); }
+  @keyframes swing { 20% { transform: rotate(9deg); } 45% { transform: rotate(-6deg); } 70% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+  .fit { display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); border: 0; padding: 10px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; box-shadow: 3px 3px 0 rgba(0, 0, 0, .2); }
+  .fit b { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 16px; color: var(--lime); min-width: 2ch; text-align: right; }
+  .fit.bump { animation: bump .5s var(--spring); }
+  @keyframes bump { 40% { transform: scale(1.16) rotate(-3deg); } }
+
+  /* ---------- hero / rail ---------- */
+  #rail { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+  .head { position: absolute; z-index: 6; left: var(--pad); top: 84px; pointer-events: none; }
+  .head h1 { margin: 0; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: clamp(38px, 5.3vw, 84px); line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
+  .head h1 i { font-style: normal; background: var(--lime); padding: 0 .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .head p { display: inline-block; margin: 14px 0 0; max-width: 44ch; font-size: 13px; background: rgba(251, 248, 241, .9); padding: 5px 9px; box-shadow: 1px 2px 0 rgba(0, 0, 0, .1); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pills span { background: var(--ink); color: var(--paper); padding: 4px 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .pills span:first-child { background: var(--lime); color: var(--ink); }
+  .pipe { position: absolute; z-index: 3; left: -2%; right: -2%; top: var(--rail-y); height: 15px; border-radius: 8px; background: linear-gradient(180deg, #f4f4f2 0%, #c9c9c5 30%, #77776f 62%, #b9b9b3 85%, #e9e9e5 100%); box-shadow: 0 10px 12px -6px rgba(40, 25, 10, .45); }
+  .bracket { position: absolute; z-index: 2; top: calc(var(--rail-y) - 18px); width: 26px; height: 52px; border-radius: 4px; background: linear-gradient(90deg, #3a3833, #5d5a52 50%, #33312c); box-shadow: 2px 6px 10px rgba(0, 0, 0, .3); }
+  .bracket.l { left: 4%; } .bracket.r { right: 4%; }
+  .track { position: absolute; z-index: 4; left: 0; top: calc(var(--rail-y) - 2px); height: calc(var(--item-h) + 40px); display: flex; align-items: flex-start; padding: 0 calc(var(--pad) + 6vw); touch-action: pan-y; cursor: grab; will-change: transform; }
+  .track.dragging { cursor: grabbing; }
+  .item { position: relative; flex: none; height: var(--item-h); margin-right: calc(var(--item-h) * -0.3); background: none; border: 0; padding: 0; transform-origin: var(--hx, 50%) 0; will-change: transform; }
+  .item img { height: 100%; width: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(10px 18px 14px rgba(55, 35, 12, .34)); transition: filter .4s, transform .4s var(--ease); }
+  .item:hover img, .item:focus-visible img { transform: translateY(-6px); filter: drop-shadow(14px 26px 18px rgba(55, 35, 12, .3)); }
+  .item .price { position: absolute; left: 58%; top: 26%; transform: rotate(8deg); transform-origin: 0 0; background: var(--paper); padding: 9px 8px 5px; font-size: 10px; font-weight: 700; text-transform: uppercase; box-shadow: 1px 2px 0 rgba(0, 0, 0, .15); opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap; }
+  .item .price::before { content: ''; position: absolute; left: -16px; top: 6px; width: 18px; height: 1px; background: rgba(0, 0, 0, .5); transform: rotate(-20deg); }
+  .item:hover .price, .item:focus-visible .price { opacity: 1; }
+  .item.out { opacity: 0; }
+  .hint { position: absolute; z-index: 6; right: var(--pad); bottom: 22px; display: flex; align-items: center; gap: 10px; background: rgba(251, 248, 241, .88); padding: 9px 14px; border-radius: 999px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; box-shadow: 0 4px 12px rgba(0, 0, 0, .1); }
+  .hint svg { width: 16px; height: 16px; }
+  .countdown { position: absolute; z-index: 6; left: var(--pad); bottom: 22px; background: var(--ink); color: var(--paper); padding: 9px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .countdown b { color: var(--lime); font-weight: 700; margin-left: 6px; }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 9vh; background: linear-gradient(180deg, #5f4a31, #3e2f1f); box-shadow: inset 0 6px 10px rgba(0, 0, 0, .25); z-index: 1; }
+
+  /* ---------- detail view ---------- */
+  .detail { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; align-items: center; visibility: hidden; }
+  .detail.on { visibility: visible; }
+  .detail .shade { position: absolute; inset: 0; background: rgba(214, 190, 150, .0); transition: background .5s; }
+  .detail.on .shade { background: rgba(214, 190, 150, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .detail .hook { position: absolute; z-index: 1; left: 28%; top: 0; width: 3px; height: 12vh; background: linear-gradient(90deg, #888, #eee, #888); transform: scaleY(0); transform-origin: top; transition: transform .5s var(--ease); }
+  .detail.on .hook { transform: scaleY(1); }
+  .big { position: fixed; z-index: 1; left: 0; top: 0; transform-origin: var(--hx, 50%) 0; pointer-events: none; }
+  .big img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(16px 26px 22px rgba(55, 35, 12, .35)); }
+  .card { position: relative; z-index: 2; grid-column: 2; justify-self: start; width: min(420px, 88%); margin-left: 2vw; transform-origin: 50% -60px; transform: translateY(-110vh) rotate(-6deg); transition: transform .9s var(--spring); }
+  .detail.on .card { transform: none; }
+  .card::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 60vh; background: rgba(18, 17, 16, .6); }
+  .card-in { position: relative; background: var(--paper); padding: 34px 26px 22px; border-radius: 6px; box-shadow: 2px 4px 0 rgba(0, 0, 0, .14), 0 30px 50px -24px rgba(40, 25, 10, .5); clip-path: polygon(14% 0, 86% 0, 100% 8%, 100% 100%, 0 100%, 0 8%); }
+  .card-in::before { content: ''; position: absolute; top: 12px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--wood); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .35); }
+  .card .row { display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+  .card h2 { margin: 10px 0 6px; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: .9; letter-spacing: -.03em; text-transform: uppercase; }
+  .card .pr { display: flex; align-items: baseline; gap: 12px; }
+  .card .pr b { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 26px; }
+  .stock { flex: 1; font-size: 10px; text-transform: uppercase; }
+  .stock i { display: block; height: 5px; background: rgba(0, 0, 0, .1); margin-bottom: 4px; }
+  .stock i::after { content: ''; display: block; height: 100%; width: var(--left, 50%); background: var(--ink); }
+  .card p { margin: 12px 0; font-size: 12px; }
+  .card ul { margin: 0 0 14px; padding: 0; list-style: none; font-size: 11px; }
+  .card li::before { content: '■ '; color: var(--lime); -webkit-text-stroke: .5px var(--ink); }
+  .sizes { display: flex; gap: 6px; margin-bottom: 14px; }
+  .sizes button { flex: 1; padding: 8px 0; border: 1.5px solid var(--ink); background: transparent; font-size: 11px; font-weight: 700; }
+  .sizes button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+  .add { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 0; background: var(--ink); color: var(--paper); font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 13px; text-transform: uppercase; box-shadow: 4px 4px 0 var(--lime); transition: transform .15s, box-shadow .15s; }
+  .add:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--lime); }
+  .add:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--lime); }
+  .add.done { background: var(--lime); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .card .nav2 { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 10px; text-transform: uppercase; }
+  .card .nav2 div { display: flex; gap: 6px; }
+  .card .nav2 button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; font-weight: 700; }
+  .back { position: absolute; z-index: 43; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--ink); color: var(--paper); border: 0; padding: 10px 18px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: 0; transition: opacity .4s .3s; }
+  .detail.on .back { opacity: 1; }
+
+  /* ---------- built heavy ---------- */
+  .sec { position: relative; padding: 14vh var(--pad); }
+  .sec h2.big-h { margin: 0 0 6vh; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: clamp(42px, 7vw, 120px); line-height: .86; letter-spacing: -.04em; text-transform: uppercase; }
+  .sec h2.big-h i { font-style: normal; background: var(--lime); padding: 0 .06em; }
+  .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 34px); }
+  .det { position: relative; padding-top: 34px; }
+  .det::before { content: ''; position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin-left: -9px; border: 3px solid #6f6d66; border-bottom: 0; border-radius: 10px 10px 0 0; }
+  .det .ph { aspect-ratio: 4 / 5; background-color: #f1ede4; background-repeat: no-repeat; border: 10px solid var(--paper); box-shadow: 4px 10px 20px -6px rgba(55, 35, 12, .4); transform: rotate(var(--r, -1.5deg)); }
+  .det h3 { margin: 18px 0 4px; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 20px; text-transform: uppercase; letter-spacing: -.02em; }
+  .det p { margin: 0; font-size: 12px; max-width: 34ch; }
+
+  /* ---------- drop / waitlist ---------- */
+  .drop { background: var(--ink); color: var(--paper); }
+  .drop .big-h { color: var(--paper); }
+  .drop .big-h i { color: var(--ink); }
+  .clock { display: flex; gap: clamp(12px, 3vw, 40px); margin-bottom: 6vh; }
+  .clock div { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 8vw, 130px); line-height: .9; letter-spacing: -.04em; }
+  .clock small { display: block; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--lime); margin-top: 8px; }
+  .wait { display: flex; gap: 10px; flex-wrap: wrap; max-width: 560px; }
+  .wait input { flex: 1 1 240px; min-width: 0; padding: 15px 16px; border: 2px solid var(--paper); background: transparent; color: var(--paper); }
+  .wait input::placeholder { color: rgba(251, 248, 241, .5); }
+  .wait button { padding: 15px 20px; border: 0; background: var(--lime); color: var(--ink); font-family: var(--wide); font-stretch: 125%; font-weight: 800; text-transform: uppercase; }
+  .wait-msg { min-height: 1.6em; margin-top: 12px; font-size: 12px; color: var(--lime); }
+  footer { background: var(--ink); color: rgba(251, 248, 241, .55); padding: 0 var(--pad) 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11px; }
+
+  /* ---------- narrow ---------- */
+  @media (max-width: 760px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 9/10) {
+    :root { --rail-y: max(46vh, 290px); --item-h: min(36vh, 46vw + 120px); }
+    .tags { display: none; }
+    .head { top: 74px; right: var(--pad); }
+    .head h1 { font-size: clamp(38px, 11.5vw, 60px); }
+    .hint { left: var(--pad); right: auto; bottom: 62px; padding: 8px 12px; }
+    .countdown { bottom: 18px; }
+    .floor { height: 6vh; }
+    .item { margin-right: calc(var(--item-h) * -0.22); }
+    .detail { grid-template-columns: 1fr; grid-template-rows: 42vh 1fr; align-items: start; }
+    .detail .hook { left: 50%; height: 6vh; }
+    .card { grid-column: 1; grid-row: 2; justify-self: center; margin: 0; width: min(440px, 92%); }
+    .card-in { max-height: calc(58vh - 14px); overflow-y: auto; overscroll-behavior: contain; }
+    .card-in { padding: 28px 18px 16px; }
+    .card h2 { font-size: 24px; }
+    .card p { display: none; }
+    .back { top: 14px; bottom: auto; }
+    .details { grid-template-columns: 1fr; gap: 30px; }
+    .det .ph { aspect-ratio: 16 / 10; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    :root { --rail-y: 46vh; --item-h: 52vh; --pad: 18px; }
+    #rail { min-height: 360px; }
+    .tags { display: none; }
+    .top { padding-top: 10px; }
+    .head { top: 54px; }
+    .head h1 { font-size: 30px; }
+    .head p { display: none; }
+    .pills { margin-top: 8px; }
+    .hint, .countdown { bottom: 6px; padding: 6px 10px; font-size: 10px; }
+    .floor { height: 8vh; }
+    .detail { grid-template-columns: 1fr 1.15fr; }
+    .card { margin: 0; width: min(440px, 94%); }
+    .card-in { max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; padding: 26px 18px 14px; }
+    .card p, .card ul { display: none; }
+    .card h2 { font-size: 22px; }
+    .back { top: 8px; bottom: auto; left: 25%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag:hover, .tag:focus-visible, .fit.bump { animation: none; }
+    .card, .zip .half { transition-duration: .01s; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="wall">
+
+<div class="zip" id="zip" aria-hidden="true">
+  <div class="half l"><span class="teeth"></span></div>
+  <div class="half r"><span class="teeth"></span></div>
+  <svg class="pull" id="pull" viewBox="0 0 34 70"><rect x="7" y="0" width="20" height="18" rx="4" fill="#c6f432"/><rect x="10" y="16" width="14" height="44" rx="7" fill="#c6f432"/><rect x="14" y="26" width="6" height="22" rx="3" fill="#151413"/></svg>
+  <span class="logo-z">ZERO/KNOT</span>
+  <span class="meta">Drop 03 · unzipping the rail</span>
+  <span class="count"><span id="zc">000</span><small>%</small></span>
+</div>
+
+<main>
+  <section id="rail" aria-labelledby="h-hero">
+    <header class="top">
+      <a class="tape" href="#rail" aria-label="ZERO/KNOT home">ZERO/KNOT</a>
+      <nav class="tags" aria-label="Main">
+        <a class="tag" href="#rail" style="--len:30px"><span>The rail</span></a>
+        <a class="tag" href="#built" style="--len:46px"><span>Built heavy</span></a>
+        <a class="tag" href="#built" style="--len:36px"><span>Fit guide</span></a>
+        <a class="tag" href="#drop" style="--len:52px"><span>The drop</span></a>
+      </nav>
+      <button class="fit" id="fit" type="button" aria-live="polite">Fitting room <b id="fitn">00</b></button>
+    </header>
+
+    <div class="head">
+      <h1 id="h-hero">Heavy on<br><i>purpose.</i></h1>
+      <p>480 GSM hoodies for cold mornings and loud evenings.</p>
+      <div class="pills" aria-label="Drop facts"><span>Drop 03</span><span>8 colourways</span><span>500 pieces</span><span>No restocks</span></div>
+    </div>
+
+    <span class="bracket l" aria-hidden="true"></span><span class="bracket r" aria-hidden="true"></span>
+    <div class="pipe" aria-hidden="true"></div>
+    <div class="track" id="track" role="list" aria-label="Hoodies on the rail"></div>
+    <div class="floor" aria-hidden="true"></div>
+
+    <p class="countdown" aria-live="off">Drop 03 unlocks in <b id="cd">00:00:00:00</b></p>
+    <p class="hint"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3"/></svg><span class="hint-t">Hover a hanger · click to take it down · drag the rail</span></p>
+  </section>
+
+  <section class="sec" id="built" aria-labelledby="h-built">
+    <h2 class="big-h" id="h-built">Built <i>heavy.</i></h2>
+    <div class="details">
+      <article class="det"><div class="ph" id="ph1" style="--r:-1.6deg" role="img" aria-label="Close-up of the kangaroo pocket"></div><h3>480 GSM fleece</h3><p>Brushed loopback cotton, thick enough to stand up on its own. It softens with every wash and never thins out.</p></article>
+      <article class="det"><div class="ph" id="ph2" style="--r:1.2deg" role="img" aria-label="Close-up of the hood and drawstrings"></div><h3>Double-layer hood</h3><p>Two layers, so it holds its shape. Flat cotton drawstrings with metal tips that don’t fray.</p></article>
+      <article class="det"><div class="ph" id="ph3" style="--r:-.8deg" role="img" aria-label="Close-up of the ribbed cuff"></div><h3>Boxy, dropped shoulder</h3><p>Cut wide through the body and cropped at the hip. Ribbed cuffs and hem keep it sitting right.</p></article>
+    </div>
+  </section>
+
+  <section class="sec drop" id="drop" aria-labelledby="h-drop">
+    <h2 class="big-h" id="h-drop">Drop 03 <i>unlocks</i></h2>
+    <div class="clock" aria-live="off"><div><span id="c-d">00</span><small>Days</small></div><div><span id="c-h">00</span><small>Hours</small></div><div><span id="c-m">00</span><small>Minutes</small></div><div><span id="c-s">00</span><small>Seconds</small></div></div>
+    <form class="wait" id="wait" novalidate>
+      <label class="sr-only" for="email">Email for the Drop 03 list</label>
+      <input id="email" type="email" placeholder="your@email.com" autocomplete="email" required>
+      <button type="submit">Get on the list</button>
+    </form>
+    <p class="wait-msg" id="wait-msg" aria-live="polite"></p>
+  </section>
+</main>
+<footer><span>ZERO/KNOT · Drop 03 · Heavyweight hoodies</span><span>A concept by Mohammad Fahad Taj. ZERO/KNOT is a fictional brand; nothing here is for sale and the list sends nothing.</span></footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-name">
+  <div class="shade" id="shade"></div>
+  <span class="hook" aria-hidden="true"></span>
+  <div class="big" id="big" aria-hidden="true"><img alt="" id="big-img"></div>
+  <div class="card">
+    <div class="card-in">
+      <div class="row"><span id="d-no">No. 01 / Hoodie</span><span>Drop 03 · 500 made</span></div>
+      <h2 id="d-name" tabindex="-1">Acid heavyweight</h2>
+      <div class="pr"><b id="d-price">£140</b><span class="stock"><i id="d-bar"></i><span id="d-left">112 left</span></span></div>
+      <p id="d-desc"></p>
+      <ul><li>480 GSM brushed loopback cotton</li><li>Double-layer hood, flat drawcords</li><li>Boxy fit, dropped shoulder</li></ul>
+      <div class="sizes" role="radiogroup" aria-label="Size" id="sizes"></div>
+      <button class="add" id="add" type="button"><span id="add-t">Take it to the fitting room</span><span aria-hidden="true">→</span></button>
+      <div class="nav2"><span>Drag to spin · ← → to browse</span><div><button type="button" id="prev" aria-label="Previous hoodie">←</button><button type="button" id="next" aria-label="Next hoodie">→</button></div></div>
+    </div>
+  </div>
+  <button class="back" id="back" type="button">✕ Back to the rail</button>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const narrow = matchMedia('(max-width: 760px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 9/10)');
+
+  /* ---------- data ---------- */
+  const H = [
+    { id: 'night', name: 'Night', price: 140, left: 41, hook: 0.5, desc: 'True black that stays black. The one you’ll reach for first.' },
+    { id: 'acid', name: 'Acid', price: 140, left: 18, hook: 0.5, desc: 'Loud, on purpose. Garment-dyed lime that you can see from across the street.' },
+    { id: 'bone', name: 'Bone', price: 140, left: 77, hook: 0.5, desc: 'Warm off-white with tonal cords. Ages into something better.' },
+    { id: 'cobalt', name: 'Cobalt', price: 150, left: 9, hook: 0.5, desc: 'Electric blue, dyed after sewing so every seam takes the colour.' },
+    { id: 'rust', name: 'Rust', price: 150, left: 33, hook: 0.5, desc: 'Burnt orange with a sun-faded edge. Autumn in a hoodie.' },
+    { id: 'heather', name: 'Heather', price: 130, left: 120, hook: 0.5, desc: 'Classic grey marl. The gym-class hoodie, rebuilt heavier.' },
+    { id: 'forest', name: 'Forest', price: 150, left: 26, hook: 0.5, desc: 'Deep green, almost black in low light.' },
+    { id: 'clay', name: 'Clay', price: 150, left: 54, hook: 0.5, desc: 'Dusty terracotta pink. Quietly the best one.' },
+  ];
+  const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+  /* ---------- build the rail ---------- */
+  const track = $('#track');
+  const items = H.map((h, i) => {
+    const b = document.createElement('button');
+    b.className = 'item'; b.type = 'button'; b.setAttribute('role', 'listitem');
+    b.setAttribute('aria-label', `${h.name} hoodie, £${h.price}. Take it down`);
+    b.style.setProperty('--hx', (h.hook * 100).toFixed(1) + '%');
+    b.innerHTML = `<img src="/zeroknot/img/${h.id}.webp" alt="" draggable="false" decoding="async"><span class="price">${h.name} · £${h.price}</span>`;
+    track.appendChild(b);
+    return { el: b, img: b.querySelector('img'), th: 0, w: 0, h, i };
+  });
+
+  /* ---------- hanger + rail physics ---------- */
+  let x = 0, vx = 0, minX = 0, dragging = false, dragStartX = 0, dragX0 = 0, moved = 0, lastPX = 0, lastT = 0, prevVx = 0;
+  function bounds() { minX = Math.min(0, innerWidth - track.scrollWidth); x = clamp(x, minX - 40, 40); }
+  addEventListener('resize', bounds); addEventListener('load', bounds);
+  items.forEach((it) => it.img.addEventListener('load', bounds));
+  let pressed = false, pid = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    pressed = true; pid = e.pointerId; moved = 0; dragStartX = e.clientX; dragX0 = x; lastPX = e.clientX; lastT = performance.now();
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!pressed || e.pointerId !== pid) return;
+    const now = performance.now(), dx = e.clientX - dragStartX; moved = Math.max(moved, Math.abs(dx));
+    if (!dragging && moved > 6) { dragging = true; track.setPointerCapture(e.pointerId); track.classList.add('dragging'); }
+    if (!dragging) return;
+    let nx = dragX0 + dx; if (nx > 0) nx *= 0.35; if (nx < minX) nx = minX + (nx - minX) * 0.35;
+    vx = (e.clientX - lastPX) / Math.max(1, now - lastT) * 16; lastPX = e.clientX; lastT = now; x = nx;
+  });
+  const endDrag = () => { pressed = false; if (!dragging) return; dragging = false; track.classList.remove('dragging'); setTimeout(() => { moved = 0; }, 60); };
+  track.addEventListener('pointerup', endDrag); track.addEventListener('pointercancel', endDrag);
+  items.forEach((it) => {
+    it.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !reduce.matches) it.w += (Math.random() > 0.5 ? 1 : -1) * 1.4; });
+    it.el.addEventListener('click', () => { if (moved > 8) return; openDetail(it.i); });
+    it.el.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); const n = items[clamp(it.i + d, 0, items.length - 1)]; n.el.focus(); n.w += d * 0.8; }
+    });
+    it.el.addEventListener('focus', () => { const r = it.el.getBoundingClientRect(); if (r.left < 40) x += 60 - r.left; else if (r.right > innerWidth - 40) x -= r.right - innerWidth + 60; });
+  });
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!dragging) {
+      x += vx; vx *= Math.pow(0.92, dt * 60);
+      if (x > 0) { x += (0 - x) * (1 - Math.exp(-10 * dt)); vx *= 0.6; }
+      if (x < minX) { x += (minX - x) * (1 - Math.exp(-10 * dt)); vx *= 0.6; }
+    }
+    const acc = (vx - prevVx) / Math.max(dt, 1e-3); prevVx = vx;
+    track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    const rm = reduce.matches;
+    items.forEach((it, k) => {
+      if (rm) { it.th = 0; it.w = 0; }
+      else {
+        const drive = -acc * 0.0012 * (0.8 + (k % 3) * 0.12);
+        it.w += (-22 * it.th - 2.4 * it.w + drive) * dt; it.th += it.w * dt; it.th = clamp(it.th, -0.6, 0.6);
+      }
+      const v = `rotate(${(it.th * 57.3).toFixed(2)}deg)`;
+      if (v !== it.last) { it.last = v; it.el.style.transform = v; }
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ---------- detail view ---------- */
+  const detail = $('#detail'), big = $('#big'), bigImg = $('#big-img'), hookEl = document.querySelector('.detail .hook');
+  let open = -1, size = 'M', fitCount = 0, bigTh = 0, bigW = 0, opener = null;
+  const sizesEl = $('#sizes');
+  SIZES.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = s; b.dataset.s = s; sizesEl.appendChild(b); });
+  const sizeBtns = [...sizesEl.children];
+  function setSize(s, focus) { size = s; sizeBtns.forEach((b) => { const on = b.dataset.s === s; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); }
+  sizeBtns.forEach((b, i) => {
+    b.addEventListener('click', () => setSize(b.dataset.s));
+    b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); setSize(SIZES[(i + d + SIZES.length) % SIZES.length], true); } });
+  });
+  setSize('M');
+
+  function targetRect(it) {
+    const r = it.img.getBoundingClientRect(), ratio = r.width / Math.max(1, r.height);
+    const n = narrow.matches;
+    let h = n ? innerHeight * 0.34 : Math.min(innerHeight * 0.74, 760), w = h * ratio;
+    if (n && w > innerWidth * 0.86) { w = innerWidth * 0.86; h = w / ratio; }
+    if (!n && w > innerWidth * 0.44) { w = innerWidth * 0.44; h = w / ratio; }
+    const cx = n ? innerWidth / 2 : innerWidth * 0.28;
+    const left = Math.max(16, cx - w / 2);
+    hookEl.style.left = (left + w * it.h.hook - 1.5) + 'px';
+    return { left, top: n ? innerHeight * 0.06 : Math.max(innerHeight * 0.11, 40), width: w, height: h };
+  }
+  function place(r) { big.style.left = r.left + 'px'; big.style.top = r.top + 'px'; big.style.width = r.width + 'px'; big.style.height = r.height + 'px'; }
+  function fill(i) {
+    const h = H[i];
+    $('#d-no').textContent = `No. ${String(i + 1).padStart(2, '0')} / Hoodie`;
+    $('#d-name').textContent = `${h.name} heavyweight`;
+    $('#d-price').textContent = `£${h.price}`;
+    $('#d-left').textContent = `${h.left} of ${h.id === 'heather' ? 125 : 63} left`;
+    $('#d-bar').style.setProperty('--left', Math.round(h.left / (h.id === 'heather' ? 125 : 63) * 100) + '%');
+    $('#d-desc').textContent = h.desc;
+    $('#add').classList.remove('done'); $('#add-t').textContent = 'Take it to the fitting room';
+  }
+  function openDetail(i) {
+    const it = items[i]; open = i; opener = it.el; fill(i);
+    const from = it.img.getBoundingClientRect();
+    bigImg.src = it.img.currentSrc || it.img.src; big.style.setProperty('--hx', (it.h.hook * 100) + '%');
+    big.style.transition = 'none'; place(from); big.style.display = 'block';
+    it.el.classList.add('out'); detail.classList.add('on'); document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      big.style.transition = reduce.matches ? 'none' : 'left .75s cubic-bezier(.16,.84,.24,1), top .75s cubic-bezier(.16,.84,.24,1), width .75s cubic-bezier(.16,.84,.24,1), height .75s cubic-bezier(.16,.84,.24,1)';
+      place(targetRect(it)); bigW = 2.2;
+    }));
+    setTimeout(() => $('#d-name').focus({ preventScroll: true }), 350);
+  }
+  function switchTo(i) {
+    if (i < 0 || i >= items.length || i === open) return;
+    items[open].el.classList.remove('out'); open = i; const it = items[i]; it.el.classList.add('out'); fill(i);
+    bigImg.src = it.img.currentSrc || it.img.src; big.style.setProperty('--hx', (it.h.hook * 100) + '%');
+    big.style.transition = 'none'; place(targetRect(it)); bigW = (Math.random() > 0.5 ? 1 : -1) * 3;
+  }
+  function closeDetail() {
+    if (open < 0) return;
+    const it = items[open];
+    big.style.transition = reduce.matches ? 'none' : 'left .6s cubic-bezier(.16,.84,.24,1), top .6s cubic-bezier(.16,.84,.24,1), width .6s cubic-bezier(.16,.84,.24,1), height .6s cubic-bezier(.16,.84,.24,1)';
+    place(it.img.getBoundingClientRect()); detail.classList.remove('on'); document.body.style.overflow = '';
+    const done = () => { big.style.display = 'none'; it.el.classList.remove('out'); it.w += 1.5; };
+    reduce.matches ? done() : setTimeout(done, 600);
+    open = -1; opener?.focus({ preventScroll: true });
+  }
+  $('#back').addEventListener('click', closeDetail);
+  $('#shade').addEventListener('click', closeDetail);
+  $('#prev').addEventListener('click', () => switchTo(open - 1));
+  $('#next').addEventListener('click', () => switchTo(open + 1));
+  addEventListener('keydown', (e) => {
+    if (open < 0) return;
+    if (e.key === 'Escape') closeDetail();
+    else if (e.key === 'ArrowRight' && !e.target.closest('#sizes')) switchTo(open + 1);
+    else if (e.key === 'ArrowLeft' && !e.target.closest('#sizes')) switchTo(open - 1);
+    else if (e.key === 'Tab') { // keep focus inside the dialog
+      const f = [...detail.querySelectorAll('button:not([tabindex="-1"]), [tabindex="0"]')].filter((el) => el.offsetParent !== null);
+      if (!f.length) return; const first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // swing the big hoodie; drag it to spin it on its hook
+  let bigDrag = null;
+  detail.addEventListener('pointerdown', (e) => { if (e.target === $('#shade') && e.clientX < innerWidth * 0.5) { bigDrag = e.clientX; e.stopPropagation(); } }, true);
+  addEventListener('pointermove', (e) => { if (bigDrag !== null) { bigW += (e.clientX - bigDrag) * 0.02; bigDrag = e.clientX; } });
+  addEventListener('pointerup', () => { bigDrag = null; });
+  (function swing(now) {
+    if (open >= 0 && !reduce.matches) { bigW += (-20 * bigTh - 2 * bigW) / 60; bigTh += bigW / 60; big.style.transform = `rotate(${(bigTh * 57.3).toFixed(2)}deg)`; }
+    else big.style.transform = '';
+    requestAnimationFrame(swing);
+  })();
+
+  const fitN = $('#fitn'), fitB = $('#fit');
+  $('#add').addEventListener('click', () => {
+    fitCount++; fitN.textContent = String(fitCount).padStart(2, '0');
+    fitB.classList.remove('bump'); void fitB.offsetWidth; fitB.classList.add('bump');
+    $('#add').classList.add('done'); $('#add-t').textContent = `Added · ${H[open].name}, size ${size}`;
+  });
+  fitB.addEventListener('click', () => { fitB.classList.remove('bump'); void fitB.offsetWidth; fitB.classList.add('bump'); });
+
+  /* ---------- detail crops from the real photos ---------- */
+  $('#ph1').style.cssText += ';background-image:url(/zeroknot/img/acid.webp);background-size:250%;background-position:50% 80%';
+  $('#ph2').style.cssText += ';background-image:url(/zeroknot/img/night.webp);background-size:230%;background-position:50% 22%';
+  $('#ph3').style.cssText += ';background-image:url(/zeroknot/img/rust.webp);background-size:260%;background-position:6% 96%';
+
+  /* ---------- countdown (next Friday 20:00 local) ---------- */
+  const at = (() => { const d = new Date(); d.setHours(20, 0, 0, 0); let add = (5 - d.getDay() + 7) % 7; if (add === 0 && Date.now() > d) add = 7; d.setDate(d.getDate() + add); return d; })();
+  const pad = (n) => String(n).padStart(2, '0');
+  function clock() {
+    let s = Math.max(0, Math.floor((at - Date.now()) / 1000)); const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+    $('#cd').textContent = [d, h, m, s].map(pad).join(':');
+    $('#c-d').textContent = pad(d); $('#c-h').textContent = pad(h); $('#c-m').textContent = pad(m); $('#c-s').textContent = pad(s);
+  }
+  clock(); setInterval(clock, 1000);
+  $('#wait').addEventListener('submit', (e) => {
+    e.preventDefault(); const v = $('#email').value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    $('#wait-msg').textContent = ok ? 'You’re on the list. (Concept site: nothing was sent.)' : 'That email doesn’t look right.'; if (ok) $('#email').value = '';
+  });
+  if (matchMedia('(hover: none)').matches) { $('.hint-t').textContent = 'Swipe the rail · tap a hoodie'; $('.nav2 span').textContent = 'Tap the arrows to browse'; }
+
+  /* ---------- zipper intro ---------- */
+  const zip = $('#zip'), L = zip.querySelector('.l'), R = zip.querySelector('.r'), pull = $('#pull'), zc = $('#zc');
+  if (reduce.matches || /[?&]nozip\b/.test(location.search)) { zip.classList.add('gone'); return; }
+  const imgsReady = Promise.all(items.slice(0, 4).map((it) => it.img.decode ? it.img.decode().catch(() => {}) : null));
+  let p = 0, ready = false, t0 = performance.now();
+  imgsReady.then(() => { ready = true; });
+  setTimeout(() => { ready = true; }, 3500);
+  (function z(now) {
+    const target = ready ? 1 : Math.min(0.85, (now - t0) / 1800);
+    p += (target - p) * 0.06 + (ready ? 0.004 : 0); p = Math.min(1, p);
+    const y = p * (innerHeight + 80) - 40, gap = Math.min(innerWidth * 0.5, p * 80);
+    zc.textContent = String(Math.round(p * 100)).padStart(3, '0');
+    pull.style.transform = `translateY(${y - 30}px)`;
+    L.style.clipPath = `polygon(0 0, calc(50% - ${gap}px) 0, 50% ${y}px, 50% 100%, 0 100%)`;
+    R.style.clipPath = `polygon(calc(50% + ${gap}px) 0, 100% 0, 100% 100%, 50% 100%, 50% ${y}px)`;
+    if (p >= 0.999) { zip.classList.add('open'); setTimeout(() => { zip.classList.add('gone'); items.forEach((it, k) => { it.w += (k % 2 ? 1 : -1) * 1.2; }); }, 1000); return; }
+    requestAnimationFrame(z);
+  })(t0);
+})();
+</script>
+</body>
+</html>
