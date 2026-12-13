@@ -192,6 +192,13 @@ const CONFIG = {
       repo: "kore-glide-3d", demo: "/kore"
     },
     {
+      title: "Quellume Nº 7 — 3D Fragrance Website",
+      description: "Concept perfume site built on raw WebGL2 with no libraries. The whole page is a real-time fluid simulation, so moving the cursor stirs coloured perfume vapour. A raymarched liquid-glass sculpture refracts the vapour behind it and melts from a single drop into the bottle as you scroll, then into citrus orbs, rose petals and amber crystals for the three notes. A Spray button sends a plume of scent across the screen.",
+      stack: ["WebGL2", "GLSL Raymarching", "Fluid Simulation", "JavaScript", "Responsive"],
+      status: "Concept design",
+      repo: "", demo: "/quellume"
+    },
+    {
       title: "Amaanat — School Management SaaS",
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],
