@@ -193,8 +193,8 @@ const CONFIG = {
     },
     {
       title: "Quellume Nº 7 — 3D Fragrance Website",
-      description: "Concept perfume site with a real-time refracting glass bottle in three.js. Liquid fills the bottle on load and sloshes with spring physics when the bottle is spun; scrolling moves through the top, heart and base notes, each recolouring a flowing gradient background (with a cursor ripple) and bringing its own floating ingredients. A size picker springs the bottle between 30, 50 and 100 ml.",
-      stack: ["Three.js", "WebGL", "GLSL Shaders", "JavaScript", "Responsive"],
+      description: "Concept perfume site built on raw WebGL2 with no libraries. The whole page is a real-time fluid simulation, so moving the cursor stirs coloured perfume vapour. A raymarched liquid-glass sculpture refracts the vapour behind it and melts from a single drop into the bottle as you scroll, then into citrus orbs, rose petals and amber crystals for the three notes. A Spray button sends a plume of scent across the screen.",
+      stack: ["WebGL2", "GLSL Raymarching", "Fluid Simulation", "JavaScript", "Responsive"],
       status: "Concept design",
       repo: "", demo: "/quellume"
     },
