@@ -45,11 +45,14 @@
   main, footer, .nav { position: relative; z-index: 2; }
 
   /* ---------- nav ---------- */
-  .nav { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); mix-blend-mode: difference; }
-  .logo { font-family: var(--serif); font-size: 26px; letter-spacing: .04em; text-decoration: none; }
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px var(--pad); background: linear-gradient(rgba(7, 6, 9, .9), rgba(7, 6, 9, .55) 60%, rgba(7, 6, 9, 0)); transition: padding .4s var(--ease), background-color .4s; }
+  .nav::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(7, 6, 9, .78); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border-bottom: 1px solid var(--faint); opacity: 0; transition: opacity .4s; }
+  .nav.scrolled { padding-top: 14px; padding-bottom: 14px; }
+  .nav.scrolled::after { opacity: 1; }
+  .logo { font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
   .logo sup { font-family: var(--sans); font-size: 10px; letter-spacing: .2em; margin-left: 6px; vertical-align: super; }
   .nav ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
-  .nav ul a { text-decoration: none; opacity: .8; }
+  .nav ul a { text-decoration: none; opacity: .85; white-space: nowrap; }
   .nav ul a:hover { opacity: 1; }
   @media (max-width: 760px) { .nav ul { display: none; } }
 
@@ -75,7 +78,7 @@
   .wrap { padding: 0 var(--pad); }
 
   /* ---------- hero ---------- */
-  #hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+  #hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 110px 0 90px; }
   #hero .wrap { width: 100%; }
   #hero h1 { font-size: clamp(64px, 10.5vw, 188px); }
   #hero h1 em { font-style: normal; color: var(--gold); }
@@ -161,7 +164,7 @@
 
   /* ---------- narrow / portrait ---------- */
   @media (max-width: 760px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 9/10) {
-    #hero { align-items: flex-end; padding-bottom: 96px; }
+    #hero { align-items: flex-end; padding: 96px 0 72px; }
     #hero h1 { font-size: clamp(58px, 17vw, 120px); }
     #hero .lede { margin: 22px 0 28px; }
     .scrollcue { display: none; }
@@ -173,7 +176,7 @@
     .note h3 { font-size: 46px; }
     .note p { margin-top: 12px; font-size: 15px; }
     .note ul { margin-top: 14px; }
-    .rail { top: 92px; transform: none; right: var(--pad); gap: 10px; }
+    .rail { top: 84px; transform: none; right: var(--pad); gap: 10px; }
     .rail span::before { width: 10px; } .rail span.on::before { width: 26px; }
     #ritual, #size { align-items: flex-end; padding-bottom: 12vh; min-height: 105vh; }
     #ritual .wrap { margin: 0; }
@@ -359,6 +362,8 @@ document.fonts?.ready.then(measure);
 
 function pageTick() {
   const y = scrollY, L = layout;
+  const sc = y > 24;
+  if (sc !== navScrolled) { navScrolled = sc; nav.classList.toggle('scrolled', sc); }
   const dp = (y - L.dropTop) / L.dropRange;
   for (const c of caps) {
     const [a, b, d, e] = c.w;
@@ -374,6 +379,8 @@ function pageTick() {
 
 /* ================= WebGL stage ================= */
 let stage = null;
+const nav = $('.nav');
+let navScrolled = null;
 if (root.classList.contains('gl')) {
   try { stage = createStage($('#stage')); } catch (err) { console.warn('Quellume: WebGL stage disabled.', err); root.classList.remove('gl'); }
 }
@@ -409,7 +416,7 @@ pageTick();
 
 /* ===================================================================== */
 function createStage(canvas) {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const hasFloat = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float');
 
