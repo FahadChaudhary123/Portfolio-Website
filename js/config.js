@@ -192,6 +192,13 @@ const CONFIG = {
       repo: "kore-glide-3d", demo: "/kore"
     },
     {
+      title: "ZERO/KNOT — Streetwear Hoodie Drop",
+      description: "Concept streetwear drop site, inspired by real shop fittings. Eight heavyweight hoodies hang on a chrome rail against a pegboard wall: drag the rail and every hanger swings, hover for a price tag, and tap one to take it down into a big swinging hang-tag with sizes, stock and an add-to-fitting-room counter. Opens with a zipper intro. Real product photos, cut out with AI background removal, five colourways re-dyed in code. Fully responsive.",
+      stack: ["JavaScript", "CSS", "Spring Physics", "AI Image Processing", "Responsive"],
+      status: "Concept design",
+      repo: "", demo: "/zeroknot"
+    },
+    {
       title: "Quellume Nº 7 — 3D Fragrance Website",
       description: "Concept perfume site built on raw WebGL2 with no libraries. The whole page is a real-time fluid simulation, so moving the cursor stirs coloured perfume vapour. A raymarched liquid-glass sculpture refracts the vapour behind it and melts from a single drop into the bottle as you scroll, then into citrus orbs, rose petals and amber crystals for the three notes. A Spray button sends a plume of scent across the screen.",
       stack: ["WebGL2", "GLSL Raymarching", "Fluid Simulation", "JavaScript", "Responsive"],
