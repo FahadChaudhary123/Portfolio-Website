@@ -26,7 +26,7 @@ const CONFIG = {
   /* ---------- GitHub ---------- */
   github: "FahadChaudhary123",
 
-  featured: ["gemini-agent-lab", "AI_Voice_agent", "Learning-Management-System", "Furniro"],
+  featured: ["carewell-clinic", "gemini-agent-lab", "AI_Voice_agent", "Learning-Management-System", "Furniro"],
   hidden:   ["FahadChaudhary123"],
   showForks: false,
   maxProjects: 12,
@@ -85,8 +85,9 @@ const CONFIG = {
     "designs into pixel-perfect UI at Integriti. I care about clean code, secure " +
     "APIs and interfaces that feel fast.",
     "Lately I've been building AI agents from scratch in Python on the Gemini API: a " +
-    "multi-agent research team with RAG, human approval and evals, and a bilingual " +
-    "English/Urdu voice assistant. Both are live on Vercel."
+    "multi-agent research team with RAG, human approval and evals, a bilingual " +
+    "English/Urdu voice assistant, and an AI receptionist that books real clinic " +
+    "appointments over the website and WhatsApp. All three are live on Vercel."
   ],
 
   facts: [
@@ -101,7 +102,7 @@ const CONFIG = {
     "Frontend": ["React.js", "Next.js", "React Native", "Redux", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"],
     "Backend":  ["Node.js", "Express.js", "NestJS", "REST APIs", "JWT Auth", "BullMQ", "Redis"],
     "Database": ["MongoDB", "MongoDB Atlas", "PostgreSQL"],
-    "AI / Agents": ["Agentic AI", "AI Automation", "Python", "Gemini API", "OpenAI", "Tool Calling", "Multi-Agent Systems", "RAG", "Speech-to-Text / TTS", "Evals"],
+    "AI / Agents": ["Agentic AI", "AI Automation", "n8n", "WhatsApp Cloud API", "Python", "Gemini API", "OpenAI", "Tool Calling", "Multi-Agent Systems", "RAG", "Speech-to-Text / TTS", "Evals"],
     "Tools":    ["Git", "GitHub", "Bitbucket", "Docker", "Postman", "Figma", "Vercel", "VS Code"],
     "Practice": ["Agile", "Debugging", "API Integration", "Problem-Solving", "Manual Testing"]
   },
@@ -163,6 +164,13 @@ const CONFIG = {
      the card automatically gains a live source link, star count and topics.
      `demo` adds a live-site button. `status` shows a small label instead. */
   projects: [
+    {
+      title: "CareWell Clinic — AI Receptionist (Website + WhatsApp)",
+      description: "AI receptionist for a demo family clinic in Lahore. Patients chat on the website or WhatsApp in English, Urdu or Roman Urdu: it answers questions, checks real free slots and books, lists and cancels appointments in Google Calendar and Google Sheets, with no double bookings. It never gives medical advice and sends emergencies straight to 1122. One Gemini agent with function calling serves both channels, with model fallback and timeouts, a staff bookings page, and n8n workflows for Telegram, reminders and human handoff.",
+      stack: ["Gemini API", "Function Calling", "WhatsApp Cloud API", "Google Calendar API", "Google Sheets API", "n8n", "Vercel"],
+      repo: "carewell-clinic",
+      demo: "https://carewell-clinic-iota.vercel.app"
+    },
     {
       title: "Gemini Agent Lab — AI Agents from Scratch",
       description: "AI agents built from zero in Python, stage by stage: a tool-calling chat agent with memory, async parallel tools, plan-and-execute, a web and PDF research agent, RAG with conversation compaction, a multi-agent team checked by a critic, and a production agent with traces, rate limits, human approval and evals. Deployed on Vercel with login and Upstash Redis.",
