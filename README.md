@@ -7,7 +7,7 @@ interactive project cards, animated text, responsive layouts and engaging transi
 Built as a single page with **live GitHub integration**. No build step, no
 dependencies, no framework — open `index.html` and it works.
 
-**Live:** https://fahad-taj-portfolio.vercel.app
+**Live:** https://fahadtaj.com
 
 ## Quick start
 
