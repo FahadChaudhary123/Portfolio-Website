@@ -346,7 +346,8 @@ function renderStatic() {
     $("#aboutBadge").style.cursor = "pointer";
     $("#aboutBadge").addEventListener("click", () => open("https://github.com/" + CONFIG.github, "_blank", "noopener"));
   }
-  document.title = `${CONFIG.name} — ${CONFIG.role}`;
+  /* The <title> in index.html is written for Google; only set one if it is missing the name. */
+  if (!document.title.includes(CONFIG.name)) document.title = `${CONFIG.name} — ${CONFIG.role}`;
 
   $("#heroTagline").textContent = CONFIG.tagline || "";
   $("#heroStatusText").textContent = CONFIG.available

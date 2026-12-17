@@ -3,13 +3,62 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Portfolio — Associate Software Engineer</title>
-<meta name="description" content="Portfolio of an Associate Software Engineer — MERN, Next.js and AI agent projects, experience and open-source work pulled live from GitHub." />
+<title>Muhammad Fahad Taj — Full-Stack &amp; AI Agent Developer in Lahore</title>
+<meta name="description" content="Muhammad Fahad Taj is an Associate Software Engineer in Lahore, Pakistan building MERN, Next.js and AI agent apps — including a WhatsApp AI receptionist and multi-agent systems on Gemini. Available for freelance and remote work." />
+<meta name="author" content="Muhammad Fahad Taj" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://fahadtaj.com/" />
 <meta name="theme-color" content="#0b0d12" />
 
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Portfolio — Associate Software Engineer" />
-<meta property="og:description" content="Projects, experience and open-source work." />
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="Muhammad Fahad Taj" />
+<meta property="og:url" content="https://fahadtaj.com/" />
+<meta property="og:title" content="Muhammad Fahad Taj — Full-Stack &amp; AI Agent Developer" />
+<meta property="og:description" content="MERN, Next.js and AI agent projects by Muhammad Fahad Taj, software engineer in Lahore, Pakistan." />
+<meta property="og:image" content="https://fahadtaj.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Muhammad Fahad Taj — Full-Stack &amp; AI Agent Developer" />
+<meta property="profile:first_name" content="Muhammad Fahad" />
+<meta property="profile:last_name" content="Taj" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muhammad Fahad Taj — Full-Stack &amp; AI Agent Developer" />
+<meta name="twitter:description" content="MERN, Next.js and AI agent projects by Muhammad Fahad Taj, software engineer in Lahore, Pakistan." />
+<meta name="twitter:image" content="https://fahadtaj.com/assets/og-image.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fahadtaj.com/#person",
+      "name": "Muhammad Fahad Taj",
+      "alternateName": ["Mohammad Fahad Taj", "Fahad Taj"],
+      "url": "https://fahadtaj.com/",
+      "image": "https://fahadtaj.com/assets/profile.jpg",
+      "jobTitle": "Associate Software Engineer",
+      "worksFor": { "@type": "Organization", "name": "Ayshx" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Management and Technology, Lahore" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+      "email": "mailto:webbyfahad@gmail.com",
+      "knowsAbout": ["MERN Stack", "Next.js", "React.js", "Node.js", "MongoDB", "AI Agents", "Gemini API", "RAG", "WhatsApp Cloud API", "n8n"],
+      "sameAs": [
+        "https://github.com/FahadChaudhary123",
+        "https://linkedin.com/in/muhammad-fahad-taj-57941627b"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fahadtaj.com/#website",
+      "url": "https://fahadtaj.com/",
+      "name": "Muhammad Fahad Taj",
+      "publisher": { "@id": "https://fahadtaj.com/#person" }
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +72,7 @@
 <!-- ============== PRELOADER ============== -->
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="preloader__inner">
-    <div class="preloader__mark" id="preloaderMark">YN</div>
+    <div class="preloader__mark" id="preloaderMark">MFT</div>
     <div class="preloader__bar"><span id="preloaderFill"></span></div>
     <div class="preloader__pct" id="preloaderPct">0%</div>
   </div>
@@ -42,8 +91,8 @@
 <!-- ============== NAV ============== -->
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a href="#home" class="nav__logo" data-magnetic>
-      <span class="nav__logo-mark" id="navLogo">YN</span>
+    <a href="#home" class="nav__logo" aria-label="Muhammad Fahad Taj — home" data-magnetic>
+      <span class="nav__logo-mark" id="navLogo">MFT</span>
       <span class="nav__logo-dot"></span>
     </a>
 
@@ -100,13 +149,13 @@
       <span class="pulse-dot"></span><span id="heroStatusText">Available for opportunities</span>
     </p>
 
-    <h1 class="hero__title" id="heroTitle" data-split>Your Name</h1>
+    <h1 class="hero__title" id="heroTitle" data-split>Muhammad Fahad Taj</h1>
 
     <p class="hero__role reveal" style="--d:.35s">
       <span class="hero__role-prefix">&lt;</span><span id="typewriter"></span><span class="caret"></span><span class="hero__role-prefix">/&gt;</span>
     </p>
 
-    <p class="hero__tagline reveal" style="--d:.45s" id="heroTagline"></p>
+    <p class="hero__tagline reveal" style="--d:.45s" id="heroTagline">MERN Stack and Next.js developer in Lahore, Pakistan, building full-stack web applications and AI agents with Python and Gemini.</p>
 
     <div class="hero__cta reveal" style="--d:.55s">
       <a href="#projects" class="btn btn--primary" data-magnetic>
@@ -114,7 +163,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a href="#contact" class="btn btn--ghost" data-magnetic>Get in touch</a>
-      <a href="#" class="btn btn--ghost" id="resumeBtn" download data-magnetic>
+      <a href="assets/resume.pdf" class="btn btn--ghost" id="resumeBtn" download data-magnetic>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         Resume
       </a>
@@ -147,7 +196,7 @@
       <div class="about__media reveal">
         <div class="about__card" id="aboutCard">
           <img id="ghAvatar" class="about__avatar" alt="" width="320" height="320" hidden />
-          <div class="about__avatar-fallback" id="avatarFallback">YN</div>
+          <div class="about__avatar-fallback" id="avatarFallback">MFT</div>
           <div class="about__frame"></div>
         </div>
         <div class="about__badge" id="aboutBadge">
@@ -157,7 +206,10 @@
       </div>
 
       <div class="about__body">
-        <div class="about__bio reveal" id="aboutBio"></div>
+        <div class="about__bio reveal" id="aboutBio">
+          <p>I'm Muhammad Fahad Taj, an Associate Software Engineer at Ayshx in Lahore, working across the MERN stack on real estate web applications.</p>
+          <p>I build full-stack apps with React, Next.js, Node.js and MongoDB, and AI agents in Python on the Gemini API, including an AI receptionist that books clinic appointments over the website and WhatsApp.</p>
+        </div>
         <dl class="about__facts reveal" id="aboutFacts"></dl>
 
         <div class="stats reveal" id="stats">
@@ -280,7 +332,7 @@
 <!-- ============== FOOTER ============== -->
 <footer class="footer">
   <div class="container footer__inner">
-    <span id="footerName">&copy; <span id="year"></span> Your Name</span>
+    <span id="footerName">&copy; <span id="year">2026</span> Muhammad Fahad Taj</span>
     <span class="footer__built">Built with vanilla JS and too much coffee</span>
     <a href="#home" class="footer__top">Back to top &uarr;</a>
   </div>
