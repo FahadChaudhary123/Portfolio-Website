@@ -169,21 +169,21 @@ const CONFIG = {
       description: "AI receptionist for a demo family clinic in Lahore. Patients chat on the website or WhatsApp in English, Urdu or Roman Urdu: it answers questions, checks real free slots and books, lists and cancels appointments in Google Calendar and Google Sheets, with no double bookings. It never gives medical advice and sends emergencies straight to 1122. One Gemini agent with function calling serves both channels, with model fallback and timeouts, a staff bookings page, and n8n workflows for Telegram, reminders and human handoff.",
       stack: ["Gemini API", "Function Calling", "WhatsApp Cloud API", "Google Calendar API", "Google Sheets API", "n8n", "Vercel"],
       repo: "carewell-clinic",
-      demo: "https://carewell-clinic-iota.vercel.app"
+      demo: "https://clinic.fahadtaj.com"
     },
     {
       title: "Gemini Agent Lab — AI Agents from Scratch",
       description: "AI agents built from zero in Python, stage by stage: a tool-calling chat agent with memory, async parallel tools, plan-and-execute, a web and PDF research agent, RAG with conversation compaction, a multi-agent team checked by a critic, and a production agent with traces, rate limits, human approval and evals. Deployed on Vercel with login and Upstash Redis.",
       stack: ["Python", "Gemini API", "RAG", "Multi-Agent", "Upstash Redis", "Vercel"],
       repo: "gemini-agent-lab",
-      demo: "https://gemini-agent-lab.vercel.app"
+      demo: "https://agent.fahadtaj.com"
     },
     {
       title: "AI Voice Agent — English / Urdu",
       description: "Bilingual voice assistant: speech recognition, Gemini and gTTS, with text, push-to-talk and hands-free modes, a wake word, barge-in interruption with echo detection, optional offline Whisper and learning from corrections. Runs as a desktop app and in the browser.",
       stack: ["Python", "Gemini API", "Speech Recognition", "gTTS", "Whisper", "Flask"],
       repo: "AI_Voice_agent",
-      demo: "https://ai-voice-agent-jade-chi.vercel.app"
+      demo: "https://voice.fahadtaj.com"
     },
     {
       title: "Brim Cola — 3D Product Website",
@@ -218,7 +218,7 @@ const CONFIG = {
       description: "Full-stack SaaS platform connecting schools and parents, with role-based authentication, student management and real-time communication between parents and school staff.",
       stack: ["Next.js", "MongoDB", "Express.js", "React.js", "Node.js"],
       status: "In progress",
-      repo: "", demo: "https://amaanat-web.vercel.app"
+      repo: "", demo: "https://amaanat.fahadtaj.com"
     },
     {
       title: "Learning Management System",
@@ -273,7 +273,7 @@ const CONFIG = {
       description: "Responsive marketing landing page built from a Figma design, focused on precise spacing, typography and layout consistency across breakpoints.",
       stack: ["HTML5", "CSS3", "Responsive"],
       repo: "Positivus",
-      demo: "https://positivus-olive-six.vercel.app"
+      demo: "https://positivus.fahadtaj.com"
     },
     {
       title: "Authentication Module",
