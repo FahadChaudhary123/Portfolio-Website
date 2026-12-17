@@ -73,7 +73,15 @@ button{font:inherit;color:inherit}
   .arrows button:hover{background:rgba(255,255,255,.12)}
   .tag{position:absolute;left:max(4vw,16px);top:96px;font-size:13px;color:var(--soft);max-width:260px}
   @media(max-width:900px){.hero-note{display:none}}
-  @media(max-width:600px){#spot-hero{width:20vh;height:38vh;transform:translate(-50%,-62%)}.flv{bottom:96px}.flv button{padding:0 11px;font-size:13px}.arrows{left:50%;right:auto;transform:translateX(-50%);bottom:28px}}
+  @media(max-width:600px){#spot-hero{top:58%;width:23vh;height:35vh;transform:translate(-50%,-50%)}.flv{bottom:96px}.flv button{padding:0 11px;font-size:13px}.arrows{left:50%;right:auto;transform:translateX(-50%);bottom:28px}}
+  @media(max-width:600px) and (orientation:portrait){.word{top:31%!important}}
+  @media(max-height:520px) and (min-width:601px){
+    .hero{min-height:0}.tag,.hero-note{display:none}.nav{padding:10px max(4vw,16px)}
+    .flv{bottom:14px}.arrows{bottom:14px}
+    #spot-hero{top:52%;width:30vh;height:60vh;transform:translate(-50%,-50%)}
+    .band{min-height:0;padding:80px 5vw 40px;align-items:start}.band .spot{height:60vh}
+    .lineup{min-height:0;padding-top:80px}.slots{min-height:62vh}
+  }
   </style>
   <section class="hero" id="top" aria-label="Brim flavours">
     <div class="spot" id="spot-hero"></div>
@@ -132,7 +140,7 @@ button{font:inherit;color:inherit}
   .slot b{font-size:17px}.slot span{font-size:13px;color:var(--soft)}
   .slot[aria-pressed=true] b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;width:100%;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:left}
-  @media(max-width:600px){.slot span{display:none}.slots{min-height:40vh}}
+  @media(max-width:600px){.slot span{display:none}.slots{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;row-gap:16px}.slot{min-height:28vh}}
   </style>
   <section class="lineup" id="lineup">
     <h2>Pick your fizz.</h2>
@@ -476,15 +484,18 @@ $('.hero').addEventListener('touchend', e => { if (tx == null) return; const d =
 
     // props ride with the hero
     const heroShift = -tops[0] * wpp;
-    const spread = Math.min(1, innerWidth / innerHeight / 1.6) * Math.max(.55, Math.min(1, innerWidth / 1100));
+    const phone = innerWidth < 600 && innerHeight > innerWidth;
+    const spread = phone ? .62 : Math.min(1, innerWidth / innerHeight / 1.6) * Math.max(.55, Math.min(1, innerWidth / 1100));
+    const ySpread = phone ? 1.25 : 1, yCentre = phone ? -(.58 - .5) * visH : 0, pScale = phone ? .42 : Math.max(.5, spread);
     props.forEach((p, i) => {
       const sv = slideVal(p, now);
       p.group.visible = Math.abs(sv) < 50 && tops[0] > -innerHeight;
       if (!p.group.visible) return;
       p.group.children.forEach(m => {
         const u = m.userData, depth = 1 + u.z * .25;
-        m.position.set(u.x * spread * (visH / 7.5) + sv * half * 2.2 * depth, u.y * (visH / 7.5) + heroShift * (1 + u.z * .12) + Math.sin(time * u.sp * 2 + u.k) * .12, u.z);
-        m.scale.setScalar(u.s * Math.max(.5, spread));
+        m.visible = !(phone && u.k >= 4);
+        m.position.set(u.x * spread * (visH / 7.5) + sv * half * 2.2 * depth, u.y * ySpread * (visH / 7.5) + yCentre + heroShift * (1 + u.z * .12) + Math.sin(time * u.sp * 2 + u.k) * .12, u.z);
+        m.scale.setScalar(u.s * pScale);
         m.rotation.set(u.rx + time * u.sp * .6 + mouse.sy * .2, u.ry + time * u.sp + mouse.sx * .3, u.rz);
       });
     });
