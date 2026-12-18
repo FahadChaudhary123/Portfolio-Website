@@ -27,7 +27,12 @@ try {
   document.documentElement.classList.add('no-webgl');
 }
 
-if (renderer) run();
+// Start the 3D scene after the page has painted, so text and buttons appear first.
+if (renderer) {
+  const go = () => run();
+  if (document.readyState === 'complete') (window.requestIdleCallback || setTimeout)(go, { timeout: 600 });
+  else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(go, { timeout: 600 }), { once: true });
+}
 
 function run() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -55,7 +60,7 @@ function run() {
 
   PROJECTS.forEach((p, i) => {
     const pivot = new THREE.Group(); pivot.rotation.y = i * SLOT; ring.add(pivot);
-    const tex = loader.load(p.img);
+    const tex = loader.load(innerWidth < 760 ? p.img.replace('.webp', '-640.webp') : p.img);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
     const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true, opacity: 0, fog: true });
     const mesh = new THREE.Mesh(panelGeo, mat);

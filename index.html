@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Fahad Taj — 3D Websites, Business Sites &amp; AI Receptionists</title>
 <meta name="description" content="Fahad Taj designs and builds cinematic 3D websites, business websites for clinics and brands, and AI receptionists for WhatsApp and web — for clients worldwide. See live demos and start a project." />
@@ -79,7 +80,8 @@
 <link rel="icon" href="/assets/ft-icon-32.png?v=2" type="image/png" sizes="32x32" />
 <link rel="shortcut icon" href="/favicon.ico?v=2" />
 <link rel="apple-touch-icon" href="/assets/ft-touch-icon.png?v=2" />
-<link rel="preload" as="image" href="/assets/work/quellume.webp" type="image/webp" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" crossorigin />
 </head>
 
 <body>
@@ -88,7 +90,7 @@
 <!-- ============== NAV ============== -->
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Fahad Taj, back to top">
-    <span class="brand__mark" aria-hidden="true"><img src="/assets/avatar.webp" alt="" width="64" height="64" /></span>
+    <span class="brand__mark" aria-hidden="true"><img src="/assets/avatar.webp" alt="" width="64" height="64" decoding="async" fetchpriority="high" /></span>
     <span class="brand__name">Fahad Taj<em>Studio</em></span>
   </a>
   <nav class="nav__links" aria-label="Main">
@@ -123,9 +125,9 @@
 <section class="hero" aria-label="Introduction">
   <canvas class="hero__gl" id="ring" aria-hidden="true"></canvas>
   <div class="hero__fallback" aria-hidden="true">
-    <img src="/assets/work/quellume.webp" alt="" />
-    <img src="/assets/work/zeroknot.webp" alt="" />
-    <img src="/assets/work/dental.webp" alt="" />
+    <img src="/assets/work/quellume-640.webp" alt="" loading="lazy" decoding="async" />
+    <img src="/assets/work/zeroknot-640.webp" alt="" loading="lazy" decoding="async" />
+    <img src="/assets/work/dental-640.webp" alt="" loading="lazy" decoding="async" />
   </div>
   <div class="hero__veil" aria-hidden="true"></div>
 
@@ -170,7 +172,7 @@
 
   <div class="work__grid">
     <a class="card card--xl" href="/quellume" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/quellume.webp" alt="Quellume perfume website with a liquid glass bottle" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/quellume-640.avif 640w, /assets/work/quellume-1024.avif 1024w" sizes="(max-width: 640px) 92vw, 1240px" /><source type="image/webp" srcset="/assets/work/quellume-640.webp 640w, /assets/work/quellume-1024.webp 1024w" sizes="(max-width: 640px) 92vw, 1240px" /><img src="/assets/work/quellume-1024.webp" alt="Quellume perfume website with a liquid glass bottle" loading="lazy" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Luxury fragrance · WebGL fluid</p>
         <h3>Quellume Nº 7</h3>
@@ -179,7 +181,7 @@
       </div>
     </a>
     <a class="card" href="/zeroknot" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/zeroknot.webp" alt="ZERO/KNOT streetwear rail of hoodies on hangers" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/zeroknot-640.avif 640w, /assets/work/zeroknot-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/zeroknot-640.webp 640w, /assets/work/zeroknot-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/zeroknot-1024.webp" alt="ZERO/KNOT streetwear rail of hoodies on hangers" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Streetwear drop · physics rail</p>
         <h3>ZERO/KNOT</h3>
@@ -188,7 +190,7 @@
       </div>
     </a>
     <a class="card" href="/dental" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/dental.webp" alt="Ivory and Oak dental studio website" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/dental-640.avif 640w, /assets/work/dental-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/dental-640.webp 640w, /assets/work/dental-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/dental-1024.webp" alt="Ivory and Oak dental studio website" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Dental clinic · online booking</p>
         <h3>Ivory &amp; Oak Dental</h3>
@@ -197,7 +199,7 @@
       </div>
     </a>
     <a class="card" href="/kore" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/kore.webp" alt="Kore Glide 3D running shoe website" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/kore-640.avif 640w, /assets/work/kore-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/kore-640.webp 640w, /assets/work/kore-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/kore-1024.webp" alt="Kore Glide 3D running shoe website" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Sneaker launch · real-time 3D</p>
         <h3>Kore Glide 1</h3>
@@ -206,7 +208,7 @@
       </div>
     </a>
     <a class="card" href="/brim" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/brim.webp" alt="Brim cola 3D can website" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/brim-640.avif 640w, /assets/work/brim-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/brim-640.webp 640w, /assets/work/brim-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/brim-1024.webp" alt="Brim cola 3D can website" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Beverage brand · 3D can</p>
         <h3>Brim Cola</h3>
@@ -215,7 +217,7 @@
       </div>
     </a>
     <a class="card" href="https://clinic.fahadtaj.com" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/clinic.webp" alt="CareWell clinic website with AI receptionist" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/clinic-640.avif 640w, /assets/work/clinic-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/clinic-640.webp 640w, /assets/work/clinic-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/clinic-1024.webp" alt="CareWell clinic website with AI receptionist" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Clinic · AI receptionist</p>
         <h3>CareWell Clinic</h3>
@@ -224,7 +226,7 @@
       </div>
     </a>
     <a class="card" href="https://amaanat.fahadtaj.com" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/amaanat.webp" alt="Amaanat school fee SaaS website" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/amaanat-640.avif 640w, /assets/work/amaanat-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/amaanat-640.webp 640w, /assets/work/amaanat-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/amaanat-1024.webp" alt="Amaanat school fee SaaS website" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">SaaS · payments</p>
         <h3>Amaanat</h3>
@@ -233,7 +235,7 @@
       </div>
     </a>
     <a class="card" href="https://positivus.fahadtaj.com" target="_blank" rel="noopener" data-tilt>
-      <figure><img src="/assets/work/positivus.webp" alt="Positivus digital marketing agency website" loading="lazy" width="1024" height="474" /></figure>
+      <figure><picture><source type="image/avif" srcset="/assets/work/positivus-640.avif 640w, /assets/work/positivus-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><source type="image/webp" srcset="/assets/work/positivus-640.webp 640w, /assets/work/positivus-1024.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" /><img src="/assets/work/positivus-1024.webp" alt="Positivus digital marketing agency website" loading="lazy" fetchpriority="low" decoding="async" width="1024" height="474" /></picture></figure>
       <div class="card__body">
         <p class="card__meta">Agency · Figma to React</p>
         <h3>Positivus</h3>
@@ -380,7 +382,7 @@
 <section class="section about" id="about" aria-labelledby="aboutTitle">
   <div class="about__grid">
     <div class="about__photo">
-      <img src="/assets/profile.jpg" alt="Muhammad Fahad Taj" loading="lazy" width="460" height="460" />
+      <picture><source type="image/avif" srcset="/assets/profile.avif" /><source type="image/webp" srcset="/assets/profile.webp" /><img src="/assets/profile.jpg" alt="Muhammad Fahad Taj" loading="lazy" decoding="async" width="460" height="460" /></picture>
       <span class="about__badge">Lahore · GMT+5<br />Remote worldwide</span>
     </div>
     <div class="about__copy">
@@ -483,8 +485,8 @@
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
 </script>
-<script src="/js/music.js"></script>
-<script src="/js/studio.js"></script>
+<script src="/js/music.js" defer></script>
+<script src="/js/studio.js" defer></script>
 <script type="module" src="/js/ring.js"></script>
 </body>
 </html>
