@@ -237,13 +237,17 @@
     get current() { return current; },
     get analyser() { return analyser; },
     elapsed() { return playing && ctx ? ctx.currentTime - startedAt : 0; },
-    async play(i) {
+    async play(i, opts) {
       init();
       if (ctx.state !== 'running') await ctx.resume();
       if (typeof i === 'number') current = (i + TRACKS.length) % TRACKS.length;
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      if (opts && opts.fade) { master.gain.setValueAtTime(0.0001, t); master.gain.linearRampToValueAtTime(volume, t + opts.fade); }
+      else master.gain.setValueAtTime(volume, t);
       playing = true; start(); emit();
     },
-    pause() { if (!ctx) return; playing = false; stopBus(); emit(); },
+    pause() { if (!ctx) return; playing = false; stopBus(); try { localStorage.setItem('ft-sound', 'off'); } catch (e) {} emit(); },
     toggle() { return playing ? api.pause() : api.play(); },
     next() { return api.play(current + 1); },
     prev() { return api.play(current - 1); },
@@ -251,6 +255,29 @@
     setVolume(v) { volume = v; if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05); },
     on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
-  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) api.pause(); });
+  // Browsers block sound until the visitor interacts, so the welcome track
+  // starts on the first tap, click or key press anywhere on the page.
+  let autoArmed = true;
+  try { if (localStorage.getItem('ft-sound') === 'off') autoArmed = false; } catch (e) {}
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) autoArmed = false;
+  const SKIP = '#soundPill, #player, .tracks, #vol';
+  function firstTouch(e) {
+    if (!autoArmed) return disarm();
+    if (e.target && e.target.closest && e.target.closest(SKIP)) return disarm();
+    if (e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey)) return;
+    disarm();
+    if (!playing) api.play(0, { fade: 3 });
+  }
+  function disarm() {
+    autoArmed = false;
+    ['pointerdown', 'keydown', 'touchend'].forEach((ev) => removeEventListener(ev, firstTouch, true));
+  }
+  ['pointerdown', 'keydown', 'touchend'].forEach((ev) => addEventListener(ev, firstTouch, true));
+
+  let hiddenPause = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) { hiddenPause = true; playing = false; stopBus(); emit(); }
+    else if (!document.hidden && hiddenPause) { hiddenPause = false; api.play(current, { fade: 1.5 }); }
+  });
   window.StudioMusic = api;
 })();
