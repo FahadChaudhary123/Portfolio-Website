@@ -60,7 +60,9 @@
     });
   });
   const form = $('#brief'), err = $('#briefErr'), sent = $('#sent');
-  const ENDPOINT = 'https://formsubmit.co/ajax/webbyfahad@gmail.com';
+  // Web3Forms delivers the brief to webbyfahad@gmail.com. The access key is public by design.
+  const ENDPOINT = 'https://api.web3forms.com/submit';
+  const ACCESS_KEY = 'b0e54593-6065-40a6-a6fa-7b0d4302877f';
   let via = 'email';
   $$('button[type="submit"]', form).forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
   const say = (html, ok) => { err.style.color = ok ? 'var(--gold-2)' : ''; err.innerHTML = html; };
@@ -96,24 +98,25 @@
     btn.disabled = true; btn.classList.add('is-busy'); $('.btn__label', btn).firstChild.textContent = 'Sending';
     say('');
     const payload = {
-      _subject: `New project enquiry from ${name} — ${needs.split(',')[0]}`,
-      _template: 'table', _captcha: 'false', _replyto: email,
+      access_key: ACCESS_KEY,
+      subject: `New project enquiry from ${name} — ${needs.split(',')[0]}`,
+      from_name: 'fahadtaj.com', replyto: email, botcheck: '',
       Name: name, Email: email, 'Needs': needs, Budget: budget,
       'Business / website': biz || '—', Message: msg || '—', 'Sent from': location.href,
     };
     try {
-      const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 15000);
+      const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 12000);
       const res = await fetch(ENDPOINT, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload), signal: ctrl.signal,
       });
       clearTimeout(to);
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+      if (!res.ok || data.success !== true) throw new Error(data.message || 'Send failed');
       form.hidden = true; sent.hidden = false; sent.focus();
       sent.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     } catch (ex) {
-      const mail = 'mailto:webbyfahad@gmail.com?subject=' + encodeURIComponent(payload._subject) +
+      const mail = 'mailto:webbyfahad@gmail.com?subject=' + encodeURIComponent(payload.subject) +
         '&body=' + encodeURIComponent(`Name: ${name}\nEmail: ${email}\nNeeds: ${needs}\nBudget: ${budget}\nBusiness: ${biz}\n\n${msg}`);
       say(`Sorry, that didn’t go through. Please <a href="${mail}">email me directly</a> or use WhatsApp — your details are still filled in.`);
     } finally {
