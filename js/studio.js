@@ -59,44 +59,66 @@
       });
     });
   });
-  const form = $('#brief'), err = $('#briefErr');
+  const form = $('#brief'), err = $('#briefErr'), sent = $('#sent');
+  const ENDPOINT = 'https://formsubmit.co/ajax/webbyfahad@gmail.com';
   let via = 'email';
   $$('button[type="submit"]', form).forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
-  form.addEventListener('submit', (e) => {
+  const say = (html, ok) => { err.style.color = ok ? 'var(--gold-2)' : ''; err.innerHTML = html; };
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const mode = via; via = 'email'; // Enter key in a field defaults to email
     const name = form.name.value.trim(), email = form.email.value.trim();
     const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     form.name.setAttribute('aria-invalid', String(!name));
-    form.email.setAttribute('aria-invalid', String(!okEmail && via === 'email'));
-    if (!name || (via === 'email' && !okEmail)) {
-      err.textContent = !name ? 'Please add your name so I know who to reply to.' : 'Please add a valid email address.';
+    form.email.setAttribute('aria-invalid', String(mode === 'email' && !okEmail));
+    if (!name || (mode === 'email' && !okEmail)) {
+      say(!name ? 'Please add your name so I know who to reply to.' : 'Please add a valid email address so I can reply.');
       (!name ? form.name : form.email).focus();
       return;
     }
-    err.textContent = '';
     const picked = (sel) => $$(sel + ' .chip[aria-pressed="true"]', form).map((c) => c.textContent.trim());
     const needs = picked('[data-multi]').join(', ') || 'Not specified';
     const budget = picked('[data-single]')[0] || 'Not specified';
-    const lines = [
-      `Hi Fahad, I'm ${name}.`,
-      '',
-      `I need: ${needs}`,
-      `Budget: ${budget}`,
-      form.biz.value.trim() ? `Business / website: ${form.biz.value.trim()}` : '',
-      email ? `Email: ${email}` : '',
-      '',
-      form.msg.value.trim(),
-    ];
-    const text = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    if (via === 'wa') {
+    const biz = form.biz.value.trim(), msg = form.msg.value.trim();
+
+    if (mode === 'wa') {
+      const text = [`Hi Fahad, I'm ${name}.`, '', `I need: ${needs}`, `Budget: ${budget}`,
+        biz && `Business / website: ${biz}`, email && `Email: ${email}`, '', msg]
+        .filter((l) => l !== false && l !== undefined).join('\n').replace(/\n{3,}/g, '\n\n').trim();
       window.open('https://wa.me/923239596000?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    } else {
-      const subject = `New project: ${needs.split(',')[0]} — ${name}`;
-      location.href = 'mailto:webbyfahad@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      say('WhatsApp is opening with your message — just press send.', true);
+      return;
     }
-    err.style.color = 'var(--gold-2)';
-    err.textContent = via === 'wa' ? 'WhatsApp is opening with your message — just press send.' : 'Your email app is opening with the brief filled in — just press send.';
-    setTimeout(() => { err.style.color = ''; }, 6000);
+
+    if (form._honey.value) return; // bot
+    const btn = $('button[data-via="email"]', form);
+    btn.disabled = true; btn.classList.add('is-busy'); $('.btn__label', btn).firstChild.textContent = 'Sending';
+    say('');
+    const payload = {
+      _subject: `New project enquiry from ${name} — ${needs.split(',')[0]}`,
+      _template: 'table', _captcha: 'false', _replyto: email,
+      Name: name, Email: email, 'Needs': needs, Budget: budget,
+      'Business / website': biz || '—', Message: msg || '—', 'Sent from': location.href,
+    };
+    try {
+      const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 15000);
+      const res = await fetch(ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload), signal: ctrl.signal,
+      });
+      clearTimeout(to);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+      form.hidden = true; sent.hidden = false; sent.focus();
+      sent.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    } catch (ex) {
+      const mail = 'mailto:webbyfahad@gmail.com?subject=' + encodeURIComponent(payload._subject) +
+        '&body=' + encodeURIComponent(`Name: ${name}\nEmail: ${email}\nNeeds: ${needs}\nBudget: ${budget}\nBusiness: ${biz}\n\n${msg}`);
+      say(`Sorry, that didn’t go through. Please <a href="${mail}">email me directly</a> or use WhatsApp — your details are still filled in.`);
+    } finally {
+      btn.disabled = false; btn.classList.remove('is-busy'); $('.btn__label', btn).firstChild.textContent = 'Send message';
+    }
   });
 
   /* ---------- music UI ---------- */
