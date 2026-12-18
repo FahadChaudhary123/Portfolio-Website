@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ivory &amp; Oak Dental — Calm, modern dentistry in Austin, TX</title>
+<meta name="description" content="Ivory & Oak Dental is a demo website for a modern dental studio: online booking, a whitening shade preview, treatments and visit info. Designed and built by Fahad Taj.">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { background: #f6f1e9; }
+  :root {
+    --ivory: #f6f1e9; --paper: #fffdf8; --ink: #14302d; --ink2: #3d5552; --muted: #6f7f7b; --line: rgba(20, 48, 45, .12);
+    --oak: #b88a5a; --oak-d: #8c6440; --mint: #dcebe4; --pad: clamp(18px, 5vw, 76px); --r: 22px;
+    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  a, button, input, select { color: inherit; font: inherit; }
+  button { cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2.5px solid var(--oak); outline-offset: 3px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.02; margin: 0; }
+  h1 em, h2 em { color: var(--oak-d); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--oak-d); margin: 0 0 18px; }
+  .eyebrow::before { content: ''; width: 22px; height: 1.5px; background: currentColor; }
+  .wrap { width: min(1240px, 100% - var(--pad) * 2); margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 24px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background .3s, color .3s, transform .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.fill { background: var(--ink); color: var(--ivory); }
+  .btn.fill:hover { background: #0d2220; }
+  .btn.ghost:hover { background: var(--ink); color: var(--ivory); }
+  .btn svg { width: 18px; height: 18px; }
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .js .rv.d1 { transition-delay: .1s; } .js .rv.d2 { transition-delay: .2s; } .js .rv.d3 { transition-delay: .3s; }
+
+  /* ---------- nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 30; transition: background .3s, box-shadow .3s; }
+  .nav.scrolled { background: rgba(246, 241, 233, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; }
+  .logo b { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; }
+  .logo small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .3em; color: var(--muted); margin-top: 2px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .nav ul a { text-decoration: none; color: var(--ink2); }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .right { display: flex; align-items: center; gap: 18px; }
+  .tel { font-weight: 600; text-decoration: none; font-size: 15px; white-space: nowrap; }
+  @media (max-width: 980px) { .nav ul, .nav .tel { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 26px 0 70px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(28px, 4vw, 70px); align-items: center; }
+  .hero h1 { font-size: clamp(50px, 6.4vw, 100px); }
+  .hero p.lead { font-size: clamp(17px, 1.3vw, 19px); color: var(--ink2); max-width: 32em; margin: 26px 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .offer { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 10px 16px 10px 10px; border-radius: 999px; background: var(--paper); box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(20, 48, 45, .4); font-size: 14px; }
+  .offer b { background: var(--mint); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+  .photo { position: relative; }
+  .photo .frame { position: relative; border-radius: 220px 220px var(--r) var(--r); overflow: hidden; aspect-ratio: 4 / 5; background: #e9e0d2; }
+  .photo .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; transform: scale(1.08); transition: transform 1.6s var(--ease); }
+  .photo.in .frame img { transform: scale(1); }
+  .float { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: rgba(255, 253, 248, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 18px 40px -20px rgba(20, 48, 45, .45); font-size: 13.5px; line-height: 1.3; }
+  .float i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); flex: none; }
+  .float i svg { width: 18px; height: 18px; }
+  .float b { display: block; font-size: 14.5px; }
+  .f1 { left: -28px; top: 20%; animation: bob 6s ease-in-out infinite; }
+  .f2 { right: -18px; bottom: 14%; animation: bob 6s ease-in-out -3s infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .trust div { padding: 22px 18px; display: flex; gap: 14px; align-items: center; font-size: 14.5px; color: var(--ink2); }
+  .trust div + div { border-left: 1px solid var(--line); }
+  .trust svg { width: 24px; height: 24px; flex: none; color: var(--oak-d); }
+  .trust b { display: block; color: var(--ink); }
+
+  section.block { padding: clamp(80px, 11vw, 150px) 0; }
+  .head2 { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 50px; flex-wrap: wrap; }
+  .head2 h2 { font-size: clamp(42px, 5vw, 76px); max-width: 12em; }
+  .head2 p { max-width: 30em; color: var(--ink2); margin: 0; }
+
+  /* ---------- whitening shade guide ---------- */
+  .shade .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .smile { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 3 / 2; background: #e3d6c6; box-shadow: 0 40px 80px -50px rgba(20, 48, 45, .6); }
+  .smile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .smile .white { -webkit-mask-image: radial-gradient(ellipse var(--mw, 48%) var(--mh, 22%) at var(--mx, 36%) var(--my, 30%), #000 62%, transparent 100%); mask-image: radial-gradient(ellipse var(--mw, 48%) var(--mh, 22%) at var(--mx, 36%) var(--my, 30%), #000 62%, transparent 100%); filter: brightness(var(--b, 1)) saturate(var(--s, 1)); transition: filter .6s var(--ease); }
+  .smile .tagline { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: 999px; background: rgba(255, 253, 248, .9); font-size: 12.5px; font-weight: 600; }
+  .smile .split { position: absolute; top: 16px; right: 16px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 253, 248, .9); font-size: 12px; font-weight: 600; }
+  .smile .split button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; }
+  .smile .split button[aria-pressed="true"] { background: var(--ink); color: var(--ivory); }
+  .fan { position: relative; height: 250px; margin: 40px 0 10px; }
+  .tab { position: absolute; left: 50%; bottom: 0; width: 46px; height: 190px; margin-left: -23px; border: 0; padding: 0; background: none; transform-origin: 50% 100%; transition: transform .6s var(--ease); pointer-events: none; }
+  .tab .tooth { pointer-events: auto; cursor: pointer; }
+  .tab .stick { position: absolute; left: 50%; bottom: 0; width: 8px; height: 104px; margin-left: -4px; border-radius: 4px; background: linear-gradient(90deg, #c9c3b8, #efe9df 50%, #c9c3b8); }
+  .tab .tooth { position: absolute; left: 4px; right: 4px; top: 0; height: 92px; border-radius: 40% 40% 46% 46% / 30% 30% 62% 62%; background: radial-gradient(ellipse 60% 70% at 40% 30%, rgba(255, 255, 255, .7), transparent 60%), var(--c); box-shadow: inset -4px -6px 10px rgba(120, 90, 40, .22), 0 8px 16px -8px rgba(20, 48, 45, .5); transition: transform .3s var(--ease), box-shadow .3s; }
+  .tab .code { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: rgba(20, 48, 45, .62); padding: 1px 4px; border-radius: 4px; pointer-events: none; }
+  .tab[aria-checked="true"] .tooth { transform: translateY(-14px) scale(1.06); box-shadow: inset -4px -6px 10px rgba(120, 90, 40, .22), 0 0 0 3px var(--ivory), 0 0 0 5px var(--oak); }
+  .tab[aria-checked="true"] .code { color: var(--ink); background: var(--mint); }
+  .tab.now::after { content: 'Today'; position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--oak-d); }
+  .shade-read { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .shade-read div { padding: 16px; border-radius: 16px; background: var(--paper); box-shadow: 0 1px 0 var(--line); }
+  .shade-read small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .shade-read b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+
+  /* ---------- treatments ---------- */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { position: relative; border-radius: var(--r); overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 var(--line); display: flex; flex-direction: column; transition: transform .5s var(--ease), box-shadow .5s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -34px rgba(20, 48, 45, .55); }
+  .card .im { aspect-ratio: 4 / 3.4; overflow: hidden; background: #e8dfd1; }
+  .card .im img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .card:hover .im img { transform: scale(1.06); }
+  .card .tx { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-size: 28px; margin-bottom: 8px; }
+  .card p { margin: 0 0 16px; font-size: 14.5px; color: var(--ink2); }
+  .card .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; }
+  .card .meta a { text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+
+  /* ---------- studio ---------- */
+  .studio { background: var(--ink); color: var(--ivory); border-radius: 36px; margin: 0 clamp(8px, 2vw, 24px); }
+  .studio .eyebrow { color: #d9b98f; }
+  .studio h2 em { color: #d9b98f; }
+  .studio .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .studio .big { border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 11; }
+  .studio .big img, .studio .small img { width: 100%; height: 100%; object-fit: cover; }
+  .studio .side { display: grid; grid-template-rows: 1fr auto; gap: 18px; }
+  .studio .small { border-radius: var(--r); overflow: hidden; min-height: 220px; }
+  .studio ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .studio li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: rgba(246, 241, 233, .82); }
+  .studio li svg { width: 20px; height: 20px; flex: none; color: #d9b98f; margin-top: 2px; }
+  .studio .head2 p { color: rgba(246, 241, 233, .75); }
+
+  /* ---------- booking: appointment card ---------- */
+  .book .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+  .book h2 { font-size: clamp(42px, 5vw, 76px); }
+  .book .side p { color: var(--ink2); max-width: 26em; }
+  .contact { margin-top: 26px; display: grid; gap: 10px; font-size: 15px; }
+  .contact a { text-decoration: none; font-weight: 600; }
+  .flip { perspective: 1600px; }
+  .flip-in { position: relative; transform-style: preserve-3d; transition: transform 1s var(--ease); display: grid; }
+  .flip.done .flip-in { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; background: var(--paper); box-shadow: 0 1px 0 var(--line), 0 40px 70px -50px rgba(20, 48, 45, .6); padding: clamp(22px, 3vw, 34px); }
+  .face.back { transform: rotateY(180deg); background: var(--ink); color: var(--ivory); display: flex; flex-direction: column; }
+  .steps { display: flex; gap: 6px; margin-bottom: 22px; }
+  .steps span { flex: 1; height: 4px; border-radius: 2px; background: var(--line); transition: background .4s; }
+  .steps span.on { background: var(--oak); }
+  .q { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin: 0 0 16px; }
+  fieldset { border: 0; margin: 0 0 24px; padding: 0; }
+  legend { padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 10px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font-size: 14.5px; transition: border-color .2s, background .2s, color .2s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+  .chip:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day { padding: 10px 0; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; text-align: center; line-height: 1.15; }
+  .day small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .day b { font-size: 19px; font-weight: 600; }
+  .day[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+  .day[aria-checked="true"] small { color: rgba(246, 241, 233, .7); }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fields label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: grid; gap: 6px; }
+  .fields input { padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--ivory); color: var(--ink); font-size: 15px; }
+  .fields input:focus { border-color: var(--ink); outline: none; }
+  .err { color: #a3402b; font-size: 13px; min-height: 1.4em; margin: 8px 0 0; }
+  .submit { width: 100%; margin-top: 8px; }
+  .back .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #d9b98f; font-weight: 600; }
+  .back h3 { font-size: clamp(38px, 4vw, 56px); margin: 26px 0 10px; }
+  .back .when { font-size: 18px; color: rgba(246, 241, 233, .85); }
+  .back dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 26px 0; font-size: 14.5px; }
+  .back dt { color: rgba(246, 241, 233, .55); }
+  .back dd { margin: 0; }
+  .back .row { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .back .btn { border-color: rgba(246, 241, 233, .5); color: var(--ivory); }
+  .back .btn:hover { background: var(--ivory); color: var(--ink); }
+  .back .btn.fill { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+  .perf { border-top: 1.5px dashed rgba(246, 241, 233, .3); margin: 6px -34px 0; }
+
+  /* ---------- visit ---------- */
+  .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel { border-radius: var(--r); background: var(--paper); box-shadow: 0 1px 0 var(--line); padding: clamp(22px, 3vw, 36px); }
+  .panel h3 { font-size: 34px; margin-bottom: 18px; }
+  .hours { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; font-size: 15px; }
+  .hours .today { font-weight: 600; color: var(--oak-d); }
+  .map { position: relative; border-radius: var(--r); overflow: hidden; min-height: 320px; background: #e6ddcf; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; left: 52%; top: 46%; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 6px; }
+  .pin b { background: var(--ink); color: var(--ivory); padding: 8px 14px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+  .pin i { width: 16px; height: 16px; border-radius: 50%; background: var(--oak); box-shadow: 0 0 0 6px rgba(184, 138, 90, .3); }
+  footer { padding: 70px 0 110px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 26px; }
+  footer a { color: var(--ink); }
+  .mbar { display: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .hero .wrap, .shade .wrap, .book .wrap, .visit .wrap { grid-template-columns: 1fr; }
+    .hero .photo { max-width: 520px; width: 100%; justify-self: center; }
+    .f1 { left: -8px; } .f2 { right: -8px; }
+    .trust .wrap { grid-template-columns: 1fr 1fr; }
+    .trust div:nth-child(3) { border-left: 0; }
+    .trust div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .studio .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 15.5px; }
+    .nav .wrap { height: 64px; }
+    .nav .right .btn { padding: 10px 16px; font-size: 14px; }
+    .hero { padding-top: 10px; }
+    .hero .photo .frame { aspect-ratio: 4 / 4.4; border-radius: 180px 180px var(--r) var(--r); }
+    .float { font-size: 12px; padding: 9px 12px; } .float i { width: 30px; height: 30px; } .float b { font-size: 13px; }
+    .f1 { top: auto; bottom: 30%; }
+    .trust div { padding: 16px 10px; font-size: 13px; gap: 10px; }
+    .cards { grid-template-columns: 1fr; }
+    .card .im { aspect-ratio: 16 / 10; }
+    .fan { height: 200px; }
+    .tab { width: 38px; margin-left: -19px; height: 170px; }
+    .tab .tooth { height: 78px; } .tab .code { top: 28px; font-size: 10px; } .tab .stick { height: 90px; }
+    .days { grid-template-columns: repeat(4, 1fr); }
+    .fields { grid-template-columns: 1fr; }
+    .perf { margin: 6px -22px 0; }
+    .studio { border-radius: 26px; }
+    .mbar { display: flex; position: fixed; z-index: 40; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); gap: 8px; padding: 8px; border-radius: 999px; background: rgba(20, 48, 45, .96); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5); transform: translateY(140%); transition: transform .4s var(--ease); }
+    .mbar.on { transform: none; }
+    .mbar a { flex: 1; text-align: center; padding: 12px; border-radius: 999px; color: var(--ivory); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .mbar a.fill { background: var(--ivory); color: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ivory and Oak Dental, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5c-3.6 0-5.6 3-5.6 6.6 0 4.3 2 6.4 2.9 10.6.6 2.8 1.3 5.8 3.3 5.8 2.2 0 2.2-4.6 3.4-7 .6-1.2 1.6-1.6 3-1.6s2.4.4 3 1.6c1.2 2.4 1.2 7 3.4 7 2 0 2.7-3 3.3-5.8.9-4.2 2.9-6.3 2.9-10.6C28.6 8 26.6 5 23 5c-2.8 0-4.2 1.6-7 1.6S11.8 5 9 5Z" fill="none" stroke="#14302d" stroke-width="1.8"/><path d="M16 9.5c2 1.6 4.6 1.6 6.4.2" fill="none" stroke="#b88a5a" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span><b>Ivory &amp; Oak</b><small>DENTAL STUDIO</small></span>
+    </a>
+    <ul>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#whitening">Whitening</a></li>
+      <li><a href="#studio">The studio</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="right">
+      <a class="tel" href="tel:+15125550148">(512) 555-0148</a>
+      <a class="btn fill" href="#book">Book a visit</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow rv">Family &amp; cosmetic dentistry · Austin, TX</p>
+        <h1 id="h1" class="rv d1">Dentistry that feels like a <em>deep breath.</em></h1>
+        <p class="lead rv d2">Unhurried appointments, gentle hands and clear prices. Check-ups, whitening, implants and same-day emergencies, all under one calm roof.</p>
+        <div class="cta rv d3">
+          <a class="btn fill" href="#book">Book online in 60 seconds <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn ghost" href="tel:+15125550148">Call the studio</a>
+        </div>
+        <p class="offer rv d3"><b>New patients · $99</b> Exam, digital X-rays and cleaning</p>
+      </div>
+      <figure class="photo rv d1" style="margin:0">
+        <div class="frame"><img data-u="1777331903190-341a3dd0441b" data-w="900" alt="A dentist chatting with a relaxed patient in a bright, modern treatment room" fetchpriority="high"></div>
+        <div class="float f1"><i><svg viewBox="0 0 20 20" fill="none" stroke="#14302d" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></i><span><b>Open Saturdays</b>8 am – 2 pm</span></div>
+        <div class="float f2"><i><svg viewBox="0 0 20 20" fill="none" stroke="#14302d" stroke-width="1.6" aria-hidden="true"><path d="M10 2v4M10 14v4M2 10h4M14 10h4"/><circle cx="10" cy="10" r="3"/></svg></i><span><b>Same-day emergencies</b>Call before 11 am</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="trust" aria-label="Why patients choose us">
+    <div class="wrap">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>Most PPO plans</b>We file the claims for you</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9Z"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></svg><span><b>Nervous-patient friendly</b>Sedation options available</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><span><b>Low-dose digital X-rays</b>Results on screen in seconds</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5Z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg><span><b>English &amp; Español</b>Hablamos español</span></div>
+    </div>
+  </div>
+
+  <section class="block shade" id="whitening" aria-labelledby="h-shade">
+    <div class="wrap">
+      <div class="smile rv" id="smile">
+        <img data-u="1654373535457-383a0a4d00f9" data-w="1200" data-h="800" alt="Close-up of a natural smile" class="base">
+        <img data-u="1654373535457-383a0a4d00f9" data-w="1200" data-h="800" alt="" aria-hidden="true" class="white" id="whiteLayer">
+        <div class="split" role="group" aria-label="Compare"><button type="button" aria-pressed="false" id="bBefore">Before</button><button type="button" aria-pressed="true" id="bAfter">Goal</button></div>
+        <span class="tagline" id="smileTag">Preview: shade B1</span>
+      </div>
+      <div>
+        <p class="eyebrow rv">Whitening</p>
+        <h2 id="h-shade" class="rv d1" style="font-size:clamp(42px,5vw,76px)">Pick your white. <em>See it first.</em></h2>
+        <p class="rv d2" style="color:var(--ink2);max-width:30em">Dentists match teeth against a shade guide like this one. Tap a shade to set your goal, and the photo shows roughly how a whiter smile could look.</p>
+        <div class="fan" id="fan" role="radiogroup" aria-label="Goal tooth shade"></div>
+        <div class="shade-read"><div><small>Starting shade</small><b id="from">A3</b></div><div><small>Your goal</small><b id="to">B1</b></div></div>
+        <p class="note" id="steps">About 5 shades brighter. Your dentist will confirm what’s realistic for your teeth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="treatments" aria-labelledby="h-tr" style="padding-top:0">
+    <div class="wrap">
+      <div class="head2">
+        <div><p class="eyebrow rv">Treatments</p><h2 id="h-tr" class="rv d1">Everything your smile needs, <em>explained plainly.</em></h2></div>
+        <p class="rv d2">Clear prices before we start, and no treatment you didn’t agree to. Here’s what we do most.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv"><div class="im"><img data-u="1606811971618-4486d14f3f99" data-w="700" alt="Dentist checking teeth with a mirror and probe" loading="lazy"></div><div class="tx"><h3>Check-ups &amp; cleaning</h3><p>A gentle clean, a full exam and digital X-rays, with time to ask questions.</p><div class="meta"><span>From $99</span><a href="#book" data-reason="Check-up &amp; clean">Book →</a></div></div></article>
+        <article class="card rv d1"><div class="im"><img data-u="1771442873035-474765b40ac6" data-w="700" alt="A dental implant and crown held in a gloved hand" loading="lazy"></div><div class="tx"><h3>Dental implants</h3><p>Permanent, natural-looking replacements for missing teeth, planned in 3D.</p><div class="meta"><span>Free consult</span><a href="#book" data-reason="Implant consult">Book →</a></div></div></article>
+        <article class="card rv d2"><div class="im"><img data-u="1777445826358-f95518f49b44" data-w="700" alt="Dentist explaining treatment on a teeth model" loading="lazy"></div><div class="tx"><h3>Crowns &amp; veneers</h3><p>Repair cracked or worn teeth and reshape your smile, matched to your shade.</p><div class="meta"><span>Payment plans</span><a href="#book" data-reason="Cosmetic consult">Book →</a></div></div></article>
+        <article class="card rv d3"><div class="im"><img data-u="1588776814546-1ffcf47267a5" data-w="700" alt="Dentist reviewing dental X-ray images on a light box" loading="lazy"></div><div class="tx"><h3>Emergency care</h3><p>Toothache, a broken tooth or swelling? Call before 11 am to be seen today.</p><div class="meta"><span>Same day</span><a href="#book" data-reason="Toothache / emergency">Book →</a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block studio" id="studio" aria-labelledby="h-st">
+    <div class="wrap">
+      <div class="head2">
+        <div><p class="eyebrow rv">The studio</p><h2 id="h-st" class="rv d1">A studio, <em>not a surgery.</em></h2></div>
+        <p class="rv d2">Daylight, quiet rooms and a team that explains everything before they begin. Most people tell us it’s the first time they haven’t dreaded the dentist.</p>
+      </div>
+      <div class="grid">
+        <div class="big rv"><img data-u="1629909613654-28e377c37b09" data-w="1200" alt="A bright, modern dental treatment room" loading="lazy"></div>
+        <div class="side">
+          <div class="small rv d1"><img data-u="1762625570087-6d98fca29531" data-w="800" alt="Waiting room with a sign that says smile like you mean it" loading="lazy"></div>
+          <ul class="rv d2">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>Noise-cancelling headphones and ceiling screens in every room</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>Hour-long new-patient visits, never rushed</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>Text reminders and online forms, so no clipboard in the lobby</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block book" id="book" aria-labelledby="h-book">
+    <div class="wrap">
+      <div class="side">
+        <p class="eyebrow rv">Book a visit</p>
+        <h2 id="h-book" class="rv d1">Your spot, <em>held in a minute.</em></h2>
+        <p class="rv d2">Pick a reason, a day and a time. We’ll text to confirm, and you can reschedule any time.</p>
+        <div class="contact rv d3">
+          <span>Prefer to talk? <a href="tel:+15125550148">(512) 555-0148</a></span>
+          <span>Mon–Fri 8 am – 6 pm · Sat 8 am – 2 pm</span>
+        </div>
+      </div>
+      <div class="flip rv d1" id="flip">
+        <div class="flip-in">
+          <form class="face front" id="bookForm" novalidate aria-describedby="bookErr">
+            <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+            <fieldset><legend class="q">What brings you in?</legend><div class="chips" role="radiogroup" aria-label="Reason" id="reasons"></div></fieldset>
+            <fieldset><legend class="q">Which day?</legend><div class="days" role="radiogroup" aria-label="Day" id="days"></div></fieldset>
+            <fieldset><legend class="q">What time?</legend><div class="chips" role="radiogroup" aria-label="Time" id="times"></div></fieldset>
+            <fieldset style="margin-bottom:6px"><legend class="q">Who’s coming?</legend>
+              <div class="fields">
+                <label>Full name<input id="fname" autocomplete="name" required></label>
+                <label>Mobile number<input id="fphone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+              </div>
+            </fieldset>
+            <p class="err" id="bookErr" aria-live="polite"></p>
+            <button class="btn fill submit" type="submit">Hold my appointment</button>
+          </form>
+          <div class="face back" id="backFace" aria-live="polite">
+            <div class="top"><span>Ivory &amp; Oak · Appointment</span><span>Held</span></div>
+            <h3 id="cardName">See you soon</h3>
+            <p class="when" id="cardWhen"></p>
+            <div class="perf" aria-hidden="true"></div>
+            <dl><dt>Visit</dt><dd id="cardReason"></dd><dt>Where</dt><dd>South Lamar, Austin, TX</dd><dt>Bring</dt><dd>Photo ID and insurance card</dd></dl>
+            <p style="font-size:12.5px;color:rgba(246,241,233,.6);margin:0 0 18px">Demo website: nothing was sent. On a live site this goes straight to the front desk and your calendar.</p>
+            <div class="row"><button class="btn fill" type="button" id="ics">Add to calendar</button><button class="btn" type="button" id="again">Change it</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block visit" id="visit" aria-labelledby="h-visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel rv">
+        <p class="eyebrow">Visit us</p>
+        <h3 id="h-visit">South Lamar, Austin</h3>
+        <p style="color:var(--ink2);margin:0 0 22px">Free parking behind the building. Step-free entrance and a quiet room on request.</p>
+        <div class="hours" id="hours"></div>
+      </div>
+      <div class="map rv d1" role="img" aria-label="Map showing the studio on South Lamar">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="400" fill="#e7dfd2"/>
+          <g fill="#ddd3c4"><rect x="20" y="20" width="160" height="110" rx="6"/><rect x="210" y="20" width="120" height="110" rx="6"/><rect x="360" y="20" width="220" height="110" rx="6"/><rect x="20" y="160" width="160" height="90" rx="6"/><rect x="360" y="160" width="100" height="90" rx="6"/><rect x="490" y="160" width="90" height="90" rx="6"/><rect x="20" y="280" width="240" height="100" rx="6"/><rect x="290" y="280" width="140" height="100" rx="6"/><rect x="460" y="280" width="120" height="100" rx="6"/></g>
+          <path d="M-20 260 C 120 230 260 300 620 200" stroke="#cfe0d7" stroke-width="26" fill="none"/>
+          <g stroke="#fffdf8" stroke-width="12" fill="none"><path d="M195 0V400"/><path d="M345 0V400"/><path d="M0 145H600"/><path d="M0 265H600"/><path d="M475 0V400"/></g>
+          <path d="M270 0 L330 400" stroke="#f3d9b0" stroke-width="18"/>
+          <text x="282" y="60" fill="#8c6440" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" transform="rotate(81 282 60)">S LAMAR BLVD</text>
+          <circle cx="110" cy="210" r="26" fill="#cfe0d7"/>
+        </svg>
+        <div class="pin"><b>Ivory &amp; Oak Dental</b><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Ivory &amp; Oak Dental Studio · Austin, Texas</span>
+    <span>Demo website designed &amp; built by <a href="https://fahadtaj.com">Fahad Taj</a>. Ivory &amp; Oak is a fictional practice; photos from Unsplash.</span>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions"><a href="tel:+15125550148">Call</a><a class="fill" href="#book">Book a visit</a></nav>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Unsplash photos, sized for the screen */
+  $$('img[data-u]').forEach((img) => {
+    const id = img.dataset.u, w = +img.dataset.w, h = img.dataset.h ? `&h=${img.dataset.h}` : '';
+    const url = (ww) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=78&w=${ww}${h ? `&h=${Math.round(+img.dataset.h * ww / w)}` : ''}`;
+    img.src = url(w); img.srcset = `${url(Math.round(w / 2))} ${Math.round(w / 2)}w, ${url(w)} ${w}w, ${url(Math.round(w * 1.6))} ${Math.round(w * 1.6)}w`;
+    img.sizes = img.closest('.hero') ? '(max-width: 980px) 92vw, 46vw' : img.closest('.cards') ? '(max-width: 600px) 92vw, (max-width: 980px) 46vw, 24vw' : '(max-width: 980px) 92vw, 50vw';
+  });
+
+  /* reveals + nav + mobile bar */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  $$('.rv, .photo').forEach((el) => io.observe(el));
+  const nav = $('#nav'), mbar = $('#mbar'), book = $('#book');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 10);
+    const r = book.getBoundingClientRect();
+    mbar.classList.toggle('on', scrollY > innerHeight * 0.6 && !(r.top < innerHeight && r.bottom > 0));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* radio-group helper (roving tabindex + arrow keys) */
+  function radios(container, items, onPick, initial = 0, render) {
+    container.innerHTML = '';
+    const btns = items.map((it, i) => { const b = render(it, i); b.type = 'button'; b.setAttribute('role', 'radio'); container.appendChild(b); return b; });
+    function pick(i, focus) {
+      if (btns[i].disabled) return;
+      btns.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; });
+      if (focus) btns[i].focus(); onPick(items[i], i);
+    }
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i));
+      b.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
+        let j = i; do { j = (j + d + btns.length) % btns.length; } while (btns[j].disabled && j !== i); pick(j, true);
+      });
+    });
+    if (initial >= 0) pick(initial); else btns.forEach((b, k) => { b.tabIndex = k === 0 ? 0 : -1; b.setAttribute('aria-checked', 'false'); });
+    return { btns, pick };
+  }
+
+  /* ---------- shade guide ---------- */
+  const SHADES = [
+    { c: 'A3.5', col: '#d9c39c' }, { c: 'B3', col: '#dfcba5' }, { c: 'A3', col: '#e4d2ae' }, { c: 'C1', col: '#e6dcc4' },
+    { c: 'A2', col: '#ebdfc4' }, { c: 'B2', col: '#efe5cf' }, { c: 'A1', col: '#f3ecdc' }, { c: 'B1', col: '#f8f4ea' },
+  ];
+  const NOW = 2, fan = $('#fan'), white = $('#whiteLayer'), smile = $('#smile');
+  let goal = 7, showGoal = true;
+  function applyShade() {
+    const steps = goal - NOW, k = showGoal ? Math.max(0, steps) : 0;
+    white.style.setProperty('--b', (1 + k * 0.028).toFixed(3));
+    white.style.setProperty('--s', (1 - k * 0.1).toFixed(3));
+    $('#smileTag').textContent = showGoal ? `Preview: shade ${SHADES[goal].c}` : `Today: shade ${SHADES[NOW].c}`;
+    $('#to').textContent = SHADES[goal].c;
+    $('#steps').textContent = steps > 0 ? `About ${steps} shade${steps > 1 ? 's' : ''} brighter. Your dentist will confirm what’s realistic for your teeth.` : steps === 0 ? 'That’s your shade today. A clean and polish may be all you need.' : 'That’s darker than your teeth today. Pick a lighter tab to preview whitening.';
+  }
+  let fanR = null;
+  fanR = radios(fan, SHADES, (s, i) => { goal = i; layoutFan(); applyShade(); }, goal, (s, i) => {
+    const b = document.createElement('button'); b.className = 'tab' + (i === NOW ? ' now' : ''); b.style.setProperty('--c', s.col);
+    b.setAttribute('aria-label', `Shade ${s.c}${i === NOW ? ', your shade today' : ''}`);
+    b.innerHTML = `<span class="stick"></span><span class="tooth"></span><span class="code">${s.c}</span>`; return b;
+  });
+  function layoutFan() {
+    if (!fanR) return;
+    const n = SHADES.length, spread = innerWidth < 600 ? 96 : 118;
+    fanR.btns.forEach((b, i) => { const a = -spread / 2 + spread * i / (n - 1); b.style.transform = `rotate(${a}deg)`; b.style.zIndex = i === goal ? 20 : i; });
+  }
+  addEventListener('resize', layoutFan); layoutFan();
+  $('#bBefore').addEventListener('click', () => { showGoal = false; $('#bBefore').setAttribute('aria-pressed', 'true'); $('#bAfter').setAttribute('aria-pressed', 'false'); applyShade(); });
+  $('#bAfter').addEventListener('click', () => { showGoal = true; $('#bAfter').setAttribute('aria-pressed', 'true'); $('#bBefore').setAttribute('aria-pressed', 'false'); applyShade(); });
+  applyShade();
+
+  /* ---------- booking ---------- */
+  const REASONS = ['Check-up & clean', 'Whitening', 'Toothache / emergency', 'Implant consult', 'Cosmetic consult', 'Something else'];
+  const choice = { reason: null, day: null, time: null };
+  const stepsEl = $$('.steps span');
+  const progress = () => { const n = [choice.reason, choice.day, choice.time, $('#fname').value.trim() && $('#fphone').value.trim()].filter(Boolean).length; stepsEl.forEach((s, i) => s.classList.toggle('on', i < Math.max(1, n))); };
+  const reasonR = radios($('#reasons'), REASONS, (r) => { choice.reason = r; progress(); }, -1, (r) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = r; return b; });
+  const days = []; { const d = new Date(); d.setHours(0, 0, 0, 0); while (days.length < (innerWidth < 600 ? 8 : 7)) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) days.push(new Date(d)); } }
+  const fmtDay = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const SLOTS = ['8:00 am', '8:45 am', '9:30 am', '10:15 am', '11:00 am', '1:30 pm', '2:15 pm', '3:00 pm', '4:30 pm', '5:15 pm'];
+  function renderTimes(d) {
+    const sat = d.getDay() === 6, seed = d.getDate() * 7 + d.getMonth();
+    const list = SLOTS.filter((t) => !sat || /am/.test(t) || /^1:/.test(t));
+    choice.time = null;
+    const r = radios($('#times'), list, (t) => { choice.time = t; progress(); }, -1, (t, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; if ((seed + i * 3) % 4 === 0) { b.disabled = true; b.setAttribute('aria-label', `${t}, booked`); } return b; });
+    progress(); return r;
+  }
+  radios($('#days'), days, (d) => { choice.day = d; renderTimes(d); }, 0, (d) => {
+    const b = document.createElement('button'); b.className = 'day'; b.setAttribute('aria-label', fmtDay(d));
+    b.innerHTML = `<small>${d.toLocaleDateString('en-US', { weekday: 'short' })}</small><b>${d.getDate()}</b>`; return b;
+  });
+  $$('[data-reason]').forEach((a) => a.addEventListener('click', () => { const i = REASONS.indexOf(a.dataset.reason.replace('&amp;', '&')); if (i >= 0) reasonR.pick(i); }));
+  ['fname', 'fphone'].forEach((id) => $('#' + id).addEventListener('input', progress));
+  const flip = $('#flip'), err = $('#bookErr');
+  $('#bookForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#fname').value.trim(), phone = $('#fphone').value.replace(/\D/g, '');
+    const missing = !choice.reason ? 'a reason for your visit' : !choice.time ? 'a time' : !name ? 'your name' : phone.length < 7 ? 'a mobile number' : '';
+    if (missing) { err.textContent = `Please choose ${missing}.`; return; }
+    err.textContent = '';
+    $('#cardName').textContent = `See you soon, ${name.split(' ')[0]}.`;
+    $('#cardWhen').textContent = `${fmtDay(choice.day)} · ${choice.time}`;
+    $('#cardReason').textContent = choice.reason;
+    flip.classList.add('done'); $('.front').setAttribute('aria-hidden', 'true'); $('#backFace').removeAttribute('aria-hidden');
+    setTimeout(() => $('#ics').focus({ preventScroll: true }), reduce ? 0 : 700);
+  });
+  $('#backFace').setAttribute('aria-hidden', 'true');
+  $('#again').addEventListener('click', () => { flip.classList.remove('done'); $('.front').removeAttribute('aria-hidden'); $('#backFace').setAttribute('aria-hidden', 'true'); $('#fname').focus({ preventScroll: true }); });
+  $('#ics').addEventListener('click', () => {
+    const [hm, ap] = choice.time.split(' '); let [h, m] = hm.split(':').map(Number); if (ap === 'pm' && h !== 12) h += 12;
+    const s = new Date(choice.day); s.setHours(h, m); const e2 = new Date(s.getTime() + 60 * 60000);
+    const f = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ivory and Oak Dental (demo)//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@ivoryoak.demo`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(e2)}`, `SUMMARY:Dentist: ${choice.reason} (Ivory & Oak, demo)`, 'LOCATION:South Lamar\\, Austin\\, TX', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'ivory-oak-appointment.ics'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- hours ---------- */
+  const H = [['Monday', '8 am – 6 pm'], ['Tuesday', '8 am – 6 pm'], ['Wednesday', '8 am – 6 pm'], ['Thursday', '8 am – 7 pm'], ['Friday', '8 am – 5 pm'], ['Saturday', '8 am – 2 pm'], ['Sunday', 'Closed']];
+  const today = (new Date().getDay() + 6) % 7;
+  $('#hours').innerHTML = H.map(([d, t], i) => `<span class="${i === today ? 'today' : ''}">${d}${i === today ? ' · today' : ''}</span><span class="${i === today ? 'today' : ''}">${t}</span>`).join('');
+})();
+</script>
+</body>
+</html>
