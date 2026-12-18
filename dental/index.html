@@ -91,7 +91,7 @@
   .shade .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
   .smile { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 3 / 2; background: #e3d6c6; box-shadow: 0 40px 80px -50px rgba(20, 48, 45, .6); }
   .smile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .smile .white { -webkit-mask-image: radial-gradient(ellipse var(--mw, 46%) var(--mh, 22%) at var(--mx, 50%) var(--my, 42%), #000 55%, transparent 100%); mask-image: radial-gradient(ellipse var(--mw, 46%) var(--mh, 22%) at var(--mx, 50%) var(--my, 42%), #000 55%, transparent 100%); filter: brightness(var(--b, 1)) saturate(var(--s, 1)); transition: filter .6s var(--ease); }
+  .smile .white { -webkit-mask-image: radial-gradient(ellipse var(--mw, 50%) var(--mh, 27%) at var(--mx, 38%) var(--my, 40%), #000 50%, transparent 100%); mask-image: radial-gradient(ellipse var(--mw, 50%) var(--mh, 27%) at var(--mx, 38%) var(--my, 40%), #000 50%, transparent 100%); filter: brightness(var(--b, 1)) saturate(var(--s, 1)); transition: filter .6s var(--ease); }
   .smile .tagline { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: 999px; background: rgba(255, 253, 248, .9); font-size: 12.5px; font-weight: 600; }
   .smile .split { position: absolute; top: 16px; right: 16px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 253, 248, .9); font-size: 12px; font-weight: 600; }
   .smile .split button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; }
@@ -472,8 +472,8 @@
   let goal = 7, showGoal = true;
   function applyShade() {
     const steps = goal - NOW, k = showGoal ? Math.max(0, steps) : 0;
-    white.style.setProperty('--b', (1 + k * 0.045).toFixed(3));
-    white.style.setProperty('--s', (1 - k * 0.1).toFixed(3));
+    white.style.setProperty('--b', (1 + k * 0.022).toFixed(3));
+    white.style.setProperty('--s', (1 - k * 0.13).toFixed(3));
     $('#smileTag').textContent = showGoal ? `Preview: shade ${SHADES[goal].c}` : `Today: shade ${SHADES[NOW].c}`;
     $('#to').textContent = SHADES[goal].c;
     $('#steps').textContent = steps > 0 ? `About ${steps} shade${steps > 1 ? 's' : ''} brighter. Your dentist will confirm what’s realistic for your teeth.` : steps === 0 ? 'That’s your shade today. A clean and polish may be all you need.' : 'That’s darker than your teeth today. Pick a lighter tab to preview whitening.';
