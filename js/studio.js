@@ -8,6 +8,14 @@
   requestAnimationFrame(() => document.documentElement.classList.add('is-loaded'));
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 
+  /* ---------- images: fade in when ready ---------- */
+  $$('.card figure, .about__photo').forEach((box) => {
+    const img = $('img', box); if (!img) return;
+    const done = () => box.classList.add('is-loaded');
+    if (img.complete && img.naturalWidth) done();
+    else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+  });
+
   /* ---------- nav ---------- */
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('is-solid', scrollY > 40);
