@@ -232,7 +232,7 @@ const CONFIG = {
       description: "Full-stack LMS with user authentication, instructor dashboards, course management and video modules. Secure Express APIs with JWT, media handled through Cloudinary.",
       stack: ["MERN", "Redux", "Cloudinary", "JWT"],
       repo: "Learning-Management-System",
-      demo: "https://learning-management-system-three-ashy.vercel.app"
+      demo: "https://lms.fahadtaj.com"
     },
     {
       title: "Real Estate Platform",
