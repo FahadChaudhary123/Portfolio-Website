@@ -1,0 +1,43 @@
+# Fahad Taj
+
+> Fahad Taj (Muhammad Fahad Taj) is a freelance web and AI developer based in Lahore, Pakistan (GMT+5). He designs and builds cinematic 3D websites, business websites for clinics and brands, and AI receptionists for websites and WhatsApp, for clients worldwide (US, UK, Europe, the Gulf and Pakistan). He works remotely and offers a free, no-obligation homepage concept before any paid work.
+
+Key facts:
+- Studio name: Fahad Taj Studio. Website: https://fahadtaj.com
+- Role: freelance web & AI developer; Associate Software Engineer at Ayshx (since March 2026)
+- Education: BS Software Engineering, University of Management and Technology (UMT), Lahore, 2021–2025
+- Languages: English, Urdu
+- Contact: webbyfahad@gmail.com · WhatsApp +92 323 9596000
+- How to hire: send a brief at https://fahadtaj.com/#contact; projects are quoted as a fixed price after the free concept
+- Stack: Three.js, WebGL, React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Python, Gemini and OpenAI APIs, RAG, WhatsApp Cloud API, n8n
+
+## Services
+
+- [Cinematic 3D websites](https://fahadtaj.com/#services): product launch and brand sites with real-time 3D and scroll choreography, optimised for phones
+- [Business websites with booking](https://fahadtaj.com/#services): clinics, dentists, restaurants, salons and real estate
+- [AI receptionists and WhatsApp booking agents](https://fahadtaj.com/#services): answer questions, book appointments and send reminders 24/7 in English, Urdu and other languages
+- [Voice and custom AI agents](https://fahadtaj.com/#services): voice assistants, multi-step agents and RAG chatbots
+- [E-commerce and fashion drop sites](https://fahadtaj.com/#services): product rails, fit guides, countdown drops
+- [Web apps, SaaS and SEO](https://fahadtaj.com/#services): MERN and Next.js apps with logins, payments and dashboards, plus technical SEO
+
+## Live work
+
+- [Quellume Nº 7](https://fahadtaj.com/quellume): luxury perfume concept with a real-time WebGL fluid simulation
+- [ZERO/KNOT](https://fahadtaj.com/zeroknot): streetwear hoodie drop with a physics clothing rail
+- [Ivory & Oak Dental](https://fahadtaj.com/dental): dental clinic site with whitening preview and 60-second booking
+- [Kore Glide 1](https://fahadtaj.com/kore): running shoe launch with a real-time 3D sneaker
+- [Brim Cola](https://fahadtaj.com/brim): beverage brand with a 3D can and flavour switcher
+- [CareWell Clinic AI Receptionist](https://clinic.fahadtaj.com): books appointments on the website and WhatsApp
+- [Amaanat](https://amaanat.fahadtaj.com): school fee management SaaS
+- [Learning Management System](https://lms.fahadtaj.com): MERN LMS with courses and video modules
+- [Positivus](https://positivus.fahadtaj.com): agency website built from Figma in React
+
+## FAQ
+
+- [Who is Fahad Taj, services, international clients, the free concept, AI receptionists, pricing, SEO and how to start](https://fahadtaj.com/#faq)
+
+## Optional
+
+- [Résumé (PDF)](https://fahadtaj.com/assets/resume.pdf)
+- [GitHub](https://github.com/FahadChaudhary123)
+- [LinkedIn](https://linkedin.com/in/muhammad-fahad-taj-57941627b)

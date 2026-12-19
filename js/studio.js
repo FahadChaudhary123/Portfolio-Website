@@ -33,7 +33,7 @@
   addEventListener('resize', () => { if (innerWidth > 1080 && !menu.hidden) setMenu(false); });
 
   /* ---------- reveal ---------- */
-  const revealTargets = ['.section__head', '.card', '.svc__item', '.industries', '.step', '.sound__copy', '.player', '.about__photo', '.about__copy', '.brief', '.direct'];
+  const revealTargets = ['.section__head', '.card', '.svc__item', '.industries', '.step', '.sound__copy', '.player', '.about__photo', '.about__copy', '.faq__item', '.brief', '.direct'];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
